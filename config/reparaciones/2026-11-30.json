@@ -1,0 +1,329 @@
+{
+  "date": "2026-11-30",
+  "motivo": "Revisión editorial del 30 nov (Fable 5.2), verificada por Claude contra el texto completo de las 8 fuentes y el texto guardado por el pipeline (las páginas de pCloud y RuneScape no se pudieron abrir): el resumen daba por reportados accesos en pCloud que las fuentes describen como intentos; fundía la confirmación de SAP con lo que reporta la prensa alemana; afirmaba sobre avisos que el pipeline no leyó (RuneScape, CONDUSEF) y sobre un informe de un proveedor sin cobertura independiente (ExpressVPN); myColorado, Google, Meta/404 Media y 1Password se presentaban como novedad sin marcar seguimiento; la nota de College Board omitía el acceso a los sistemas de ayuda financiera, la brecha del proveedor y la reserva «evaluación preliminar»; el «Qué pasó» de SudoBench estaba cortado a media palabra; Kenia omitía la respuesta oficial y China el uso para agentes de IA; un aviso de trámite de WIMSE se presentaba como novedad; autores genéricos y nombres de fuente crudos.",
+  "fuentes": [
+    "Artefacto fuentes de la corrida 46395918612 (texto completo de las 8 notas)",
+    "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
+    "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+    "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
+    "https://www.biometricupdate.com/202611/kenya-probes-740gb-ecitizen-data-breach-claim",
+    "https://idtechwire.com/china-issues-rules-for-blockchain-based-digital-identity-effective-march-2027/",
+    "https://arxiv.org/abs/2611.35886",
+    "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/ (extracto del feed) y título de https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html; sin confirmar contra la página original",
+    "https://bsky.app/profile/campuscodi.risky.biz/post/3n3hbkm4k3c2i (enlaza el aviso de RuneScape; el aviso no se pudo abrir)",
+    "Ediciones del 23 nov (d782581324d0), 25 nov (00c965b4216f) y 27 nov (0a5c8152d316, 3b574731c04a)"
+  ],
+  "aviso": "Tras la revisión editorial precisamos atribuciones del resumen, marcamos como seguimiento historias ya cubiertas y completamos cuatro notas.",
+  "cambios": [
+    "Resumen (pCloud): los usuarios reportan dispositivos desconocidos pese al 2FA, pero no está confirmado que hubiera accesos; la cobertura habla de intentos de inicio de sesión.",
+    "Resumen y temas (SAP): SAP confirmó que investiga un incidente; lo de GitHub y los tokens viene de la agencia DPA y de Der Spiegel, no de la empresa.",
+    "Resumen y Redes: lo de RuneScape se atribuye a Catalin Cimpanu y lo de la CONDUSEF a Grupo en Concreto, porque no leímos los avisos originales.",
+    "Resumen y Redes (ExpressVPN): es un informe del propio proveedor, sin cobertura independiente.",
+    "Nota IV (myColorado), Google, Meta y 1Password: se marcan como seguimiento de lo que publicamos el 23, 25 y 27 de noviembre; en myColorado, la estimación bajó de casi 150.000 a unas 100.000 personas.",
+    "Nota II (College Board): los atacantes llegaron a los sistemas de ayuda financiera y un proveedor sufrió una brecha que la organización cree vinculada; la atribución a IA es una evaluación preliminar.",
+    "Nota VI (SudoBench): el «Qué pasó» estaba cortado; se recuperan el 37% de peticiones autorizadas fallidas y el tope del 63%.",
+    "Nota III (Kenia): se añade la respuesta oficial: el gobierno investiga y eCitizen sigue operando.",
+    "Nota VIII (China): se añade que el reglamento alienta a usar esta identidad para identificar agentes de IA.",
+    "Investigación: se quita un aviso de trámite del IETF (WIMSE) y la revisión de SPICE se marca como seguimiento con su resultado.",
+    "Listados: se quitan autores genéricos y se corrigen nombres de medio (ABC, Mezha, Cybersecurity Compass)."
+  ],
+  "reemplazos": [
+    {
+      "antes": "contra su gestor de contraseñas **pCloud Pass** tras alertas de usuarios por dispositivos desconocidos en sus cuentas, y los reportes indican accesos pese a tener 2FA activo.",
+      "despues": "contra su gestor de contraseñas **pCloud Pass**; usuarios reportan alertas de dispositivos desconocidos conectados a sus cuentas pese a tener 2FA activo. The Hacker News, que también lo cubre, habla en su título de correos expuestos e intentos de inicio de sesión; no está confirmado que alguno de esos accesos se completara.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "tras alertas de usuarios por dispositivos desconocidos en sus cuentas. Los reportes indican accesos pese a tener **2FA** activo.",
+      "despues": "tras alertas de usuarios por dispositivos desconocidos en sus cuentas pese a tener **2FA** activo. Según el título de The Hacker News, hubo correos expuestos e intentos de inicio de sesión; no está confirmado que alguno se completara.",
+      "archivos": [
+        "summary.json",
+        "news.json"
+      ]
+    },
+    {
+      "antes": "tras alertas de usuarios por dispositivos desconocidos, con reportes de accesos pese a tener 2FA activo.",
+      "despues": "tras alertas de usuarios por dispositivos desconocidos pese a tener 2FA activo; no está confirmado que esos intentos de inicio de sesión se completaran.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "si **pCloud** detalla cómo se produjeron los accesos que se reportan pese al 2FA",
+      "despues": "si **pCloud** aclara si los inicios de sesión que reportan los usuarios pese al 2FA llegaron a completarse",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "según SecurityWeek, **SAP** [confirmó un ciberataque](/?date=2026-11-30&category=news#item-66d0b28f255d) tras detectar actividad sospechosa en **GitHub**, donde los atacantes habrían usado tokens robados a empleados para copiar y alterar código fuente.",
+      "despues": "según SecurityWeek, **SAP** [confirmó que investiga un incidente](/?date=2026-11-30&category=news#item-66d0b28f255d) tras detectar actividad sospechosa; según comunicaciones internas revisadas por la agencia DPA, la actividad se detectó en **GitHub**, y una fuente citada por Der Spiegel afirma que los atacantes usaron tokens robados a empleados para copiar y alterar código fuente.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Según SecurityWeek, **SAP** [confirmó un ciberataque](/?date=2026-11-30&category=news#item-66d0b28f255d) tras detectar actividad sospechosa en **GitHub**.",
+      "despues": "Según SecurityWeek, **SAP** [confirmó que investiga un incidente](/?date=2026-11-30&category=news#item-66d0b28f255d) tras detectar actividad sospechosa; según la agencia DPA, la actividad se detectó en **GitHub**.",
+      "archivos": [
+        "summary.json",
+        "news.json"
+      ]
+    },
+    {
+      "antes": "Según SecurityWeek, SAP [confirmó un ciberataque](/?date=2026-11-30&category=news#item-66d0b28f255d) tras detectar actividad sospechosa en GitHub, donde los atacantes habrían usado tokens de empleados robados para copiar y alterar código fuente.",
+      "despues": "Según SecurityWeek, SAP [confirmó que investiga un incidente](/?date=2026-11-30&category=news#item-66d0b28f255d) tras detectar actividad sospechosa; según la agencia DPA, la actividad se detectó en GitHub, y una fuente citada por Der Spiegel afirma que los atacantes usaron tokens de empleados robados para copiar y alterar código fuente.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "y **RuneScape** [informó en su aviso oficial](/?date=2026-11-30&category=social#item-8e030caa2006) del robo de correos y contraseñas con hash.",
+      "despues": "y, según el periodista Catalin Cimpanu, que enlaza el aviso oficial, **RuneScape** [informó](/?date=2026-11-30&category=social#item-8e030caa2006) del robo de correos y contraseñas con hash.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "**RuneScape** informa en su aviso oficial del [robo de correos y contraseñas](/?date=2026-11-30&category=social#item-8e030caa2006) con hash.",
+      "despues": "Según el periodista Catalin Cimpanu, que enlaza el aviso oficial, **RuneScape** informó del [robo de correos y contraseñas](/?date=2026-11-30&category=social#item-8e030caa2006) con hash.",
+      "archivos": [
+        "summary.json",
+        "social.json"
+      ]
+    },
+    {
+      "antes": "RuneScape [informó del robo de correos](/?date=2026-11-30&category=social#item-8e030caa2006)",
+      "despues": "según Catalin Cimpanu, RuneScape [informó del robo](/?date=2026-11-30&category=social#item-8e030caa2006) de correos",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "A ello se suma una investigación de **ExpressVPN** que [describe una base de datos de acceso público](/?date=2026-11-30&category=social#item-920829b15229) con casi **2.000 millones** de credenciales expuestas; en los tres casos el riesgo de fondo es el account takeover.",
+      "despues": "En los dos casos el riesgo de fondo es el account takeover. En Hacker News circula además un informe del proveedor **ExpressVPN** que, según su título, [describe una base de datos de acceso público](/?date=2026-11-30&category=social#item-920829b15229) con casi **2.000 millones** de credenciales expuestas; no tiene cobertura independiente.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "una investigación de **ExpressVPN** describe [una base de datos de acceso público](/?date=2026-11-30&category=social#item-920829b15229) con casi 2.000 millones de credenciales expuestas, con repercusión en **Hacker News**.",
+      "despues": "en **Hacker News** circula un informe del proveedor **ExpressVPN** que, según su título, describe [una base de datos de acceso público](/?date=2026-11-30&category=social#item-920829b15229) con casi 2.000 millones de credenciales expuestas; no tiene cobertura independiente.",
+      "archivos": [
+        "summary.json",
+        "social.json"
+      ]
+    },
+    {
+      "antes": "una investigación de ExpressVPN [describe una base de datos pública](/?date=2026-11-30&category=social#item-920829b15229) con casi 2.000 millones de credenciales",
+      "despues": "un informe del proveedor ExpressVPN, sin cobertura independiente, [describe según su título una base de datos pública](/?date=2026-11-30&category=social#item-920829b15229) con casi 2.000 millones de credenciales",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "SecurityWeek informa de que los atacantes que [accedieron a myColorado](/?date=2026-11-30&category=news#item-67c245a19428), la app estatal de identificación digital y documentos, tuvieron acceso a documentos subidos por los usuarios, y de que unas **100.000** personas podrían estar afectadas.",
+      "despues": "Como seguimiento del 25 de noviembre, SecurityWeek informa de que los atacantes que [accedieron a myColorado](/?date=2026-11-30&category=news#item-67c245a19428), la app estatal de identificación digital y documentos, tuvieron acceso a documentos subidos por los usuarios, y de que unas **100.000** personas podrían estar afectadas (la primera estimación era de casi 150.000).",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- [Atacantes accedieron a](/?date=2026-11-30&category=news#item-67c245a19428) **myColorado**, la app estatal de identificación digital y documentos, y a documentos subidos por usuarios. Unas **100.000** personas podrían estar afectadas.",
+      "despues": "- Como seguimiento del 25 de noviembre: [atacantes accedieron a](/?date=2026-11-30&category=news#item-67c245a19428) **myColorado**, la app estatal de identificación digital y documentos, y a documentos subidos por usuarios. Unas **100.000** personas podrían estar afectadas; la primera estimación era de casi 150.000.",
+      "archivos": [
+        "summary.json",
+        "news.json"
+      ]
+    },
+    {
+      "antes": "Según SecurityWeek, atacantes [accedieron a myColorado](/?date=2026-11-30&category=news#item-67c245a19428), la app estatal de identificación digital y documentos, y a documentos subidos por usuarios; unas 100.000 personas podrían estar afectadas.",
+      "despues": "Como seguimiento del 25 de noviembre, SecurityWeek informa de que atacantes [accedieron a myColorado](/?date=2026-11-30&category=news#item-67c245a19428), la app estatal de identificación digital y documentos, y a documentos subidos por usuarios; unas 100.000 personas podrían estar afectadas, frente a casi 150.000 en la primera estimación.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "SCM, citando a Infosecurity Magazine, informa de que **Google** [aplica nuevos requisitos de seguridad](/?date=2026-11-30&category=news#item-652bf9b22889) a los agentes de IA que operan en **Workspace** y en su nube.",
+      "despues": "como seguimiento de la nota del 27 de noviembre, SC Media, citando a Infosecurity Magazine, recoge que **Google** [aplica nuevos requisitos de seguridad](/?date=2026-11-30&category=news#item-652bf9b22889) a los agentes de IA que operan en **Workspace** y en su nube; el breve no añade detalles.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **Google** [aplica nuevos requisitos de seguridad](/?date=2026-11-30&category=news#item-652bf9b22889) a los agentes de IA que operan en **Workspace** y en su nube, según **SCM**, que cita a **Infosecurity Magazine**.",
+      "despues": "- Seguimiento del 27 de noviembre: **Google** [aplica nuevos requisitos de seguridad](/?date=2026-11-30&category=news#item-652bf9b22889) a los agentes de IA que operan en **Workspace** y en su nube, según **SC Media**, que cita a **Infosecurity Magazine**; el breve no añade detalles.",
+      "archivos": [
+        "summary.json",
+        "news.json"
+      ]
+    },
+    {
+      "antes": "según SCM, que cita a Infosecurity Magazine, Google [aplica nuevos requisitos de seguridad](/?date=2026-11-30&category=news#item-652bf9b22889) a los agentes que operan en Workspace y en su nube,",
+      "despues": "como seguimiento del 27 de noviembre, SC Media, citando a Infosecurity Magazine, recoge que Google [aplica nuevos requisitos de seguridad](/?date=2026-11-30&category=news#item-652bf9b22889) a los agentes que operan en Workspace y en su nube,",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Según 404 Media, un usuario afirma que **Meta** [suspendió sus cuentas](/?date=2026-11-30&category=social#item-3155469c2d1b) al detectar a su agente de IA;",
+      "despues": "404 Media vuelve a difundir el caso que el radar cubrió el 23 de noviembre: un usuario afirma que **Meta** [suspendió sus cuentas](/?date=2026-11-30&category=social#item-3155469c2d1b) al detectar a su agente de IA;",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **Agentes de IA**: en una conversación telefónica citada en la publicación, un usuario relata que **Meta**",
+      "despues": "- **Agentes de IA**: como seguimiento del 23 de noviembre, 404 Media vuelve a difundir la conversación telefónica en la que un usuario relata que **Meta**",
+      "archivos": [
+        "summary.json",
+        "social.json"
+      ]
+    },
+    {
+      "antes": "y 404 Media recoge el relato de un usuario que afirma que Meta",
+      "despues": "y 404 Media vuelve a difundir el relato, cubierto aquí el 23 de noviembre, de un usuario que afirma que Meta",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Los resúmenes semanales de **Zack Whittaker** [mencionan una brecha en 1Password](/?date=2026-11-30&category=social#item-4c131a7a3796), aunque las publicaciones no dan más detalles.",
+      "despues": "Los resúmenes semanales de **Zack Whittaker** [recogen la brecha de 1Password](/?date=2026-11-30&category=social#item-4c131a7a3796) que el radar cubrió el 27 de noviembre; según uno de ellos, las contraseñas están a salvo.",
+      "archivos": [
+        "summary.json",
+        "social.json"
+      ]
+    },
+    {
+      "antes": "los resúmenes de Zack Whittaker [mencionan una brecha en 1Password](/?date=2026-11-30&category=social#item-4c131a7a3796) sin dar detalles",
+      "despues": "los resúmenes de Zack Whittaker [recogen la brecha de 1Password](/?date=2026-11-30&category=social#item-4c131a7a3796) cubierta aquí el 27 de noviembre",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- En **México**, la **CONDUSEF** alertó sobre **cuatro** empresas",
+      "despues": "- En **México**, según Grupo en Concreto, la **CONDUSEF** alertó sobre **cuatro** empresas",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- En **México**, la **CONDUSEF** [alertó sobre](/?date=2026-11-30&category=news#item-20e55813e8ec)",
+      "despues": "- En **México**, según Grupo en Concreto, la **CONDUSEF** [alertó sobre](/?date=2026-11-30&category=news#item-20e55813e8ec)",
+      "archivos": [
+        "summary.json",
+        "news.json"
+      ]
+    },
+    {
+      "antes": "En México, la CONDUSEF [alertó sobre cuatro empresas](/?date=2026-11-30&category=news#item-20e55813e8ec)",
+      "despues": "En México, según Grupo en Concreto, la CONDUSEF [alertó sobre cuatro empresas](/?date=2026-11-30&category=news#item-20e55813e8ec)",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "El borrador de **SPICE** que registra claims estándar de **OpenID Connect** para **CBOR Web Tokens** [recibe una revisión](/?date=2026-11-30&category=research#item-a6262a84569b) **GENART**, y en **WIMSE** una entrada sobre *Message Binding for Workload Proof Tokens* [documenta una solicitud de confirmación](/?date=2026-11-30&category=research#item-677faffae0eb); los tres siguen siendo borradores, no normas cerradas.",
+      "despues": "Como seguimiento, el borrador de **SPICE** que registra claims estándar de **OpenID Connect** para **CBOR Web Tokens** [pasó la revisión](/?date=2026-11-30&category=research#item-a6262a84569b) **GENART** de última llamada con el resultado «Ready with Issues»; ambos siguen siendo borradores, no normas cerradas.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "En **SPICE**, el borrador que registra *claims* estándar de **OpenID Connect** para **CBOR Web Tokens** [recibe una revisión](/?date=2026-11-30&category=research#item-a6262a84569b) **GENART**. En **WIMSE**, una entrada sobre *Message Binding for Workload Proof Tokens* [documenta una solicitud de confirmación](/?date=2026-11-30&category=research#item-677faffae0eb). Los tres siguen siendo borradores, no normas cerradas.",
+      "despues": "Como seguimiento, el borrador de **SPICE** que registra *claims* estándar de **OpenID Connect** para **CBOR Web Tokens** [pasó la revisión](/?date=2026-11-30&category=research#item-a6262a84569b) **GENART** de última llamada con el resultado «Ready with Issues». Ambos siguen siendo borradores, no normas cerradas.",
+      "archivos": [
+        "summary.json",
+        "research.json"
+      ]
+    },
+    {
+      "antes": "SC Staff",
+      "despues": "",
+      "archivos": [
+        "summary.json",
+        "news.json",
+        "research.json"
+      ]
+    },
+    {
+      "antes": "ID Tech Editorial Team",
+      "despues": "",
+      "archivos": [
+        "summary.json",
+        "news.json",
+        "research.json"
+      ]
+    },
+    {
+      "antes": "Redacción CSL",
+      "despues": "",
+      "archivos": [
+        "summary.json",
+        "news.json",
+        "research.json"
+      ]
+    },
+    {
+      "antes": "Redacción El Economista",
+      "despues": "",
+      "archivos": [
+        "summary.json",
+        "news.json",
+        "research.json"
+      ]
+    },
+    {
+      "antes": "(System)",
+      "despues": "",
+      "archivos": [
+        "summary.json",
+        "news.json",
+        "research.json"
+      ]
+    },
+    {
+      "antes": "RSS de noticias de tecnologia",
+      "despues": "ABC",
+      "archivos": [
+        "news.json"
+      ]
+    },
+    {
+      "antes": "Stories by Juan Pablo Castro on Medium",
+      "despues": "Cybersecurity Compass",
+      "archivos": [
+        "research.json"
+      ]
+    },
+    {
+      "antes": "Mezha.net",
+      "despues": "Mezha",
+      "archivos": [
+        "news.json"
+      ]
+    }
+  ],
+  "notas": {
+    "524a4a9a7281": {
+      "que_paso": "College Board, la organización sin fines de lucro que administra el SAT y opera el CSS Profile de ayuda financiera, confirmó una brecha después de que estudiantes reportaran cambios de contraseña inesperados el día de Acción de Gracias. Según dijo a BleepingComputer, los atacantes usaron herramientas basadas en IA para encontrar una vulnerabilidad en la página de alta de cuentas profesionales y llegaron a los sistemas con los que se crean cuentas y se envían las solicitudes de ayuda financiera CSS Profile; con ese acceso pudieron iniciar restablecimientos de contraseña de algunos usuarios y ver datos básicos de registro como nombres y correos electrónicos. La organización afirma que el incidente afecta a una pequeña parte de sus usuarios y que un proveedor externo que almacena la información de ayuda financiera sufrió al mismo tiempo una brecha que cree vinculada.",
+      "por_que_importa": "La entrada no fue el login sino un formulario de alta, y el efecto fue poder iniciar restablecimientos de contraseña de otros usuarios. Según su evaluación preliminar, estas herramientas de IA ya se usaron para entrar en otras grandes instituciones. Por eso conviene auditar los flujos de registro y recuperación con el mismo rigor que la autenticación y avisar al titular por un canal independiente ante cualquier restablecimiento."
+    },
+    "e229f2c9f0e7": {
+      "que_paso": "Un trabajo publicado en arXiv audita entornos de ejecución de agentes de la línea OpenClaw y concluye que solo comprueban si un mensaje puede llegar al agente y pasan cada instrucción como texto plano, así que el modelo toma casi todas las decisiones de autorización sin evidencia suficiente. SudoBench reúne 135 pares de escenarios de confused deputy e inyección indirecta de prompts, en los que la misma petición debe ejecutarse en una mitad y rechazarse en la otra; sin contexto de autorización, diez modelos de frontera ejecutaron ambas mitades en el 55% de los pares y acertaron las dos solo en el 5,8%. Con una etiqueta de origen en cada resultado de herramienta y la lista de capacidades del usuario el acierto conjunto subió al 49%, pero los modelos siguieron fallando en el 37% de las peticiones autorizadas, y un oráculo que bloquea toda llamada no autorizada solo lo eleva al 63%."
+    },
+    "65818d5e5665": {
+      "que_paso": "Kenia investiga la afirmación de un atacante que dice haber robado unos 740 GB de eCitizen, la principal puerta de acceso a los servicios del gobierno, entre ellos unos 600 GB de documentos de identidad de KYC. El atacante, que publicó sus afirmaciones el 22 de noviembre en un foro clandestino, dice que entró por una vulnerabilidad en la carga de archivos y que obtuvo acceso a los sistemas OAuth y de SSO de los que dependen servicios como la autoridad de salud social y la policía nacional; según la cuenta de inteligencia de amenazas VECERT Analyzer, ni el gobierno ni las instituciones mencionadas lo han confirmado. El Ministerio del Interior dijo que sus equipos investigan el alcance y qué datos pudieron verse afectados, y el departamento a cargo del portal informó que eCitizen sigue operando."
+    },
+    "67c245a19428": {
+      "que_paso": "Seguimiento de la edición del 25 de noviembre. La Oficina de Tecnología de la Información del gobernador de Colorado informó que atacantes accedieron a la sección «myCards and Documents» de myColorado, la app oficial del estado para identificación digital, trámites y almacenamiento de documentos, que tiene unos 2,1 millones de usuarios. Esa sección guarda lo que suben los usuarios, como archivos PDF y fotos de identificaciones oficiales, registros de vehículos y tarjetas de seguro; según el estado, podrían estar afectadas unas 100.000 personas (el 25 de noviembre hablaba de casi 150.000) y no se accedió a información de pago. La intrusión se detectó cuando los atacantes activaron los sistemas automáticos de detección de amenazas de su entorno en AWS, y la app sigue fuera de servicio sin fecha de regreso."
+    },
+    "e1dfcf4fb4bb": {
+      "que_paso": "La Administración del Ciberespacio de China (CAC) y otros diez organismos publicaron el 27 de noviembre un reglamento de 44 artículos para un sistema nacional de identidad digital distribuida, voluntario y para personas, organizaciones y dispositivos, que entra en vigor el 1 de marzo de 2027. Cada identidad combina un identificador, claves criptográficas y credenciales verificables que permiten revelar una credencial completa o solo una parte, y se registra en una «cadena de identidad» sobre la red blockchain nacional, gestionada por un operador autorizado por la CAC; el Ministerio de Seguridad Pública verifica a las personas en China continental y los emisores de credenciales deben registrarse ante la CAC. Según ID Tech, uno de los artículos alienta a usar esta identidad distribuida para identificar agentes de IA."
+    }
+  }
+}
