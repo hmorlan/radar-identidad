@@ -18,7 +18,7 @@
     "Resumen (pCloud): los usuarios reportan dispositivos desconocidos pese al 2FA, pero no está confirmado que hubiera accesos; la cobertura habla de intentos de inicio de sesión.",
     "Resumen y temas (SAP): SAP confirmó que investiga un incidente; lo de GitHub y los tokens viene de la agencia DPA y de Der Spiegel, no de la empresa.",
     "Resumen y Redes: lo de RuneScape se atribuye a Catalin Cimpanu y lo de la CONDUSEF a Grupo en Concreto, porque no leímos los avisos originales.",
-    "Resumen y Redes (ExpressVPN): es un informe del propio proveedor, sin cobertura independiente.",
+    "Resumen (ExpressVPN): se retira del resumen y de los temas; es un informe del propio proveedor sin cobertura independiente. En Redes queda atribuido.",
     "Nota IV (myColorado), Google, Meta y 1Password: se marcan como seguimiento de lo que publicamos el 23, 25 y 27 de noviembre; en myColorado, la estimación bajó de casi 150.000 a unas 100.000 personas.",
     "Nota II (College Board): los atacantes llegaron a los sistemas de ayuda financiera y un proveedor sufrió una brecha que la organización cree vinculada; la atribución a IA es una evaluación preliminar.",
     "Nota VI (SudoBench): el «Qué pasó» estaba cortado; se recuperan el 37% de peticiones autorizadas fallidas y el tope del 63%.",
@@ -103,7 +103,7 @@
     },
     {
       "antes": "A ello se suma una investigación de **ExpressVPN** que [describe una base de datos de acceso público](/?date=2026-11-30&category=social#item-920829b15229) con casi **2.000 millones** de credenciales expuestas; en los tres casos el riesgo de fondo es el account takeover.",
-      "despues": "En los dos casos el riesgo de fondo es el account takeover. En Hacker News circula además un informe del proveedor **ExpressVPN** que, según su título, [describe una base de datos de acceso público](/?date=2026-11-30&category=social#item-920829b15229) con casi **2.000 millones** de credenciales expuestas; no tiene cobertura independiente.",
+      "despues": "En los dos casos el riesgo de fondo es el account takeover.",
       "archivos": [
         "summary.json"
       ]
@@ -117,8 +117,8 @@
       ]
     },
     {
-      "antes": "una investigación de ExpressVPN [describe una base de datos pública](/?date=2026-11-30&category=social#item-920829b15229) con casi 2.000 millones de credenciales",
-      "despues": "un informe del proveedor ExpressVPN, sin cobertura independiente, [describe según su título una base de datos pública](/?date=2026-11-30&category=social#item-920829b15229) con casi 2.000 millones de credenciales",
+      "antes": ", una investigación de ExpressVPN [describe una base de datos pública](/?date=2026-11-30&category=social#item-920829b15229) con casi 2.000 millones de credenciales y en Hacker News",
+      "despues": " y en Hacker News",
       "archivos": [
         "summary.json"
       ]
