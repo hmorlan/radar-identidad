@@ -91,5 +91,40 @@ class ListadoTest(unittest.TestCase):
         self.assertFalse(CONSUMER_GUIDE_RE.search("Policía Cibernética alerta por cinco tipos de estafas"))
 
 
+class RevisionDeEnlacesTest(unittest.TestCase):
+    def _lint(self, resumen, items):
+        import importlib.util, pathlib
+        spec = importlib.util.spec_from_file_location("lint_edicion", "scripts/lint_edicion.py")
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        with tempfile.TemporaryDirectory() as d:
+            day = pathlib.Path(d) / "2026-11-27"
+            day.mkdir()
+            (day / "summary.json").write_text(json.dumps({"executive_summary": resumen}), encoding="utf-8")
+            (day / "news.json").write_text(json.dumps({"items": items}), encoding="utf-8")
+            return [f["tipo"] for f in mod.lint(day)]
+
+    def test_atribucion_equivocada_y_correcta(self):
+        items = [{"id": "2b5c2fb01058", "title": "Microsoft: China and North Korea adopt ARTEX", "source": "The Record"},
+                 {"id": "aa11bb22cc33", "title": "404 Media on Meta Muse", "source": "404 Media"}]
+        mal = "En redes, 404 Media describe ARTEX, que [crea varios agentes especializados](/?date=2026-11-27&category=news#item-2b5c2fb01058)."
+        bien = "Según The Record, Microsoft dice que [ARTEX se integra](/?date=2026-11-27&category=news#item-2b5c2fb01058)."
+        self.assertIn("atribucion_dudosa", self._lint(mal, items))
+        self.assertNotIn("atribucion_dudosa", self._lint(bien, items))
+
+
+class ResumenIETFTest(unittest.TestCase):
+    def test_baja_el_resumen_del_borrador(self):
+        from unittest import mock
+        from agents.gatherers.research_gatherer import ResearchGatherer
+        g = ResearchGatherer.__new__(ResearchGatherer)
+        resp = mock.Mock(status_code=200)
+        resp.json.return_value = {"abstract": "  This specification   describes SD-CWT. "}
+        with mock.patch("agents.gatherers.research_gatherer.requests.get", return_value=resp) as get:
+            self.assertEqual(g._ietf_abstract("https://datatracker.ietf.org/doc/draft-ietf-spice-sd-cwt-05/"),
+                             "This specification describes SD-CWT.")
+            self.assertIn("draft-ietf-spice-sd-cwt/", get.call_args[0][0])
+            self.assertEqual(g._ietf_abstract("https://example.com/blog/post"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

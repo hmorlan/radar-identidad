@@ -134,6 +134,30 @@ class ResearchGatherer(BaseGatherer):
         # So RSS is valid when report_date == today
         return self.report_date == today
 
+    _IETF_DRAFT_RE = re.compile(r"datatracker\.ietf\.org/doc/(draft-[a-z0-9-]+?)(?:-\d{2})?/?$", re.I)
+
+    def _ietf_abstract(self, url: str) -> str:
+        """Resumen oficial de un borrador del IETF (datatracker), o '' si no se puede."""
+        m = self._IETF_DRAFT_RE.search(url or "")
+        if not m:
+            return ""
+        cache = self.__dict__.setdefault("_ietf_cache", {})
+        name = m.group(1)
+        if name in cache:
+            return cache[name]
+        abstract = ""
+        try:
+            resp = requests.get(
+                f"https://datatracker.ietf.org/api/v1/doc/document/{name}/",
+                params={"format": "json"}, timeout=15,
+                headers={"User-Agent": os.environ.get('NEWS_USER_AGENT') or LESSWRONG_USER_AGENT})
+            if resp.status_code == 200:
+                abstract = " ".join((resp.json().get("abstract") or "").split())[:1500]
+        except Exception as e:  # nunca tumba la recolección
+            logger.info(f"IETF: sin resumen para {name} ({type(e).__name__})")
+        cache[name] = abstract
+        return abstract
+
     def _arxiv_holiday_gap(self) -> str:
         """Feriado de arXiv que deja vacía esta edición, o ''.
 
@@ -644,6 +668,13 @@ class ResearchGatherer(BaseGatherer):
                     # Handle author as list (some feeds)
                     if isinstance(author, list):
                         author = ', '.join(author)
+
+                    # 30 nov (revisión de Instinct): la nota de un borrador del IETF solo
+                    # podía citar el título. El datatracker publica el resumen oficial de
+                    # cada borrador (API pública, sin costo): va delante del aviso.
+                    abstract = self._ietf_abstract(url)
+                    if abstract:
+                        content_text = f"Resumen del borrador (IETF): {abstract}\n\nAviso: {content_text}"
 
                     post = CollectedItem(
                         id=self.generate_id(url, title),

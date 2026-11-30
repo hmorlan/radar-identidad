@@ -98,7 +98,7 @@ GOOGLE_API_KEY=... python3 scripts/check_image_model.py --generate   # una image
 | Qué | Dónde |
 |---|---|
 | Fuentes de noticias | `config/rss_feeds.txt` |
-| Investigación y estándares | `config/research_feeds.txt` |
+| Investigación y estándares | `config/research_feeds.txt` (los borradores del IETF llevan su resumen oficial del datatracker desde el 30 nov) |
 | arXiv | `agents/gatherers/research_gatherer.py` (`CATEGORIES`, hoy solo `cs.CR`) |
 | Reguladores sin RSS (MX, ES, CO, AR, CL, PE, CR, EE. UU., UE; desde el 30 nov también HKMA, MAS y FCA) | `config/regulators.txt` → `agents/gatherers/regulator_sources.py` (página de prensa directa o Google News; vista previa: `python3 -m agents.gatherers.regulator_sources --hours 72`) |
 | Empresas e iniciativas observadas (bancos, retail, aerolíneas, plataformas, laboratorios de IA de frontera incluidos los chinos, protocolos de agentes, cartera europea) | `config/empresas.txt`, mismo recolector por Google News (vista previa: `python3 -m agents.gatherers.regulator_sources --empresas --hours 168`) |
@@ -129,7 +129,7 @@ Para agregar una fuente: añadirla al `.txt` correspondiente, correr `scripts/ch
 
 **Fuentes para la revisión:** tras publicar, `scripts/fuentes_notas.py` baja el texto completo de la fuente de cada nota (y de su vía) y lo sube como artefacto `fuentes` (`fuentes.json` + un .txt por enlace). Lo usan Fable y la verificación, porque en una tarea programada WebFetch no puede pedir aprobación. Los sitios que bloquean bots quedan marcados "sin texto completo".
 
-**Revisión mecánica antes de publicar:** `scripts/lint_edicion.py` lista nombres de fuente crudos, autor genérico, inglés, comentarios internos y una nota de LatAm fuera del resumen; la corrida lo sube como artefacto `lint`. Desde el 27 nov, `enlace_roto`, `autor_generico` y (30 nov) `texto_cortado` **bloquean**: el sitio no se despliega, la corrida termina en rojo y la edición (ya en R2) se publica con **Reparar edición**; los demás tipos solo avisan. Los arreglos van en el código que produjo el error: `generators/source_names.py` (`display_source`), `generators/themes.py` (fusión de temas), `generators/social_filter.py` (Redes: corte 40) y los avisos de seguimiento en español de `agents/continuity/coordinator.py`.
+**Revisión mecánica antes de publicar:** `scripts/lint_edicion.py` lista nombres de fuente crudos, autor genérico, inglés, comentarios internos y una nota de LatAm fuera del resumen; la corrida lo sube como artefacto `lint`. Desde el 27 nov, `enlace_roto`, `autor_generico` y (30 nov) `texto_cortado` **bloquean**: el sitio no se despliega, la corrida termina en rojo y la edición (ya en R2) se publica con **Reparar edición**; los demás tipos solo avisan. Desde el 30 nov también avisa de `enlace_dudoso` (el contexto del enlace no comparte palabras con la entrada) y `atribucion_dudosa` (la frase nombra a un medio que no es el de la entrada enlazada); si no dan falsos positivos, pasarán a bloquear. Los arreglos van en el código que produjo el error: `generators/source_names.py` (`display_source`), `generators/themes.py` (fusión de temas), `generators/social_filter.py` (Redes: corte 40) y los avisos de seguimiento en español de `agents/continuity/coordinator.py`.
 
 **Correcciones visibles:** cada reparación guarda en `summary.json → reparaciones` las notas que cambió y un `aviso` para el lector (el parche puede traer el suyo); el sitio marca la nota como "corregida el …" y lista las correcciones al final de la edición.
 

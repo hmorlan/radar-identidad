@@ -61,6 +61,19 @@ def _texts(obj: Any, path: str = "") -> Iterable[Tuple[str, str]]:
         yield path, obj
 
 
+_VACIAS = set("""para como sobre entre desde hasta donde cuando porque aunque tambien según segun
+este esta estos estas otro otra otros otras puede pueden sobre tras ante bajo cada todo toda todos
+todas mismo misma ademas además hacia that this with from have been their which about into after
+dice dijo informa informó afirma reporta publicó publica nueva nuevo nuevos nuevas""".split())
+
+
+def _raices(texto: str) -> set:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (texto or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return {w[:5] for w in re.findall(r"[a-z0-9]{4,}", t) if w not in _VACIAS}
+
+
 def lint(day_dir: Path) -> List[Dict[str, str]]:
     found: List[Dict[str, str]] = []
 
@@ -121,6 +134,50 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
         for m in ENLACE.finditer(value):
             if m.group(1) == fecha and m.group(2) in ids and m.group(3) not in ids[m.group(2)]:
                 add("enlace_roto", f"summary.json:{path}", m.group(0))
+    # 30 nov (revisión de Instinct, opción 2a): un enlace que lleva a otra nota (el 27,
+    # el de 404 Media). Aviso, no bloquea: si el contexto del enlace no comparte ninguna
+    # palabra con el título y el resumen de la entrada a la que apunta, se marca.
+    entradas = {cat: {str(it.get("id")): it for it in (docs.get(f"{cat}.json") or {}).get("items") or []}
+                for cat in CATEGORIAS if f"{cat}.json" in docs}
+    medios = {str(it.get("source") or "").strip() for cat in entradas.values() for it in cat.values()}
+    medios = {x for x in medios if len(x) >= 4 and x.lower() not in GENERIC}
+    for path, value in _texts(summary):
+        if path.endswith("_html"):
+            continue
+        for m in re.finditer(r"\[([^\]]+)\]\((/\?date=([0-9-]+)&category=(\w+)#item-([0-9a-fA-F]+))\)", value):
+            if m.group(3) != fecha or m.group(4) not in entradas:
+                continue
+            target = entradas[m.group(4)].get(m.group(5))
+            if not target:
+                continue
+            contexto = value[max(0, m.start() - 90):m.start()] + " " + m.group(1)
+            propias = _raices(contexto)
+            destino = _raices(" ".join(str(target.get(k) or "") for k in ("title", "title_original", "summary", "source", "author")))
+            if len(propias) >= 3 and not (propias & destino):
+                add("enlace_dudoso", f"summary.json:{path}", f"«{m.group(1)}» → {str(target.get('title') or '')[:80]}")
+                continue
+            # Atribución: si la frase nombra a un medio de la edición y no es el de la
+            # entrada enlazada (ni su vía ni "También lo cubren"), se marca. 27 nov:
+            # «404 Media describe ARTEX» enlazaba a The Record.
+            frase = value[:m.start()]
+            # Desde el fin de la oración anterior o del enlace anterior, lo que esté más cerca.
+            corte = max(frase.rfind(". "), frase.rfind("\n"), frase.rfind("; "), frase.rfind(")"))
+            frase = frase[corte + 1:]
+            propios = {str(target.get("source") or ""), str(target.get("author") or "")}
+            propios |= {str(a.get("source") or "") for a in target.get("tambien_en") or [] if isinstance(a, dict)}
+            via = target.get("via") if isinstance(target.get("via"), dict) else {}
+            propios.add(str(via.get("source") or ""))
+            # Letras y dígitos solamente: «404 Media» coincide con el autor «@404media.co».
+            plano = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())  # noqa: E731
+            propios_pl = {plano(x) for x in propios if x}
+            nombrados = {x for x in medios if re.search(r"(?<!\w)" + re.escape(x) + r"(?!\w)", frase)}
+            base = plano(str(target.get("source") or "").split(" (")[0])
+            if base and base in plano(frase):
+                continue  # la frase también nombra al medio correcto
+            if nombrados and not any(any(plano(n) and plano(n) in p for p in propios_pl)
+                                     for n in nombrados):
+                add("atribucion_dudosa", f"summary.json:{path}",
+                    f"{', '.join(sorted(nombrados))} → la entrada es de {target.get('source')}: «{m.group(1)}»")
     for m in re.finditer(r"^#+\s*([^\n]*latinoam[^\n]*)$", resumen, re.I | re.M):
         start = m.end()
         nxt = re.search(r"^#+\s", resumen[start:], re.M)

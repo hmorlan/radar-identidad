@@ -219,7 +219,7 @@ analysis:
       - Viñetas (- ) por tema; máximo 2-3 párrafos cortos o su equivalente.
       - Los textos de autor se citan como opinión, por nombre del autor.
       - No subas el nivel de certeza de la fuente: un borrador es un borrador y una propuesta académica no es un estándar; conserva «propone», «podría» y «según».
-      - Si el texto de una entrada es solo el aviso «New version available: draft-…», el radar no vio el borrador: descríbelo solo por su título y versión, sin decir qué propone ni qué combina.
+      - Si el texto de una entrada es solo el aviso «New version available: draft-…», el radar no vio el borrador: descríbelo solo por su título y versión, sin decir qué propone ni qué combina. Si el texto empieza con «Resumen del borrador (IETF):», ese es el resumen oficial del borrador: puedes decir qué propone a partir de él, pero no qué cambió en esta versión (el aviso no lo dice).
 
   # -------------------------
   # REDES (Mastodon, Bluesky)
