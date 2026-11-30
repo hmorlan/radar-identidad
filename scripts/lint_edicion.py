@@ -23,7 +23,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from generators.source_names import GENERIC, HOSTS  # noqa: E402
+from generators.source_names import AUTOR_GENERICO_RE, GENERIC, HOSTS  # noqa: E402
 from generators.region import is_latam as _is_latam  # noqa: E402
 
 NOMBRES_OK = {v.lower() for v in HOSTS.values()} | {"pymnts.com", "eldiario.es"}
@@ -37,7 +37,7 @@ INTERNOS = re.compile(r"(la etiqueta (de la fuente|del origen)|conviene verifica
                       r"\bnota sobre [A-ZÁÉÍÓÚ][^:]{2,60} \(empresa)", re.I)
 TITULO_SUFIJO = re.compile(r"(\s[-–|•]\s[A-ZÁÉÍÓÚ][\w .-]{1,30}$|\(\d{1,2}:\d{2}\s*h\)\s*$)")
 ENLACE = re.compile(r"/\?date=([0-9-]{10})&(?:amp;)?category=(\w+)#item-([0-9a-fA-F]+)")
-FUENTE_CRUDA = re.compile(r"(^page \d+\s*[-–|]|\s-\s*articles$|^www\.|^[a-z0-9-]+(\.[a-z0-9-]+)+$|\.(mx|com|org|net)$|[.:;,]$)", re.I)
+FUENTE_CRUDA = re.compile(r"(^page \d+\s*[-–|]|\s-\s*articles$|^www\.|^[a-z0-9-]+(\.[a-z0-9-]+)+$|\.(mx|com|org|net)$|[.:;,]$|\brss\b|\bfeed\b|^stories by .+ on medium$)", re.I)
 LATAM_TLD = {"mx", "es", "co", "ar", "cl", "pe", "cr", "gt", "do", "ec", "ve", "uy", "py", "bo",
              "pa", "hn", "sv", "ni", "cu", "pr", "br"}
 LATAM_MEDIOS = {"ciberseguridad latam", "el economista", "diario gestión", "la nación", "dpl news",
@@ -88,7 +88,9 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
                 continue
             if path.endswith(".author"):
                 v = value.strip().lower()
-                if v in ("unknown", "desconocido", "newsletter", "admin", "staff", "editor", "redacción") or (re.search(r"\S+@\S+\.\w+", v) and not v.startswith("@")):
+                if v in ("unknown", "desconocido", "newsletter", "admin", "staff", "editor", "redacción") \
+                        or AUTOR_GENERICO_RE.search(v) \
+                        or (re.search(r"\S+@\S+\.\w+", v) and not v.startswith("@")):
                     add("autor_generico", f"{name}:{path}", value)
                 continue
             if path.endswith(".title") and TITULO_SUFIJO.search(value):
@@ -100,6 +102,12 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
                 add("comentario_interno", f"{name}:{path}", f"«{m_int.group(0)}» … {value[:120]}")
 
     notas = (summary.get("edition") or {}).get("notas") or []
+    # 30 nov: un «Qué pasó» terminó a media palabra («…solo ll…»).
+    for i, n in enumerate(notas):
+        for campo in ("que_paso", "por_que_importa", "pregunta_de_fondo"):
+            v = str(n.get(campo) or "").rstrip()
+            if v.endswith("…") and not v[:-1].rstrip().endswith((".", "?", "!", "»", '"')):
+                add("texto_cortado", f"summary.json:edition.notas[{i}].{campo}", v[-80:])
     resumen = summary.get("executive_summary") or ""
     # 27 nov: cada nota de la región debe estar en el resumen (antes bastaba una).
     for n in notas:
@@ -126,7 +134,7 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
 # publicar; si aparece uno es un bug y la edición no se publica hasta repararla.
 # fuente_cruda no bloquea: un dominio sin nombre conocido (p. ej. ncsc.gov.uk) se
 # muestra como dominio, que es legible aunque no ideal.
-BLOQUEANTES = ("enlace_roto", "autor_generico")
+BLOQUEANTES = ("enlace_roto", "autor_generico", "texto_cortado")
 
 
 def main() -> int:

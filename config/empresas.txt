@@ -30,6 +30,15 @@ MX | Autoridades contra el fraude digital | "Policía Cibernética" OR "CERT-MX"
 # no salen en sus propias páginas de prensa (esas siguen en regulators.txt).
 MX | Autoridades financieras en prensa | Banxico OR Condusef OR CNBV
 
+# ===== Laboratorios de IA de frontera (agregado 2026-11-30, decisión de Hiram) =====
+# Agentes que compran, pagan o actúan con nuestras cuentas, y la seguridad de sus
+# plataformas. Consultas estrechas: "AI" sola dejaría pasar cualquier nota de estas
+# empresas (TOPIC_RE acepta \bAI\b).
+GLOBAL | OpenAI (agentes y pagos) | "ChatGPT Wallet" OR "ChatGPT agent" OR "Instant Checkout" OR "Agentic Commerce Protocol" OR "ChatGPT Atlas"
+GLOBAL | Anthropic (agentes y seguridad) | Anthropic ("AI agent" OR "agentic" OR misuse OR "threat intelligence" OR breach)
+GLOBAL | Google (agentes y pagos) | "Agent Payments Protocol" OR "Project Mariner" OR "Gemini agent" OR "Gemini Enterprise" agent
+GLOBAL | Laboratorios chinos de IA | (DeepSeek OR Qwen OR Kimi OR Moonshot OR Zhipu OR Doubao OR Manus) (agent OR "data leak" OR security OR identity)
+
 # ===== Plataformas de agentes =====
 MX | Meta (Muse) | "Muse" Meta agente
 LATAM | Mercado Libre y Mercado Pago | "Mercado Pago" OR "Mercado Libre"

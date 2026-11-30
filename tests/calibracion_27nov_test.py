@@ -53,7 +53,7 @@ class VerificacionDelResumenTest(unittest.TestCase):
         spice = _ai("a6262a84569b", "draft-ietf-spice-sd-cwt-05", 37, [],
                     content="New version available: draft-ietf-spice-sd-cwt-05.txt")
         spice.continuation = ContinuationInfo("x", "2026-11-25", "research", "t", "rehash", True, "")
-        otro = _ai("b1c2d3e4f5a6", "1Password breach", 85, [], content="The attacker also copied source code. " * 10)
+        otro = _ai("b1c2d3e4f5a6", "1Password breach", 85, [], content="The attacker also copied source code. " * 15)
         derived = {"executive_summary": "SPICE [avanza](/?date=2026-11-27&category=research#item-a6262a84569b) y "
                                         "[1Password](/?date=2026-11-27&category=news#item-b1c2d3e4f5a6)."}
         out = linked_entries(derived, {"a6262a84569b": ("research", spice), "b1c2d3e4f5a6": ("news", otro)})

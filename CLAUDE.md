@@ -100,8 +100,8 @@ GOOGLE_API_KEY=... python3 scripts/check_image_model.py --generate   # una image
 | Fuentes de noticias | `config/rss_feeds.txt` |
 | Investigación y estándares | `config/research_feeds.txt` |
 | arXiv | `agents/gatherers/research_gatherer.py` (`CATEGORIES`, hoy solo `cs.CR`) |
-| Reguladores sin RSS (MX, ES, CO, AR, CL, PE, CR, EE. UU., UE) | `config/regulators.txt` → `agents/gatherers/regulator_sources.py` (página de prensa directa o Google News; vista previa: `python3 -m agents.gatherers.regulator_sources --hours 72`) |
-| Empresas e iniciativas observadas (bancos, retail, aerolíneas, plataformas, protocolos de agentes, cartera europea) | `config/empresas.txt`, mismo recolector por Google News (vista previa: `python3 -m agents.gatherers.regulator_sources --empresas --hours 168`) |
+| Reguladores sin RSS (MX, ES, CO, AR, CL, PE, CR, EE. UU., UE; desde el 30 nov también HKMA, MAS y FCA) | `config/regulators.txt` → `agents/gatherers/regulator_sources.py` (página de prensa directa o Google News; vista previa: `python3 -m agents.gatherers.regulator_sources --hours 72`) |
+| Empresas e iniciativas observadas (bancos, retail, aerolíneas, plataformas, laboratorios de IA de frontera incluidos los chinos, protocolos de agentes, cartera europea) | `config/empresas.txt`, mismo recolector por Google News (vista previa: `python3 -m agents.gatherers.regulator_sources --empresas --hours 168`) |
 | Filtro previo de identidad para fuentes ruidosas | Directiva `filtro=identidad` (título y resumen) o `filtro=titulo` (solo título, para boletines como CERT-FR) en `config/rss_feeds.txt` y `config/research_feeds.txt` → `agents/gatherers/identity_filter.py`; ahí también se descartan webinars y contenido patrocinado |
 | Mastodon y Bluesky | `config/mastodon_accounts.txt`, `config/bluesky_accounts.txt` (directiva `filtro=identidad` por cuenta para las generalistas) |
 | Hacker News | `config/hackernews.txt` (búsquedas en la API pública de Algolia; mínimo `HACKERNEWS_MIN_POINTS`, 20) |
@@ -117,7 +117,9 @@ Para agregar una fuente: añadirla al `.txt` correspondiente, correr `scripts/ch
 
 **Recolección continua:** `.github/workflows/recoleccion.yml` corre `scripts/snapshot_feeds.py` cada 6 horas (sin costo) y guarda lo que muestran los feeds de `config/rss_feeds.txt` en una caché (`agents/gatherers/feed_cache.py`, viaja en `actions/cache`). La edición la restaura y junta lo guardado con lo que trae cada feed en vivo, así un feed que solo muestra sus 10 notas más recientes no pierde las del día anterior.
 
-**Un hecho, una entrada:** el ranking de Noticias devuelve `mismo_hecho` (grupos de notas que cuentan lo mismo); `agents/same_story.py` deja una entrada y las demás aparecen en el sitio como "También lo cubren".
+**Un hecho, una entrada:** el ranking de Noticias devuelve `mismo_hecho` (grupos de notas que cuentan lo mismo) y, desde el 30 nov, `agents/same_story.py` agrega los duplicados exactos (misma URL, también AMP, o mismo título); deja una entrada y las demás aparecen en el sitio como "También lo cubren".
+
+**Seguimientos:** la continuidad (`agents/continuity/coordinator.py`) compara contra las últimas 3 ediciones publicadas, no contra días de calendario (30 nov: con L-M-V, el lunes no veía la edición del viernes).
 
 **Ediciones retiradas:** las fechas de `config/ediciones_retiradas.txt` (hoy, la prueba del 10 nov) no se restauran de R2 ni se publican; el workflow manual **Retirar ediciones** (`scripts/retirar_ediciones.py`) las quita del índice, los feeds y la búsqueda. El objeto en R2 se conserva como respaldo.
 
@@ -127,7 +129,7 @@ Para agregar una fuente: añadirla al `.txt` correspondiente, correr `scripts/ch
 
 **Fuentes para la revisión:** tras publicar, `scripts/fuentes_notas.py` baja el texto completo de la fuente de cada nota (y de su vía) y lo sube como artefacto `fuentes` (`fuentes.json` + un .txt por enlace). Lo usan Fable y la verificación, porque en una tarea programada WebFetch no puede pedir aprobación. Los sitios que bloquean bots quedan marcados "sin texto completo".
 
-**Revisión mecánica antes de publicar:** `scripts/lint_edicion.py` lista nombres de fuente crudos, autor genérico, inglés, comentarios internos y una nota de LatAm fuera del resumen; la corrida lo sube como artefacto `lint`. Desde el 27 nov, `enlace_roto` y `autor_generico` **bloquean**: el sitio no se despliega, la corrida termina en rojo y la edición (ya en R2) se publica con **Reparar edición**; los demás tipos solo avisan. Los arreglos van en el código que produjo el error: `generators/source_names.py` (`display_source`), `generators/themes.py` (fusión de temas), `generators/social_filter.py` (Redes: corte 40) y los avisos de seguimiento en español de `agents/continuity/coordinator.py`.
+**Revisión mecánica antes de publicar:** `scripts/lint_edicion.py` lista nombres de fuente crudos, autor genérico, inglés, comentarios internos y una nota de LatAm fuera del resumen; la corrida lo sube como artefacto `lint`. Desde el 27 nov, `enlace_roto`, `autor_generico` y (30 nov) `texto_cortado` **bloquean**: el sitio no se despliega, la corrida termina en rojo y la edición (ya en R2) se publica con **Reparar edición**; los demás tipos solo avisan. Los arreglos van en el código que produjo el error: `generators/source_names.py` (`display_source`), `generators/themes.py` (fusión de temas), `generators/social_filter.py` (Redes: corte 40) y los avisos de seguimiento en español de `agents/continuity/coordinator.py`.
 
 **Correcciones visibles:** cada reparación guarda en `summary.json → reparaciones` las notas que cambió y un `aviso` para el lector (el parche puede traer el suyo); el sitio marca la nota como "corregida el …" y lista las correcciones al final de la edición.
 

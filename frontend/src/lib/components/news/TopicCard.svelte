@@ -33,8 +33,8 @@
 			{#each categories as [category, count]}
 				{@const config = CATEGORY_CONFIG[category]}
 				<span
-					class="inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded-full"
-					style="background-color: {config.color}20; color: {config.color}"
+					class="inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded-full text-radar-gray-700 dark:text-radar-gray-100"
+					style="background-color: {config.color}26"
 				>
 					<span
 						class="w-2 h-2 rounded-full"

@@ -68,7 +68,8 @@ class ContinuityCoordinator:
             async_client: Async Anthropic client for LLM calls.
             web_dir: Directory containing web/data/{date} folders.
             target_date: Current report date (YYYY-MM-DD).
-            lookback_days: Number of days to look back for historical items.
+            lookback_days: Calendar window (days) in which to look for the last
+                LOOKBACK_EDITIONS published editions.
         """
         self.async_client = async_client
         self.web_dir = web_dir
@@ -136,24 +137,46 @@ class ContinuityCoordinator:
 
         return category_reports
 
+    # 30 nov: con ediciones L-M-V, mirar "2 días de calendario" dejaba el lunes sin
+    # historial (sábado y domingo no tienen edición) y cuatro historias del viernes
+    # salieron como novedad. Ahora se miran las últimas N ediciones publicadas.
+    LOOKBACK_EDITIONS = 3
+
+    def _previous_editions(self) -> List[str]:
+        """Fechas de las últimas ediciones publicadas antes de la fecha objetivo, dentro
+        de una ventana de `lookback_days` días de calendario."""
+        target_dt = datetime.strptime(self.target_date, '%Y-%m-%d')
+        try:
+            names = os.listdir(self.data_dir)
+        except OSError:
+            return []
+        dates = []
+        for name in names:
+            try:
+                dt = datetime.strptime(name, '%Y-%m-%d')
+            except ValueError:
+                continue
+            if dt < target_dt and (target_dt - dt).days <= self.lookback_days:
+                dates.append(name)
+        return sorted(dates)[-self.LOOKBACK_EDITIONS:][::-1]
+
     def _load_historical_items(self) -> List[Dict[str, Any]]:
         """
-        Load historical items from previous days.
+        Load historical items from the previous published editions.
 
         Returns:
             List of historical item dicts with id, title, summary, category, date.
         """
         items = []
-        target_dt = datetime.strptime(self.target_date, '%Y-%m-%d')
-
-        for days_ago in range(1, self.lookback_days + 1):
-            check_date = target_dt - timedelta(days=days_ago)
-            date_str = check_date.strftime('%Y-%m-%d')
+        for date_str in self._previous_editions():
             date_dir = os.path.join(self.data_dir, date_str)
-
-            if not os.path.exists(date_dir):
-                logger.debug(f"No data directory for {date_str}")
-                continue
+            nota_ids = set()
+            try:
+                with open(os.path.join(date_dir, 'summary.json'), 'r', encoding='utf-8') as f:
+                    edition = (json.load(f).get('edition') or {})
+                nota_ids = {str(n.get('item_id')) for n in edition.get('notas') or [] if n.get('item_id')}
+            except Exception:
+                pass
 
             for category in self.CATEGORIES:
                 category_file = os.path.join(date_dir, f'{category}.json')
@@ -164,11 +187,12 @@ class ContinuityCoordinator:
                     with open(category_file, 'r', encoding='utf-8') as f:
                         data = json.load(f)
 
-                    # Get items from the category file
                     category_items = data.get('items', [])
 
-                    # Only take top items (to reduce context size)
-                    for item in category_items[:15]:
+                    # Top items (to reduce context size) plus every item that was a note.
+                    for pos, item in enumerate(category_items):
+                        if pos >= 15 and str(item.get('id', '')) not in nota_ids:
+                            continue
                         items.append({
                             'id': item.get('id', ''),
                             'date': date_str,

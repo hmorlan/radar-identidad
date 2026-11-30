@@ -624,6 +624,12 @@ class ResearchGatherer(BaseGatherer):
                     author = entry.get('author', entry.get('dc_creator', 'Unknown'))
                     tags = [tag.term for tag in entry.get('tags', []) if getattr(tag, 'term', None)]
 
+                    # 30 nov: correos automáticos del datatracker del IETF sin novedad
+                    # técnica ("Request for posting confirmation emailed to previous
+                    # authors") entraban como noticia de WIMSE.
+                    if identity_filter.is_ietf_admin_notice(title, content_text):
+                        continue
+
                     if is_trend_feed and not self._is_trend_ai_relevant(title, content_text, tags):
                         trend_filtered += 1
                         continue

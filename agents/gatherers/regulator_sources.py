@@ -54,6 +54,9 @@ COUNTRY_NAMES = {
     "EU": "Unión Europea",
     "GLOBAL": "Global",
     "LATAM": "Latinoamérica",
+    "HK": "Hong Kong",
+    "SG": "Singapur",
+    "GB": "Reino Unido",
 }
 
 # Palabras clave en la consulta: reducen lo que Google devuelve a temas del radar.
@@ -64,7 +67,7 @@ QUERY_KEYWORDS = (
 )
 
 # Países y ámbitos que se buscan en inglés (Google News de EE. UU.).
-ENGLISH_COUNTRIES = {"US", "EU", "GLOBAL"}
+ENGLISH_COUNTRIES = {"US", "EU", "GLOBAL", "HK", "SG", "GB"}
 
 # Consulta en inglés (reguladores de EE. UU. y la UE).
 QUERY_KEYWORDS_EN = (
@@ -199,6 +202,34 @@ PRESS_RELEASE_HOSTS = (
 )
 PRESS_RELEASE_PATH_RE = re.compile(
     r"/(?:press-?releases?|news-?releases?|pressemitteilung|sponsored|partner-content|brandpost)(?:/|-|$)", re.I)
+
+
+# 30 nov: publicaciones de Facebook de Milenio (post y video del mismo caso) entraron
+# como noticia y como duplicado; las redes no son medio.
+SOCIAL_HOSTS = ("facebook.com", "fb.watch", "instagram.com", "tiktok.com", "x.com",
+                "twitter.com", "youtube.com", "youtu.be", "threads.net", "linkedin.com")
+# Guías de consumo de temporada (Black Friday, Navidad): no cambian en quién confiar.
+CONSUMER_GUIDE_RE = re.compile(
+    r"^\W*(?:c[oó]mo (?:evitar|protegerte|protegerse|identificar|detectar|comprar)|"
+    r"\d+\s+consejos|consejos (?:para|de)|tips (?:para|de)|qu[eé] hacer si)\b", re.I)
+_AMP_PATH_RE = re.compile(r"/amp(?=/|$)", re.I)
+_AMP_QUERY_RE = re.compile(r"[?&](?:outputType=amp|amp=1)\b", re.I)
+
+
+def is_social_url(url: str) -> bool:
+    host = (urllib.parse.urlparse(url or "").hostname or "").lower()
+    return any(host == h or host.endswith("." + h) for h in SOCIAL_HOSTS)
+
+
+def canonical_url(url: str) -> str:
+    """Misma nota en AMP y normal: una sola URL para deduplicar."""
+    try:
+        p = urllib.parse.urlparse(url or "")
+    except ValueError:
+        return url or ""
+    path = _AMP_PATH_RE.sub("", p.path or "").rstrip("/")
+    query = "&".join(q for q in (p.query or "").split("&") if q and not _AMP_QUERY_RE.search("&" + q))
+    return urllib.parse.urlunparse((p.scheme, p.netloc, path, "", query, ""))
 
 
 def identity_filter_vendor(url: str) -> bool:
@@ -503,6 +534,12 @@ def collect(
             if spec.query and identity_filter_vendor(url):
                 logger.info(f"Empresas: sitio de un proveedor de identidad, se omite: {url[:100]}")
                 continue
+            if is_social_url(url):
+                logger.info(f"Reguladores: publicación de red social, se omite: {url[:100]}")
+                continue
+            if spec.query and CONSUMER_GUIDE_RE.search(clean_title(title)):
+                logger.info(f"Empresas: guía de consumo, se omite: {clean_title(title)[:80]}")
+                continue
             if spec.query and is_press_release_url(url):
                 logger.info(f"Empresas: comunicado o nota pagada, se omite: {url[:100]}")
                 continue
@@ -512,9 +549,11 @@ def collect(
             if spec.query and not names_subject(clean_title(title), spec):
                 logger.info(f"Empresas: el título no nombra a {spec.name}, se omite: {clean_title(title)[:80]}")
                 continue
-            if url in seen_urls or (seen and seen.seen_before(url, today)):
+            canon = canonical_url(url)
+            if url in seen_urls or canon in seen_urls or (seen and seen.seen_before(url, today)):
                 continue
             seen_urls.add(url)
+            seen_urls.add(canon)
             if seen:
                 seen.mark(url, today)
             src = entry.get("source") or {}

@@ -6,7 +6,7 @@
 	import { get } from 'svelte/store';
 	import { currentDate, availableDates, isLoading as storeLoading, resolveLatestDate } from '$lib/stores/dateStore';
 	import { loadDaySummary, loadCategoryData, preloadAdjacentDates, getAvailableDates } from '$lib/services/dataLoader';
-	import { parseDate } from '$lib/services/dateUtils';
+	import { parseDate, formatDate } from '$lib/services/dateUtils';
 	import type { DaySummary, CategoryData, Category } from '$lib/types';
 	import { CATEGORY_CONFIG } from '$lib/types';
 	import DateNavigator from '$lib/components/calendar/DateNavigator.svelte';
@@ -307,7 +307,7 @@
 			<a href={overviewHref} class="t-meta text-electric hover:underline">&larr; Volver a la edición</a>
 			<h1 class="t-display-hero text-ink mt-3">{config.title}</h1>
 			{#if categoryData}
-				<p class="t-meta text-ink-muted mt-2">{categoryData.total_items} notas analizadas · {effectiveDate}</p>
+				<p class="t-meta text-ink-muted mt-2">{categoryData.total_items} notas analizadas · {effectiveDate ? formatDate(effectiveDate) : ''}</p>
 			{/if}
 		</div>
 	{/if}
@@ -396,8 +396,8 @@
 					<div class="flex flex-wrap gap-2">
 						{#each categoryData.themes as theme}
 							<span
-								class="px-3 py-1.5 rounded-full text-sm font-medium"
-								style="background-color: {config?.color}20; color: {config?.color}"
+								class="px-3 py-1.5 rounded-full text-sm font-medium text-radar-gray-800 dark:text-radar-gray-100 border"
+								style="background-color: {config?.color}26; border-color: {config?.color}66"
 							>
 								{theme.name} ({theme.item_count})
 							</span>

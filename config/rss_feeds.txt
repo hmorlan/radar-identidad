@@ -166,6 +166,6 @@ https://www.iupana.com/feed/
 # MFA, sesiones, agentes con accesos, fraude. Agregadas sin check_feeds (la sesión no
 # tenía red): la alerta de fuentes caídas y la revisión técnica del lunes lo confirman.
 # Cisco Talos, ~3-5/semana
-https://blog.talosintelligence.com/rss/  filtro=identidad
+https://blog.talosintelligence.com/rss/
 # Palo Alto Networks Unit 42, ~3-5/semana
-https://unit42.paloaltonetworks.com/feed/  filtro=identidad
+https://unit42.paloaltonetworks.com/feed/

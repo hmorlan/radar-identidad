@@ -10,6 +10,8 @@ entrada (la principal, con el puntaje más alto del grupo) y las demás pasan a
 from __future__ import annotations
 
 import logging
+import re
+import unicodedata
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
 logger = logging.getLogger(__name__)
@@ -73,3 +75,43 @@ def fold_same_story(groups: Sequence[Sequence[str]], items: List[Any],
         logger.info("Un hecho, una entrada: %d notas plegadas en %d", len(folded),
                     len(set(folded.values())))
     return [a for a in items if a.item.id not in folded], folded
+
+
+_AMP = re.compile(r"/amp(?=/|$)|[?&](?:outputType=amp|amp=1)\b", re.I)
+_VIDEO_MARK = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]|📹|🔴|\(video\)|\bvideo\b", re.I)
+
+
+def _title_key(title: str) -> str:
+    t = _VIDEO_MARK.sub(" ", title or "")
+    t = re.sub(r"^\s*[A-ZÁÉÍÓÚÑ ]{3,20}\.\s*\.?\s*", "", t)  # "MILENIO. . " delante
+    t = unicodedata.normalize("NFKD", t.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    words = re.findall(r"[a-z0-9]+", t)
+    return " ".join(words[:14]) if len(words) >= 6 else ""
+
+
+def _url_key(url: str) -> str:
+    u = _AMP.sub("", (url or "").split("#")[0]).rstrip("/").lower()
+    return re.sub(r"^https?://(www\.)?", "", u)
+
+
+def exact_duplicate_groups(items: Sequence[Any]) -> List[List[str]]:
+    """Grupos que no necesitan al modelo: misma URL (también AMP) o mismo título.
+
+    30 nov: mismo_hecho solo cubre los candidatos del ranking; la versión AMP de la
+    alerta de la Policía Cibernética, el post y el video de Facebook del caso
+    BanCoppel y dos notas iguales del mismo medio quedaron como entradas separadas."""
+    buckets: Dict[str, List[str]] = {}
+    for a in items:
+        it = a.item
+        for key in (("u:" + _url_key(it.url)) if it.url else "", ("t:" + _title_key(it.title)) if _title_key(it.title) else ""):
+            if key:
+                buckets.setdefault(key, []).append(it.id)
+    groups: List[List[str]] = []
+    seen: set = set()
+    for ids in buckets.values():
+        ids = [i for i in dict.fromkeys(ids) if i not in seen]
+        if len(ids) >= 2:
+            seen.update(ids)
+            groups.append(ids)
+    return groups

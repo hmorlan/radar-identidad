@@ -38,6 +38,8 @@ fusionauth.io | FusionAuth
 jumio.com | Jumio
 onfido.com | Onfido
 sumsub.com | Sumsub
+id.me | ID.me
+hopae.com | Hopae
 veriff.com | Veriff
 socure.com | Socure
 incode.com | Incode
@@ -50,6 +52,7 @@ daon.com | Daon
 signicat.com | Signicat
 entrust.com | Entrust
 osd.at | Österreichische Staatsdruckerei, OSD
+staatsdruckerei.at | Österreichische Staatsdruckerei, OSD
 youniqx.com | youniqx
 shuftipro.com | Shufti, Shufti Pro
 facetec.com | FaceTec

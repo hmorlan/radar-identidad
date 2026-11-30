@@ -71,3 +71,10 @@ US | FinCEN | fincen.gov
 # ===== Unión Europea (agregado 2026-11-12) =====
 # ENISA, agencia de ciberseguridad de la UE; no tiene RSS. Se consulta en inglés.
 EU | ENISA | enisa.europa.eu
+
+# ===== Supervisores fuera de LatAm y la UE (agregado 2026-11-30, decisión de Hiram) =====
+# Marcan pauta en agentes de IA e identidad en el sector financiero (p. ej. la HKMA con
+# su registro de agentes de IA en banca). Por Google News, en inglés.
+HK | HKMA | hkma.gov.hk
+SG | MAS | mas.gov.sg
+GB | FCA | fca.org.uk

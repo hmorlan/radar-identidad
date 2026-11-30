@@ -97,7 +97,7 @@ class RevisionMecanicaTest(unittest.TestCase):
         summary = {"executive_summary": "## Regulación y Latinoamérica\n- **CORRECTIV** publicó algo en Alemania.",
                    "edition": {"notas": [{"item_id": "r1", "title": "Reniec habilita el DNI digital en PerúPass",
                                           "url": "https://gestion.pe/x", "source": "Lo último",
-                                          "que_paso": "Reniec…"}]}}
+                                          "que_paso": "Reniec habilita el DNI digital."}]}}
         news = {"items": [{"id": "n1", "source": "Page 2 – Biometric Update", "author": "Unknown",
                            "summary": "Also flagged in yesterday's Social roundup, Alemania…"},
                           {"id": "n2", "source": "PYMNTS.com", "author": "",

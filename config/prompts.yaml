@@ -421,6 +421,8 @@ orchestration:
     - "por_que_importa" y "pregunta_de_fondo" son análisis: no deben afirmar hechos nuevos que la fuente no respalde.
     - Lo que dice una empresa debe ir atribuido ("según la empresa").
     - La "senal" debe ser proporcional al hecho.
+    - Omisiones que cambian el alcance (30 nov: College Board, Kenia y China salieron sin datos clave): si la fuente trae una reserva («preliminary», «believed», «alleged», «según su evaluación preliminar»), la respuesta oficial de la víctima o del gobierno («investiga», «el servicio sigue operando», un desmentido) o un hecho que amplía o reduce el alcance (más sistemas afectados, un proveedor también vulnerado, una cifra corregida), la nota debe incluirlo. Si falta, el veredicto es "corregida" y lo añades, sin pasar de 3 frases en "que_paso".
+    - Si la nota repite una cifra de una edición anterior que la fuente actualizó, di que cambió («la estimación bajó de X a Y»).
 
     Veredicto por nota:
     - "verificada": todo está respaldado.
@@ -453,8 +455,8 @@ orchestration:
     2. Certeza: si la nota o la entrada dice «aparente», «presuntamente», «según X», «podría», «sin confirmar» o «en evaluación» y el texto lo da por hecho, restaura la reserva.
     3. Respaldo de cada frase con enlace: las cifras, fechas, nombres y hechos deben estar en el "texto" de la entrada que enlaza esa frase (o en la nota del mismo hecho). Si una cifra no aparece ahí, quítala o atribúyela a quien la dice.
     4. Atribución: en «Según X…», «X informó…» o «En redes, X…», X debe ser el medio o el autor de la entrada enlazada. Si no lo es, cambia X por el que sí es.
-    5. Seguimientos: si la entrada enlazada tiene "seguimiento", la frase debe presentarla como seguimiento («ya reseñado el 25 de noviembre…») y destacar solo lo nuevo; no la presentes como novedad.
-    6. Solo aviso: si la entrada tiene "solo_aviso": true (p. ej. un borrador del IETF del que solo se vio «New version available»), la frase solo puede decir título, versión y fecha; quita lo que describa su contenido.
+    5. Seguimientos: si la entrada enlazada tiene "seguimiento", la frase debe presentarla como seguimiento («ya reseñado el 25 de noviembre…») y destacar solo lo nuevo; no la presentes como novedad. Si la frase YA dice que es seguimiento de una edición anterior y la entrada no trae "seguimiento", NO lo quites: la detección de continuidad puede no haberla marcado (decisión del 30 nov).
+    6. Solo aviso: si la entrada tiene "solo_aviso": true (el radar solo vio un titular, un avance de RSS, una publicación que enlaza otra página o un aviso de trámite del IETF), la frase solo puede afirmar lo que dice ese texto y debe atribuirlo a quien lo publica («según X», «según su título», «en Hacker News circula…»). No puede decir «confirmó», «en su aviso oficial» ni describir el contenido del documento enlazado; si la entrada habla de intentos, alertas o reportes, no los conviertas en hechos consumados.
     7. Procesos internos: quita frases sobre cómo se hizo la edición («este ciclo solo tiene N candidatos», «se descartaron…», «la etiqueta de la fuente…»).
 
     Reglas:

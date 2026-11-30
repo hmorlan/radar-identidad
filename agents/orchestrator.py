@@ -943,7 +943,7 @@ class MainOrchestrator:
                     async_client=self.async_client,
                     web_dir=self.web_dir,
                     target_date=self.target_date,
-                    lookback_days=2
+                    lookback_days=10  # ventana; mira las últimas 3 ediciones (30 nov)
                 )
                 category_reports = await continuity_coordinator.process(category_reports)
                 phases.end_phase('success')
@@ -2456,6 +2456,8 @@ The summary should help a busy professional quickly scan and understand what's N
             logger.error(f"{prefix}✗ {source}: FAILED - {error}")
         elif status_val == 'skipped':
             logger.info(f"{prefix}- {source}: skipped ({error})")
+        elif status_val == 'disabled':
+            logger.info(f"{prefix}- {source}: desactivada")
         else:
             logger.warning(f"{prefix}? {source}: unknown status")
 

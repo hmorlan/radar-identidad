@@ -78,8 +78,37 @@ _SPONSORED_RE = re.compile(
 )
 
 
-def is_sponsored(title: str) -> bool:
-    return bool(_SPONSORED_RE.search(title or ""))
+_SPONSORED_AUTHOR_RE = re.compile(r"^\s*(?:sponsored by|presented by|patrocinado por|en colaboraci[oó]n con)\b", re.I)
+# 30 nov: tribuna en Biometric Update firmada "By Kateryna Halkina, Senior Business
+# Development Manager": la firma no trae el nombre de la empresa, pero el cargo comercial
+# delata una tribuna de proveedor (política B).
+_VENDOR_BYLINE_RE = re.compile(
+    r"^\s*by\s+[^,\n]{3,60},\s*(?:the\s+)?(?:senior\s+|global\s+|head of\s+)?"
+    r"(?:business development|sales|marketing|product marketing|partnerships|"
+    r"chief [a-z ]{2,30} officer|ceo|cto|coo|cmo|founder|co-?founder|vice president|vp)\b",
+    re.I,
+)
+
+
+_IETF_ADMIN_RE = re.compile(
+    r"request for posting confirmation|posting confirmation emailed|"
+    r"submission of .* awaits|\bmanual post requested\b",
+    re.I,
+)
+
+
+def is_ietf_admin_notice(title: str, content: str) -> bool:
+    """Avisos administrativos del datatracker del IETF que no dicen nada del borrador."""
+    return bool(_IETF_ADMIN_RE.search(f"{title or ''} {(content or '')[:300]}"))
+
+
+def is_sponsored(title: str, author: str = "", content: str = "") -> bool:
+    """Webinars, contenido patrocinado y tribunas firmadas por un cargo comercial."""
+    if _SPONSORED_RE.search(title or ""):
+        return True
+    if _SPONSORED_AUTHOR_RE.search(author or ""):
+        return True
+    return bool(_VENDOR_BYLINE_RE.search((content or "")[:300]))
 
 
 # 27 nov (política B de proveedores, config/proveedores.txt): fuera de las listas lo

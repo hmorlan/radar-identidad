@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 
 EXACT = {
+    "stories by juan pablo castro on medium": "Juan Pablo Castro (Cybersecurity Compass)",
     "security news | techcrunch": "TechCrunch",
     "www.theregister.com - articles": "The Register",
     "darkreading": "Dark Reading",
@@ -31,7 +32,8 @@ EXACT = {
 # Dominios de artículos que llegan desde redes (Bluesky, Hacker News): la nota
 # enlaza al original y muestra el nombre del medio, no el dominio.
 HOSTS = {
-    "theregister.com": "The Register", "ncsc.gov.uk": "NCSC (Reino Unido)", "techcrunch.com": "TechCrunch",
+    "theregister.com": "The Register", "ncsc.gov.uk": "NCSC (Reino Unido)",
+    "mezha.net": "Mezha", "elporvenir.mx": "El Porvenir", "abc.es": "ABC", "techcrunch.com": "TechCrunch",
     "bleepingcomputer.com": "BleepingComputer", "thehackernews.com": "The Hacker News",
     "darkreading.com": "Dark Reading", "wired.com": "WIRED", "es.wired.com": "WIRED en Español",
     "therecord.media": "The Record", "krebsonsecurity.com": "Krebs on Security",
@@ -74,6 +76,10 @@ GENERIC = {"lo último", "lo ultimo", "últimas noticias", "ultimas noticias", "
 _PAGE_PREFIX = re.compile(r"^page\s+\d+\s*[-–|]\s*", re.I)
 
 
+_MEDIUM = re.compile(r"^stories by (.+) on medium$", re.I)
+_FEED_WORD = re.compile(r"\b(?:rss|feed)\b", re.I)
+
+
 def display_source(name: str, url: str = "") -> str:
     """Nombre del medio para mostrar: limpia el título del feed y, si queda genérico o
     como un dominio pelón, lo saca del dominio del enlace."""
@@ -81,13 +87,17 @@ def display_source(name: str, url: str = "") -> str:
 
     cleaned = clean_source(_PAGE_PREFIX.sub("", (name or "").strip())).rstrip(" .,;:")
     host = (urlparse(url or "").hostname or "").lower().removeprefix("www.")
+    m = _MEDIUM.match(cleaned)
+    if m:  # "Stories by X on Medium": blog de autor, se cita por su nombre
+        return f"{m.group(1).strip()} (Medium)"
     generic = (cleaned.lower() in GENERIC or bool(_HOST_RE.match(cleaned.lower().removeprefix("www.")))
-               or ", " in cleaned)  # "El Piñero, Periodismo y Debate": lema del feed
+               or ", " in cleaned  # "El Piñero, Periodismo y Debate": lema del feed
+               or bool(_FEED_WORD.search(cleaned)))  # "SCM feed for Latest", "RSS de noticias de…"
     if generic and host:
         for h in (host, ".".join(host.split(".")[-2:]), ".".join(host.split(".")[-3:])):
             if h in HOSTS:
                 return HOSTS[h]
-        if cleaned.lower() in GENERIC:
+        if cleaned.lower() in GENERIC or _FEED_WORD.search(cleaned):
             return host
     return cleaned
 
@@ -115,11 +125,18 @@ def clean_source(name: str) -> str:
 _AUTOR_GENERICO = {"unknown", "desconocido", "n/a", "newsletter", "admin", "staff", "editor",
                    "redacción", "redaccion", "editorial", "news desk"}
 _EMAIL = re.compile(r"\S+@\S+\.\w+")
+# 30 nov: "SC Staff", "ID Tech Editorial Team", "Redacción CSL", "(System)" y
+# "Sponsored by Webz.io" no coincidían con la lista exacta. Compartido con el lint.
+AUTOR_GENERICO_RE = re.compile(
+    r"\b(?:staff|editorial team|editorial staff|redacci[oó]n|newsroom|news desk|"
+    r"equipo editorial|sponsored by|patrocinado)\b|^\(?system\)?$|^admin$",
+    re.I,
+)
 
 
 def clean_author(author, source: str = "") -> str:
     a = str(author or "").strip()
-    if not a or a.lower() in _AUTOR_GENERICO:
+    if not a or a.lower() in _AUTOR_GENERICO or AUTOR_GENERICO_RE.search(a):
         return ""
     if _EMAIL.search(a) and not a.startswith("@"):  # @usuario@instancia es Mastodon, no correo
         return ""

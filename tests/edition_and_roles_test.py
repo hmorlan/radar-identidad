@@ -168,8 +168,8 @@ class CoherenceTest(NoNetwork):
         edition = asyncio.run(en.build_edition(client, FakePrompts(), _reports(), "2026-11-06",
                                                derived=dict(self.DERIVED)))
         self.assertEqual(client.calls[-1]["caller"], "orchestrator.edition_coherence")
-        # 27 nov: la fase 4.4 verifica el resumen con Opus (DEEP).
-        self.assertEqual(client.calls[-1]["profile"], ThinkingLevel.DEEP)
+        # 30 nov: la fase 4.4 verifica el resumen con Opus en STANDARD (costo).
+        self.assertEqual(client.calls[-1]["profile"], ThinkingLevel.STANDARD)
         self.assertEqual(len(edition.ajustes), 1)
         self.assertEqual(edition.degradations, [])
         again = en.Edition.from_dict(edition.to_dict())

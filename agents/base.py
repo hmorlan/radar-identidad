@@ -1603,10 +1603,11 @@ Every entry needs a nonempty summary and reasoning and a numeric score 0-100.
 
         # Un hecho, una entrada (Radar de Identidad, 2026-11-20): las notas que
         # cuentan el mismo hecho se pliegan en la principal ("También lo cubren").
-        if ranking_result.get('mismo_hecho'):
-            from .same_story import fold_same_story
-            analyzed_items, folded = fold_same_story(
-                ranking_result['mismo_hecho'], analyzed_items, top_ids)
+        from .same_story import exact_duplicate_groups, fold_same_story
+        # 30 nov: también los duplicados exactos (URL o título) fuera del ranking.
+        groups = list(ranking_result.get('mismo_hecho') or []) + exact_duplicate_groups(analyzed_items)
+        if groups:
+            analyzed_items, folded = fold_same_story(groups, analyzed_items, top_ids)
             top_ids = list(dict.fromkeys(folded.get(i, i) for i in top_ids))
         id_to_rank = {id: i for i, id in enumerate(top_ids)}
 

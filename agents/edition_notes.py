@@ -32,7 +32,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .base import AnalyzedItem, CategoryReport, extract_json_str
 from .llm_client import ThinkingLevel, attempt_timeout
-from generators.source_names import clean_source
+from generators.source_names import clean_author, clean_source, display_source
 from .prompt_security import build_fenced_user_message, build_hardened_system, new_fence_nonce
 
 logger = logging.getLogger(__name__)
@@ -289,6 +289,22 @@ def _clip(text: Optional[str], limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
+def _clip_sentence(text: Optional[str], limit: int) -> str:
+    """Como _clip, pero para texto publicado: corta en la última oración completa.
+
+    30 nov: el «Qué pasó» de SudoBench terminó en «…solo ll…» y se perdieron las
+    cifras en que se apoyaba «Por qué importa»."""
+    text = " ".join((text or "").split())
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    cut = max(head.rfind(". "), head.rfind(".» "), head.rfind('." '))
+    if cut >= limit // 2:
+        logger.warning(f"Texto de nota recortado a la última oración ({len(text)} > {limit} caracteres)")
+        return head[:cut + 1].rstrip()
+    return _clip(text, limit)
+
+
 def candidates_context(candidates: Iterable[Tuple[str, AnalyzedItem]]) -> str:
     records = []
     for category, a in candidates:
@@ -323,8 +339,8 @@ def parse_notes(content: str, by_id: Dict[str, Tuple[str, AnalyzedItem]], max_no
         if item_id not in by_id or any(n.item_id == item_id for n in edition.notas):
             continue
         senal = str(raw.get("senal") or "").strip().lower()
-        que_paso = _clip(raw.get("que_paso"), 900)
-        por_que = _clip(raw.get("por_que_importa"), 900)
+        que_paso = _clip_sentence(raw.get("que_paso"), 900)
+        por_que = _clip_sentence(raw.get("por_que_importa"), 900)
         titulo = _clip(raw.get("titulo"), 180)
         if senal not in SIGNALS or not (que_paso and por_que and titulo):
             logger.warning("Nota descartada por formato inválido: %s", item_id)
@@ -401,7 +417,7 @@ def apply_fact_check(edition: Edition, content: str) -> Edition:
                 new = review.get(field_name)
                 if isinstance(new, str) and new.strip():
                     target = "title" if field_name == "titulo" else field_name
-                    setattr(note, target, _clip(new, 900))
+                    setattr(note, target, _clip_sentence(new, 900))
             senal = str(review.get("senal") or "").strip().lower()
             if senal in SIGNALS:
                 note.senal = senal
@@ -453,9 +469,28 @@ LINKED_MAX = 70
 LINKED_CLIP = 1200
 
 
-def _solo_aviso(text: str) -> bool:
-    t = (text or "").strip().lower()
-    return t.startswith("new version available") or len(t) < 120
+_URL = re.compile(r"https?://\S+")
+_HN_POINTS = re.compile(r"\d+\s+puntos?\s+y\s+\d+\s+comentarios?[^\n]*|\d+\s+points?\b[^\n]*", re.I)
+_IETF_TRAMITE = re.compile(
+    r"new version available|request for posting confirmation|posting confirmation emailed|"
+    r"review by \w+ completed|last call review|iesg evaluation|state changed", re.I)
+# 30 nov: el avance de RSS de BleepingComputer sobre pCloud, una publicación de Bluesky
+# con título y URL y un envío de Hacker News pasaban de 120 caracteres y contaban como
+# texto leído; el resumen convirtió "intentos" en "accesos". Un texto real tiene más.
+SOLO_AVISO_MIN = 400
+
+
+def _solo_aviso(text: str, title: str = "") -> bool:
+    """True si el radar solo vio un aviso, un titular o un avance, no el contenido."""
+    t = (text or "").strip()
+    if _IETF_TRAMITE.search(t[:300]):
+        return True
+    t = _URL.sub(" ", t)
+    t = _HN_POINTS.sub(" ", t)
+    t = t.replace("[...]", " ").replace("[…]", " ")
+    if title:
+        t = t.replace(title.strip(), " ")
+    return len(" ".join(t.split())) < SOLO_AVISO_MIN
 
 
 def linked_entries(derived: Dict[str, str], linked: Optional[Dict[str, Tuple[str, AnalyzedItem]]]) -> List[Dict[str, Any]]:
@@ -475,10 +510,13 @@ def linked_entries(derived: Dict[str, str], linked: Optional[Dict[str, Tuple[str
         content = source_text(it, LINKED_CLIP)
         out.append({
             "id": iid, "categoria": cat, "titulo": _clip(getattr(a, "titulo", "") or it.title, 300),
-            "titulo_original": _clip(it.title, 300), "medio": it.source, "autor": it.author,
+            "titulo_original": _clip(it.title, 300),
+            # 30 nov: "SCM feed for Latest" llegó crudo y el resumen escribió «SCM».
+            "medio": display_source(it.source or "", it.url or ""),
+            "autor": clean_author(it.author, it.source or ""),
             "fecha": str(it.published)[:10], "resumen_del_analisis": _clip(a.summary, 600),
             "texto": content,
-            "solo_aviso": _solo_aviso(it.content),
+            "solo_aviso": _solo_aviso(it.content, it.title),
             "seguimiento": ({"tipo": getattr(cont, "continuation_type", ""),
                              "fecha_original": getattr(cont, "original_date", "")} if cont else None),
         })
@@ -591,7 +629,9 @@ async def reconcile_derived(
                     task_line="Revisa los textos cercados contra las notas y las entradas que "
                               "enlazan, según tus instrucciones de sistema.")}],
                 system=build_hardened_system(prompt, nonce),
-                profile=ThinkingLevel.DEEP,
+                # 30 nov: en DEEP (effort max) costó US$2.13 por edición, 3 veces lo
+                # estimado; STANDARD (effort xhigh) para quedar bajo US$100 al mes.
+                profile=ThinkingLevel.STANDARD,
                 caller="orchestrator.edition_coherence",
             )
         texts = {TITULAR_FIELD: edition.titular, **derived}

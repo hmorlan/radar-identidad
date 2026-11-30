@@ -12,7 +12,7 @@ from urllib.parse import urljoin, urlparse
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import feedparser
@@ -206,6 +206,7 @@ class NewsGatherer(BaseGatherer):
         use_proxy = getattr(feed, 'use_proxy', None)
         filtro = getattr(feed, 'filtro', None)
         filtered_out = 0
+        descartes: Dict[str, int] = {}
         # Default: proxied session (which only carries a proxy if one is set).
         # proxy=off -> direct session that bypasses the proxy entirely.
         session = self.direct_session if use_proxy is False else self.feed_session
@@ -294,13 +295,16 @@ class NewsGatherer(BaseGatherer):
                 title = row['title']
                 url = row['link']
 
-                if identity_filter.is_sponsored(title):
+                if identity_filter.is_sponsored(title, row.get('author') or '', content_text):
                     filtered_out += 1
+                    descartes['patrocinado'] = descartes.get('patrocinado', 0) + 1
                     continue
                 # Política B (27 nov): ni el sitio ni la firma de un proveedor de
                 # identidad, fraude o verificación (config/proveedores.txt).
                 if identity_filter.is_identity_vendor(url, row.get('author') or ''):
                     filtered_out += 1
+                    descartes['proveedor'] = descartes.get('proveedor', 0) + 1
+                    logger.info(f"  Proveedor (política B) descartado: {title[:90]}")
                     continue
 
                 # Fuentes ruidosas: solo entradas con tema de identidad.
@@ -333,7 +337,8 @@ class NewsGatherer(BaseGatherer):
                 logger.error(f"Error processing entry from {feed_url}: {e}")
 
         if filtered_out:
-            logger.info(f"filtro=identidad descartó {filtered_out} entradas de {feed_url}")
+            detalle = f" (de ellas {descartes})" if descartes else ""
+            logger.info(f"filtro=identidad descartó {filtered_out} entradas de {feed_url}{detalle}")
         logger.debug(f"Collected {len(articles)} articles from {feed_url}")
 
         return articles

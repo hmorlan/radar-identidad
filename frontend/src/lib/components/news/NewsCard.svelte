@@ -181,7 +181,7 @@
 	{#if item.themes && item.themes.length > 0}
 		<div class="flex flex-wrap gap-2 mb-3">
 			{#each item.themes as theme}
-				<span class="text-xs px-2 py-1 rounded-full bg-radar-gray-100 dark:bg-radar-gray-700 text-radar-gray-600 dark:text-radar-gray-400">
+				<span class="text-xs px-2 py-1 rounded-full bg-radar-gray-100 dark:bg-radar-gray-700 text-radar-gray-600 dark:text-radar-gray-100">
 					{theme}
 				</span>
 			{/each}
