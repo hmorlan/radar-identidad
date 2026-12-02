@@ -479,11 +479,14 @@ class ThinkingLevel(IntEnum):
 # Map internal pipeline analysis profiles to Opus 4.7+ effort levels. Effort is
 # the provider-facing reasoning knob; the enum values only remain for older
 # manual-thinking models and backwards-compatible call sites.
+# 2 dic (decisión de Hiram, opción A): las llamadas de Opus pasan de "max" a "xhigh"
+# para que la verificación del resumen vuelva a Opus y el mes quepa en US$100. Se
+# puede regresar a "max" con LLM_EFFORT_DEEP=max / LLM_EFFORT_ULTRATHINK=max.
 BUDGET_TO_EFFORT = {
     ThinkingLevel.QUICK: "high",
     ThinkingLevel.STANDARD: "xhigh",
-    ThinkingLevel.DEEP: "max",
-    ThinkingLevel.ULTRATHINK: "max",
+    ThinkingLevel.DEEP: os.environ.get("LLM_EFFORT_DEEP", "xhigh"),
+    ThinkingLevel.ULTRATHINK: os.environ.get("LLM_EFFORT_ULTRATHINK", "xhigh"),
 }
 
 # Opus 4.7+ adaptive thinking does not use fixed thinking budgets. Keep the

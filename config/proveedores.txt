@@ -40,6 +40,10 @@ onfido.com | Onfido
 sumsub.com | Sumsub
 id.me | ID.me
 hopae.com | Hopae
+yoti.com | Yoti
+id-pal.com | ID-Pal
+cheqd.io | cheqd
+authrty.com | Authrty
 veriff.com | Veriff
 socure.com | Socure
 incode.com | Incode

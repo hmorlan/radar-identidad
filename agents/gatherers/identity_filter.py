@@ -83,7 +83,7 @@ _SPONSORED_AUTHOR_RE = re.compile(r"^\s*(?:sponsored by|presented by|patrocinado
 # Development Manager": la firma no trae el nombre de la empresa, pero el cargo comercial
 # delata una tribuna de proveedor (política B).
 _VENDOR_BYLINE_RE = re.compile(
-    r"^\s*by\s+[^,\n]{3,60},\s*(?:the\s+)?(?:senior\s+|global\s+|head of\s+)?"
+    r"^\s*(?:guest post\s+)?by\s+[^,\n]{3,60},\s*(?:the\s+)?(?:senior\s+|global\s+|head of\s+)?"
     r"(?:business development|sales|marketing|product marketing|partnerships|"
     r"chief [a-z ]{2,30} officer|ceo|cto|coo|cmo|founder|co-?founder|vice president|vp)\b",
     re.I,
@@ -102,9 +102,19 @@ def is_ietf_admin_notice(title: str, content: str) -> bool:
     return bool(_IETF_ADMIN_RE.search(f"{title or ''} {(content or '')[:300]}"))
 
 
+# 2 dic: anuncios de webinars de ID-Pal y Shufti en Biometric Update sin "Webinar:" en
+# el título; se reconocen por el cuerpo.
+_WEBINAR_BODY_RE = re.compile(
+    r"\b(?:join|register|regístrate|inscríbete)\b[^.]{0,120}\b(?:webinar|panel discussion|"
+    r"live session|seminario web|sesión en vivo)\b|\b(?:webinar|seminario web)\b[^.]{0,80}\b(?:register|registro|on demand)\b",
+    re.I)
+
+
 def is_sponsored(title: str, author: str = "", content: str = "") -> bool:
     """Webinars, contenido patrocinado y tribunas firmadas por un cargo comercial."""
     if _SPONSORED_RE.search(title or ""):
+        return True
+    if _WEBINAR_BODY_RE.search((content or "")[:600]):
         return True
     if _SPONSORED_AUTHOR_RE.search(author or ""):
         return True

@@ -32,20 +32,42 @@ def is_latam(nota: Dict[str, Any]) -> bool:
 _SECCION = re.compile(r"^#{2,4}\s*[^\n]*latinoam[^\n]*$", re.I | re.M)
 
 
-def ensure_latam_in_summary(summary: str, notas: List[Dict[str, Any]], date: str) -> str:
-    """Agrega al resumen una viñeta por cada nota de la región que no enlace. La viñeta
-    usa solo el título y la fuente de la nota (ya verificada): no agrega hechos."""
-    faltan = [n for n in notas if is_latam(n) and f"#item-{n.get('item_id')}" not in (summary or "")]
-    if not faltan:
-        return summary
-    bullets = "\n".join(
-        f"- Según {n.get('source') or 'la fuente'}: [{str(n.get('title') or '').strip()}]"
-        f"(/?date={date}&category={n.get('category') or 'news'}#item-{n.get('item_id')})."
-        for n in faltan)
-    m = _SECCION.search(summary or "")
+def _bullet(n: Dict[str, Any], date: str) -> str:
+    from generators.source_names import display_source
+    medio = display_source(str(n.get("source") or ""), str(n.get("url") or "")) or "la fuente"
+    return (f"- Según {medio}: [{str(n.get('title') or '').strip()}]"
+            f"(/?date={date}&category={n.get('category') or 'news'}#item-{n.get('item_id')}).")
+
+
+def _insert(summary: str, section: re.Pattern, header: str, bullets: str) -> str:
+    m = section.search(summary or "")
     if m:
         nxt = re.search(r"^#{2,4}\s", summary[m.end():], re.M)
         pos = m.end() + (nxt.start() if nxt else len(summary) - m.end())
         before = summary[:pos].rstrip("\n")
-        return before + "\n" + bullets + "\n\n" + summary[pos:].lstrip("\n") if summary[pos:].strip() else before + "\n" + bullets + "\n"
-    return (summary or "").rstrip("\n") + "\n\n#### Latinoamérica y España\n" + bullets + "\n"
+        rest = summary[pos:].lstrip("\n")
+        return before + "\n" + bullets + "\n\n" + rest if rest.strip() else before + "\n" + bullets + "\n"
+    # Sin la sección: antes de «Qué vigilar» si existe, si no al final.
+    q = re.search(r"^#{2,4}\s*Qu[eé] vigilar", summary or "", re.I | re.M)
+    if q:
+        return summary[:q.start()].rstrip("\n") + f"\n\n#### {header}\n" + bullets + "\n\n" + summary[q.start():]
+    return (summary or "").rstrip("\n") + f"\n\n#### {header}\n" + bullets + "\n"
+
+
+_LO_QUE_CAMBIA = re.compile(r"^#{2,4}\s*Lo que cambia[^\n]*$", re.I | re.M)
+
+
+def ensure_latam_in_summary(summary: str, notas: List[Dict[str, Any]], date: str) -> str:
+    """Agrega al resumen una viñeta por cada nota de la edición que no enlace: las de la
+    región en su sección y (2 dic, la FCA faltó) las demás en «Lo que cambia». La
+    viñeta usa solo el título y la fuente de la nota (ya verificada): no agrega hechos."""
+    faltan = [n for n in notas if f"#item-{n.get('item_id')}" not in (summary or "")]
+    region = [n for n in faltan if is_latam(n)]
+    otras = [n for n in faltan if not is_latam(n)]
+    if region:
+        summary = _insert(summary, _SECCION, "Regulación, Latinoamérica y España",
+                          "\n".join(_bullet(n, date) for n in region))
+    if otras:
+        summary = _insert(summary, _LO_QUE_CAMBIA, "Lo que cambia",
+                          "\n".join(_bullet(n, date) for n in otras))
+    return summary

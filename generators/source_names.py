@@ -33,7 +33,9 @@ EXACT = {
 # enlaza al original y muestra el nombre del medio, no el dominio.
 HOSTS = {
     "theregister.com": "The Register", "ncsc.gov.uk": "NCSC (Reino Unido)",
-    "mezha.net": "Mezha", "elporvenir.mx": "El Porvenir", "abc.es": "ABC", "techcrunch.com": "TechCrunch",
+    "mezha.net": "Mezha", "elporvenir.mx": "El Porvenir", "abc.es": "ABC",
+    "cointelegraph.com": "Cointelegraph", "unite.ai": "Unite.AI",
+    "sphericalcowconsulting.com": "Heather Flanagan (Spherical Cow)", "techcrunch.com": "TechCrunch",
     "bleepingcomputer.com": "BleepingComputer", "thehackernews.com": "The Hacker News",
     "darkreading.com": "Dark Reading", "wired.com": "WIRED", "es.wired.com": "WIRED en Español",
     "therecord.media": "The Record", "krebsonsecurity.com": "Krebs on Security",

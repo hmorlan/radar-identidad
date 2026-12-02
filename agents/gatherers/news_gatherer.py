@@ -193,6 +193,28 @@ class NewsGatherer(BaseGatherer):
 
         return articles
 
+    @staticmethod
+    def _sanitize_xml(content: bytes) -> bytes:
+        content = re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", content or b"")
+        return re.sub(rb"&(?!#?\w{1,10};)", b"&amp;", content)
+
+    def _reparse_tolerant(self, session, feed_url: str, content: bytes):
+        parsed = feedparser.parse(self._sanitize_xml(content))
+        if parsed.entries:
+            logger.info(f"Feed con XML mal formado recuperado al limpiarlo: {feed_url}")
+            return parsed
+        try:
+            time.sleep(5)
+            again = session.get(feed_url, timeout=30)
+            again.raise_for_status()
+            parsed = feedparser.parse(self._sanitize_xml(again.content))
+        except requests.RequestException as e:
+            logger.warning(f"FUENTE SIN ENTRADAS: {feed_url} (reintento falló: {e})")
+            return parsed
+        if not parsed.entries:
+            logger.warning(f"FUENTE SIN ENTRADAS: {feed_url} (XML mal formado tras reintentar)")
+        return parsed
+
     def _fetch_feed(self, feed) -> List[CollectedItem]:
         """Fetch and parse a single RSS feed.
 
@@ -232,6 +254,11 @@ class NewsGatherer(BaseGatherer):
                     "content-type": response.headers.get("content-type", "")
                 }
             )
+
+            if parsed.bozo and not parsed.entries:
+                # 2 dic: ID Tech Wire devolvió XML mal formado y trajo 0 entradas (se perdió
+                # lo de Australia). Se limpia el XML y, si sigue vacío, se pide otra vez.
+                parsed = self._reparse_tolerant(session, feed_url, response.content)
 
             if parsed.bozo:
                 # CharacterEncodingOverride is benign - feedparser handles it correctly

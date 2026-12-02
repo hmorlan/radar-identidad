@@ -67,6 +67,12 @@ todas mismo misma ademas además hacia that this with from have been their which
 dice dijo informa informó afirma reporta publicó publica nueva nuevo nuevos nuevas""".split())
 
 
+def frase_ini(texto: str, pos: int) -> int:
+    """Inicio de la oración que contiene pos."""
+    previo = texto[:pos]
+    return max(previo.rfind(". "), previo.rfind("\n"), previo.rfind("; ")) + 1
+
+
 def _raices(texto: str) -> set:
     import unicodedata
     t = unicodedata.normalize("NFKD", (texto or "").lower())
@@ -115,6 +121,14 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
                 add("comentario_interno", f"{name}:{path}", f"«{m_int.group(0)}» … {value[:120]}")
 
     notas = (summary.get("edition") or {}).get("notas") or []
+    # 2 dic: nota cuya entrada ya tiene seguimiento confirmado y no lo dice.
+    for i, n in enumerate(notas):
+        cat = n.get("category") or "news"
+        item = next((it for it in (docs.get(f"{cat}.json") or {}).get("items") or []
+                     if str(it.get("id")) == str(n.get("item_id"))), None)
+        if item and item.get("continuation") and not str(n.get("que_paso") or "").lower().startswith("seguimiento"):
+            add("seguimiento_sin_marca", f"summary.json:edition.notas[{i}]",
+                str((item.get("continuation") or {}).get("original_date") or ""))
     # 30 nov: un «Qué pasó» terminó a media palabra («…solo ll…»).
     for i, n in enumerate(notas):
         for campo in ("que_paso", "por_que_importa", "pregunta_de_fondo"):
@@ -153,6 +167,27 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
             contexto = value[max(0, m.start() - 90):m.start()] + " " + m.group(1)
             propias = _raices(contexto)
             destino = _raices(" ".join(str(target.get(k) or "") for k in ("title", "title_original", "summary", "source", "author")))
+            # 2 dic: «en más de 400 organizaciones» cuando la fuente dice «across 400».
+            ini = max(frase_ini(value, m.start()), 0)
+            prev_link = value.rfind(")", ini, m.start())
+            ini = max(ini, prev_link + 1)  # desde el enlace anterior de la misma oración
+            fin_m = re.search(r"(?<=[.;])\s|\n|\[", value[m.end():])
+            oracion = value[ini:m.end() + (fin_m.start() if fin_m else len(value) - m.end())]
+            oracion = re.sub(r"\b404 Media\b", " ", oracion)
+            oracion = re.sub(r"\]\([^)]*\)", "]", oracion)  # sin las URL de los enlaces
+            oracion = re.sub(r"\b\d{1,2} de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
+                             r"septiembre|octubre|noviembre|diciembre)\b", " ", oracion)
+            fuente_txt = " ".join(str(target.get(k) or "") for k in ("title", "title_original", "summary", "content"))
+            cifras_fuente = {re.sub(r"\D", "", c) for c in re.findall(r"\d[\d.,]*", fuente_txt)}
+            for c in re.finditer(r"(más de |mas de |casi |cerca de )?(\d[\d.,]*\d|\d+)( ?%)?", oracion):
+                dig = re.sub(r"\D", "", c.group(2))
+                if (len(dig) < 3 and not c.group(3)) or re.fullmatch(r"(19|20)\d\d", dig):
+                    continue
+                if dig not in cifras_fuente:
+                    add("cifra_dudosa", f"summary.json:{path}", f"{c.group(0)} no está en la entrada: «{m.group(1)}»")
+                elif c.group(1) and c.group(1).startswith("m") and not re.search(
+                        r"(over|more than|más de|mas de|above|exceed\w*)\W{1,3}" + r"[\d.,]*".join(dig), fuente_txt, re.I):
+                    add("cifra_dudosa", f"summary.json:{path}", f"«{c.group(0)}»: la fuente no dice «más de»")
             if len(propias) >= 3 and not (propias & destino):
                 add("enlace_dudoso", f"summary.json:{path}", f"«{m.group(1)}» → {str(target.get('title') or '')[:80]}")
                 continue
@@ -174,10 +209,22 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
             base = plano(str(target.get("source") or "").split(" (")[0])
             if base and base in plano(frase):
                 continue  # la frase también nombra al medio correcto
+            # 2 dic: «CISA alertó…» enlazado a CyberScoop no es error: CISA es el sujeto
+            # que la entrada cita. Si la entrada menciona al nombrado, no se marca.
+            cuerpo = plano(" ".join(str(target.get(k) or "") for k in ("title", "title_original", "summary", "content")))
+            nombrados = {n for n in nombrados if plano(n) not in cuerpo}
             if nombrados and not any(any(plano(n) and plano(n) in p for p in propios_pl)
                                      for n in nombrados):
                 add("atribucion_dudosa", f"summary.json:{path}",
                     f"{', '.join(sorted(nombrados))} → la entrada es de {target.get('source')}: «{m.group(1)}»")
+    # 2 dic: «Según RSS de noticias de tecnologia:» en el resumen ejecutivo.
+    for path, value in _texts(summary):
+        if path.endswith("_html"):
+            continue
+        for m in re.finditer(r"[Ss]eg[uú]n ([^:,.\[\]\n]{3,60})[:,]", value):
+            nombre = m.group(1).strip()
+            if FUENTE_CRUDA.search(nombre) or nombre.lower() in GENERIC:
+                add("fuente_cruda", f"summary.json:{path}", nombre)
     for m in re.finditer(r"^#+\s*([^\n]*latinoam[^\n]*)$", resumen, re.I | re.M):
         start = m.end()
         nxt = re.search(r"^#+\s", resumen[start:], re.M)

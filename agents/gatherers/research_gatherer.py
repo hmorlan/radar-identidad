@@ -675,6 +675,14 @@ class ResearchGatherer(BaseGatherer):
                     abstract = self._ietf_abstract(url)
                     if abstract:
                         content_text = f"Resumen del borrador (IETF): {abstract}\n\nAviso: {content_text}"
+                    # 2 dic: draft-chen-oauth-… se etiquetó "IETF (OAuth)" y se presentó
+                    # como del grupo; solo draft-ietf-… es de un grupo de trabajo.
+                    source_label = feed_title
+                    m_draft = self._IETF_DRAFT_RE.search(url or "")
+                    if m_draft and not m_draft.group(1).lower().startswith("draft-ietf-"):
+                        source_label = "IETF (borrador individual)"
+                        content_text = ("Borrador individual: no adoptado por un grupo de trabajo del IETF. "
+                                        + content_text)
 
                     post = CollectedItem(
                         id=self.generate_id(url, title),
@@ -683,7 +691,7 @@ class ResearchGatherer(BaseGatherer):
                         url=url,
                         author=author,
                         published=pub_date.isoformat(),
-                        source=feed_title,
+                        source=source_label,
                         source_type='research_blog',
                         tags=tags,
                         metadata={

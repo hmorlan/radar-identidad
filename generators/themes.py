@@ -17,6 +17,15 @@ _STOP = {"de", "del", "la", "las", "el", "los", "y", "e", "o", "u", "en", "con",
          "por", "a", "al", "sus", "su", "un", "una", "the", "and", "of"}
 
 
+# 2 dic: "Robo de credenciales y cuentas" y "Robo de cuentas y tokens" quedaron aparte;
+# "Estándares de identidad del IETF y OpenID" y "Credenciales verificables y estándares
+# de identidad" también. Estas palabras cuentan como una misma.
+_SINONIMOS = {"cuenta": "acceso", "credencial": "acceso", "token": "acceso", "sesion": "acceso",
+              "secreto": "acceso", "clave": "acceso", "contrasena": "acceso",
+              "ietf": "estandar", "openid": "estandar", "w3c": "estandar", "fido": "estandar",
+              "norma": "estandar", "protocolo": "estandar"}
+
+
 def _tokens(name: str) -> set:
     t = "".join(c for c in unicodedata.normalize("NFD", (name or "").lower()) if unicodedata.category(c) != "Mn")
     out = set()
@@ -27,7 +36,7 @@ def _tokens(name: str) -> set:
             w = w[:-2]
         elif len(w) > 3 and w.endswith("s"):
             w = w[:-1]
-        out.add(w)
+        out.add(_SINONIMOS.get(w, w))
     return out
 
 

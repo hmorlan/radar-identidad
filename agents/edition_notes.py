@@ -261,6 +261,13 @@ async def enrich_full_text(candidates: List[Tuple[str, AnalyzedItem]]) -> int:
             # Fecha del artículo que difunde el post (20 nov: WIRED era del 17,
             # el post de Bluesky del 19).
             a.item.metadata["fecha_original"] = fecha
+        elif fecha and str(fecha)[:10] < str(a.item.published or "")[:10]:
+            # 2 dic: la FCA llegó por Google News con fecha del 30 nov; la página declara
+            # el 26. La fecha de publicación es la que declara la página.
+            logger.info("Fecha declarada %s anterior a la de la entrada %s: %s",
+                        fecha, a.item.published, url)
+            a.item.metadata["fecha_declarada"] = fecha
+            a.item.published = str(fecha)[:10] + "T00:00:00"
         text = " ".join((text or "").split())
         if _SOFT_404.search(text[:300]):
             logger.info("Texto completo descartado (página no encontrada): %s", url)
@@ -305,6 +312,62 @@ def _clip_sentence(text: Optional[str], limit: int) -> str:
     return _clip(text, limit)
 
 
+def _seguimiento(a: AnalyzedItem) -> Optional[Dict[str, Any]]:
+    """Seguimiento confirmado por la continuidad, o la pista sin IA de agents/continuity/entities."""
+    c = getattr(a, "continuation", None)
+    if c is not None and getattr(c, "original_date", ""):
+        return {"fecha_original": c.original_date, "titulo_original": c.original_title,
+                "tipo": c.continuation_type, "confirmado": True}
+    pista = (getattr(a.item, "metadata", None) or {}).get("posible_seguimiento")
+    if pista:
+        return {"fecha_original": pista.get("fecha"), "titulo_original": pista.get("titulo"),
+                "tipo": "posible", "confirmado": False, "motivo": pista.get("motivo")}
+    return None
+
+
+# 2 dic: CLEAR, Docker, Buda y la DIA salieron sin su respuesta, su parche o su
+# alcance aunque el texto los traía. Estas frases se extraen sin IA y la verificación
+# debe incluirlas o decir por qué no.
+_OBLIGATORIO = re.compile(
+    r"fixed\b[^.]{0,40}\b(?:version|v\d)|patched|has been fixed|corrigi[oó]|parche|CVE-\d{4}-\d+|"
+    r"no (?:attacks|evidence|exploitation)|has not been (?:attributed|exploited)|"
+    r"(?:is|are) investigating|investiga|said (?:in a statement|that)|told |spokesperson|portavoz|"
+    r"declined to comment|did not respond|preliminary|believed to|allegedly|presuntamente|"
+    r"we have not found|no hemos encontrado|denied|neg[oó]|remains operational|sigue operando",
+    re.I)
+
+
+def datos_obligatorios(text: str, limit: int = 8) -> List[str]:
+    frases = re.split(r"(?<=[.!?])\s+", " ".join((text or "").split()))
+    out = []
+    for f in frases:
+        if _OBLIGATORIO.search(f) and 20 <= len(f) <= 400 and f not in out:
+            out.append(f)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _mes(fecha: str) -> str:
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(fecha or ""))
+    meses = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+             "septiembre", "octubre", "noviembre", "diciembre")
+    return f"{int(m.group(3))} de {meses[int(m.group(2)) - 1]}" if m and 1 <= int(m.group(2)) <= 12 else ""
+
+
+def apply_seguimiento_prefix(edition: "Edition", by_id: Dict[str, Tuple[str, AnalyzedItem]]) -> None:
+    """2 dic: el Intent Token tenía la marca en la entrada y no en la nota. Toda nota con
+    seguimiento CONFIRMADO por la continuidad abre con «Seguimiento del D de mes:»."""
+    for note in edition.notas:
+        par = by_id.get(note.item_id)
+        seg = _seguimiento(par[1]) if par else None
+        if not seg or not seg.get("confirmado") or (note.que_paso or "").lower().startswith("seguimiento"):
+            continue
+        cuando = _mes(seg.get("fecha_original"))
+        if cuando:
+            note.que_paso = _clip_sentence(f"Seguimiento del {cuando}: {note.que_paso}", 900)
+
+
 def candidates_context(candidates: Iterable[Tuple[str, AnalyzedItem]]) -> str:
     records = []
     for category, a in candidates:
@@ -319,6 +382,7 @@ def candidates_context(candidates: Iterable[Tuple[str, AnalyzedItem]]) -> str:
             "publicado": it.published,
             "resumen_triage": _clip(a.summary, 600),
             "puntaje_triage": a.importance_score,
+            "seguimiento": _seguimiento(a),
             "contenido": source_text(it, CONTENT_CLIP),
         })
     return json.dumps(records, ensure_ascii=False, indent=1)
@@ -443,7 +507,9 @@ def fact_check_context(edition: Edition, by_id: Dict[str, Tuple[str, AnalyzedIte
             "fuente": {
                 "nombre": it.source, "titulo": it.title, "url": it.url,
                 "publicado": it.published, "texto": source_text(it, CONTENT_CLIP * 2),
+                "datos_obligatorios": datos_obligatorios(source_text(it, CONTENT_CLIP * 2)),
             },
+            "seguimiento": _seguimiento(by_id[note.item_id][1]),
         })
     return json.dumps(records, ensure_ascii=False, indent=1)
 
@@ -518,7 +584,10 @@ def linked_entries(derived: Dict[str, str], linked: Optional[Dict[str, Tuple[str
             "texto": content,
             "solo_aviso": _solo_aviso(it.content, it.title),
             "seguimiento": ({"tipo": getattr(cont, "continuation_type", ""),
-                             "fecha_original": getattr(cont, "original_date", "")} if cont else None),
+                             "fecha_original": getattr(cont, "original_date", "")} if cont else
+                            ({"tipo": "posible", "fecha_original": (_seguimiento(a) or {}).get("fecha_original"),
+                              "titulo_original": (_seguimiento(a) or {}).get("titulo_original")}
+                             if _seguimiento(a) else None)),
         })
     return out
 
@@ -629,9 +698,10 @@ async def reconcile_derived(
                     task_line="Revisa los textos cercados contra las notas y las entradas que "
                               "enlazan, según tus instrucciones de sistema.")}],
                 system=build_hardened_system(prompt, nonce),
-                # 30 nov: en DEEP (effort max) costó US$2.13 por edición, 3 veces lo
-                # estimado; STANDARD (effort xhigh) para quedar bajo US$100 al mes.
-                profile=ThinkingLevel.STANDARD,
+                # 2 dic: STANDARD iba a Haiku (agents/model_roles.py manda todo perfil
+                # <= STANDARD al modelo ligero). DEEP va a Opus, y desde el 2 dic DEEP
+                # es effort "xhigh" (agents/llm_client.py: BUDGET_TO_EFFORT).
+                profile=ThinkingLevel.DEEP,
                 caller="orchestrator.edition_coherence",
             )
         texts = {TITULAR_FIELD: edition.titular, **derived}
@@ -713,6 +783,7 @@ async def build_edition(
                 full_output_budget=True,
             )
         edition = apply_fact_check(edition, response.content)
+        apply_seguimiento_prefix(edition, by_id)
     except Exception as e:  # noqa: BLE001
         logger.error("Verificación de notas falló: %s", e)
         edition.degradations.append(f"verificación: falló ({type(e).__name__}); notas sin verificar")

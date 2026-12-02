@@ -119,7 +119,7 @@ Para agregar una fuente: añadirla al `.txt` correspondiente, correr `scripts/ch
 
 **Un hecho, una entrada:** el ranking de Noticias devuelve `mismo_hecho` (grupos de notas que cuentan lo mismo) y, desde el 30 nov, `agents/same_story.py` agrega los duplicados exactos (misma URL, también AMP, o mismo título); deja una entrada y las demás aparecen en el sitio como "También lo cubren".
 
-**Seguimientos:** la continuidad (`agents/continuity/coordinator.py`) compara contra las últimas 3 ediciones publicadas, no contra días de calendario (30 nov: con L-M-V, el lunes no veía la edición del viernes).
+**Seguimientos:** la continuidad (`agents/continuity/coordinator.py`) compara contra las últimas 3 ediciones publicadas, no contra días de calendario (30 nov: con L-M-V, el lunes no veía la edición del viernes). Desde el 2 dic, `agents/continuity/entities.py` agrega una pista sin IA (`posible_seguimiento`: nombres poco frecuentes y cifras en común con notas anteriores, p. ej. IDScan → Nexus); el redactor y la verificación de notas reciben ambas, y toda nota con seguimiento confirmado abre con «Seguimiento del D de mes:».
 
 **Ediciones retiradas:** las fechas de `config/ediciones_retiradas.txt` (hoy, la prueba del 10 nov) no se restauran de R2 ni se publican; el workflow manual **Retirar ediciones** (`scripts/retirar_ediciones.py`) las quita del índice, los feeds y la búsqueda. El objeto en R2 se conserva como respaldo.
 
@@ -129,7 +129,7 @@ Para agregar una fuente: añadirla al `.txt` correspondiente, correr `scripts/ch
 
 **Fuentes para la revisión:** tras publicar, `scripts/fuentes_notas.py` baja el texto completo de la fuente de cada nota (y de su vía) y lo sube como artefacto `fuentes` (`fuentes.json` + un .txt por enlace). Lo usan Fable y la verificación, porque en una tarea programada WebFetch no puede pedir aprobación. Los sitios que bloquean bots quedan marcados "sin texto completo".
 
-**Revisión mecánica antes de publicar:** `scripts/lint_edicion.py` lista nombres de fuente crudos, autor genérico, inglés, comentarios internos y una nota de LatAm fuera del resumen; la corrida lo sube como artefacto `lint`. Desde el 27 nov, `enlace_roto`, `autor_generico` y (30 nov) `texto_cortado` **bloquean**: el sitio no se despliega, la corrida termina en rojo y la edición (ya en R2) se publica con **Reparar edición**; los demás tipos solo avisan. Desde el 30 nov también avisa de `enlace_dudoso` (el contexto del enlace no comparte palabras con la entrada) y `atribucion_dudosa` (la frase nombra a un medio que no es el de la entrada enlazada); si no dan falsos positivos, pasarán a bloquear. Los arreglos van en el código que produjo el error: `generators/source_names.py` (`display_source`), `generators/themes.py` (fusión de temas), `generators/social_filter.py` (Redes: corte 40) y los avisos de seguimiento en español de `agents/continuity/coordinator.py`.
+**Revisión mecánica antes de publicar:** `scripts/lint_edicion.py` lista nombres de fuente crudos, autor genérico, inglés, comentarios internos y una nota de LatAm fuera del resumen; la corrida lo sube como artefacto `lint`. Desde el 27 nov, `enlace_roto`, `autor_generico` y (30 nov) `texto_cortado` **bloquean**: el sitio no se despliega, la corrida termina en rojo y la edición (ya en R2) se publica con **Reparar edición**; los demás tipos solo avisan. Desde el 2 dic avisa también de `cifra_dudosa` (una cifra del resumen que no está en la entrada enlazada, o un «más de» que la fuente no dice), `seguimiento_sin_marca` y fuentes crudas en los «Según X» del resumen. Desde el 30 nov también avisa de `enlace_dudoso` (el contexto del enlace no comparte palabras con la entrada) y `atribucion_dudosa` (la frase nombra a un medio que no es el de la entrada enlazada); si no dan falsos positivos, pasarán a bloquear. Los arreglos van en el código que produjo el error: `generators/source_names.py` (`display_source`), `generators/themes.py` (fusión de temas), `generators/social_filter.py` (Redes: corte 40) y los avisos de seguimiento en español de `agents/continuity/coordinator.py`.
 
 **Correcciones visibles:** cada reparación guarda en `summary.json → reparaciones` las notas que cambió y un `aviso` para el lector (el parche puede traer el suyo); el sitio marca la nota como "corregida el …" y lista las correcciones al final de la edición.
 
@@ -158,7 +158,7 @@ Las fases principales guardan checkpoints en `data/checkpoints/{fecha}/`, lo que
 
 ### Perfiles de análisis
 
-Los perfiles internos se traducen al `effort` del pensamiento adaptativo de Claude: QUICK → high, STANDARD → xhigh, DEEP → max, ULTRATHINK → max. El tope de salida lo fija `LLM_ADAPTIVE_MAX_TOKENS` (incluye pensamiento + respuesta).
+Los perfiles internos se traducen al `effort` del pensamiento adaptativo de Claude: QUICK → high, STANDARD → xhigh, DEEP → xhigh, ULTRATHINK → xhigh (desde el 2 dic, para que el mes quepa en US$100; `LLM_EFFORT_DEEP=max` y `LLM_EFFORT_ULTRATHINK=max` lo regresan). **Ojo:** `agents/model_roles.py` manda todo perfil ≤ STANDARD a Haiku; para que una llamada vaya a Opus usa DEEP o ULTRATHINK. El tope de salida lo fija `LLM_ADAPTIVE_MAX_TOKENS` (incluye pensamiento + respuesta).
 
 ### Directorios
 

@@ -1089,6 +1089,7 @@ class MainOrchestrator:
         else:
             phases.start_phase("Phase 4.2: Edition Notes")
             logger.info("Phase 4.2-4.4: Writing, fact-checking and reconciling the edition notes...")
+            self._mark_possible_followups(category_reports)
             edition = await build_edition(
                 self.async_client, self.prompt_accessor, category_reports,
                 self.target_date, grounding=None,
@@ -2037,6 +2038,33 @@ class MainOrchestrator:
         merged = dict(reused_reports)
         merged.update(dict(results))
         return merged
+
+    def _mark_possible_followups(self, category_reports) -> None:
+        """2 dic: pista sin IA de seguimiento (mismo hecho con otro nombre o medio)."""
+        try:
+            from .continuity.entities import frecuencias, posible_seguimiento, previous_notes
+            notas = previous_notes(self.web_dir, self.target_date or "")
+            if not notas:
+                return
+            pares = []
+            for report in (category_reports or {}).values():
+                for a in getattr(report, "all_items", None) or []:
+                    texto = f"{a.item.title} {(a.item.content or '')[:2500]}"
+                    pares.append((a, texto))
+            df = frecuencias(t for _, t in pares)
+            marcados = 0
+            for a, texto in pares:
+                if getattr(a, "continuation", None) is not None:
+                    continue
+                pista = posible_seguimiento(texto, a.item.url, notas, df)
+                if pista:
+                    if a.item.metadata is None:
+                        a.item.metadata = {}
+                    a.item.metadata["posible_seguimiento"] = pista
+                    marcados += 1
+            logger.info(f"Posibles seguimientos sin IA: {marcados}")
+        except Exception as e:  # noqa: BLE001 - es una pista, nunca tumba la edición
+            logger.warning(f"Posibles seguimientos: falló ({e})")
 
     @staticmethod
     def _derived_texts(executive_summary: str, category_reports: Dict[str, CategoryReport],

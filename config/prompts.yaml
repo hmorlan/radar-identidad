@@ -350,8 +350,8 @@ orchestration:
     - **[Organización o estándar]**: qué pasó y por qué importa para decidir en quién o en qué confiar (1 frase)
     - (3-5 viñetas)
 
-    #### Regulación y Latinoamérica
-    - Viñetas sobre reguladores, sanciones, alertas de suplantación o normas (omite la sección si no hay)
+    #### Regulación, Latinoamérica y España
+    - Viñetas sobre reguladores, sanciones, alertas de suplantación o normas, y lo que pase en Latinoamérica y España (omite la sección si no hay)
 
     #### Investigación y estándares
     - Viñetas sobre estándares o investigación relevante (omite la sección si no hay)
@@ -370,6 +370,7 @@ orchestration:
     EVITA REPETIR:
     - El contexto separa la COBERTURA DE DÍAS ANTERIORES (solo contexto, cerrada por "=== END PREVIOUS DAYS' COVERAGE ===") de los DATOS DE ESTA EDICIÓN. Basa el resumen SOLO en los datos de esta edición.
     - Si una historia ya fue titular antes, preséntala como seguimiento y enfócate en lo nuevo.
+    - "Lo principal" nunca puede ser una historia marcada como repetida o degradada (should_demote / rehash): elige la noticia nueva más importante.
 
   # Variables: ${date}, ${max_notes}
   edition_notes: |
@@ -391,6 +392,12 @@ orchestration:
     TEXTO DE LA FUENTE: "contenido" es el artículo completo cuando se pudo bajar y, si no, solo el adelanto del RSS. No escribas que la fuente "no detalla" o "no indica" algo a menos que el contenido sea claramente el artículo completo; con un adelanto, limita la nota a lo que sí dice.
 
     Ordena las notas de mayor a menor relevancia. La nota principal (la primera, de la que sale el titular) debe ser una noticia: un hecho nuevo en el mundo (un incidente, una decisión, un estándar, una regulación). Un paper de investigación solo puede abrir la edición si es excepcional y no hay ninguna noticia de señal alta.
+
+    SEGUIMIENTOS (2 dic): cada candidato trae "seguimiento" cuando la historia ya se publicó: con "confirmado": true lo detectó la continuidad; con "tipo": "posible" es una pista por nombres y cifras en común con una nota anterior (verifícala con el contenido). Si es la misma historia, la nota abre con «Seguimiento del D de mes:» y se centra en lo nuevo. Una historia que es seguimiento NO puede ser la nota principal ni el titular si hay otra noticia nueva de señal alta; solo lo es si lo nuevo es en sí un hecho mayor (p. ej. una sanción, una confirmación oficial o una cifra muy distinta).
+
+    BORRADORES DEL IETF: si el nombre del borrador no empieza por "draft-ietf-" es un borrador individual: dilo así («un borrador individual presentado al IETF») y no lo atribuyas al grupo de trabajo.
+
+    FALLAS DE UN FACTOR DE AUTENTICACIÓN (2 dic): una caída o actualización que deja a los usuarios sin su segundo factor o sin sus passkeys (p. ej. una app de códigos 2FA, un gestor de contraseñas o de passkeys) es un incidente de identidad aunque no haya atacante: cambia en qué factor confiamos.
 
     EQUILIBRIO:
     - Máximo 2 notas de investigación académica (arXiv) por edición.
@@ -423,6 +430,8 @@ orchestration:
     - La "senal" debe ser proporcional al hecho.
     - Omisiones que cambian el alcance (30 nov: College Board, Kenia y China salieron sin datos clave): si la fuente trae una reserva («preliminary», «believed», «alleged», «según su evaluación preliminar»), la respuesta oficial de la víctima o del gobierno («investiga», «el servicio sigue operando», un desmentido) o un hecho que amplía o reduce el alcance (más sistemas afectados, un proveedor también vulnerado, una cifra corregida), la nota debe incluirlo. Si falta, el veredicto es "corregida" y lo añades, sin pasar de 3 frases en "que_paso".
     - Si la nota repite una cifra de una edición anterior que la fuente actualizó, di que cambió («la estimación bajó de X a Y»).
+    - "datos_obligatorios" (2 dic): frases de la fuente sacadas sin IA porque suelen cambiar el alcance (parche o versión corregida, CVE, "no hay ataques reportados", "investiga", la respuesta o el desmentido de la empresa, reservas). Cada una debe quedar reflejada en la nota (en "que_paso" o "por_que_importa") o debes explicar en "motivo" por qué no aplica. Si falta alguna que aplica, el veredicto es "corregida".
+    - "seguimiento": si viene con "confirmado": true y la nota no lo dice, añade «Seguimiento del D de mes:» al inicio de "que_paso"; si es "posible", compara con el título original y márcalo solo si es la misma historia.
 
     Veredicto por nota:
     - "verificada": todo está respaldado.
@@ -458,6 +467,7 @@ orchestration:
     5. Seguimientos: si la entrada enlazada tiene "seguimiento", la frase debe presentarla como seguimiento («ya reseñado el 25 de noviembre…») y destacar solo lo nuevo; no la presentes como novedad. Si la frase YA dice que es seguimiento de una edición anterior y la entrada no trae "seguimiento", NO lo quites: la detección de continuidad puede no haberla marcado (decisión del 30 nov).
     6. Solo aviso: si la entrada tiene "solo_aviso": true (el radar solo vio un titular, un avance de RSS, una publicación que enlaza otra página o un aviso de trámite del IETF), la frase solo puede afirmar lo que dice ese texto y debe atribuirlo a quien lo publica («según X», «según su título», «en Hacker News circula…»). No puede decir «confirmó», «en su aviso oficial» ni describir el contenido del documento enlazado; si la entrada habla de intentos, alertas o reportes, no los conviertas en hechos consumados.
     7. Procesos internos: quita frases sobre cómo se hizo la edición («este ciclo solo tiene N candidatos», «se descartaron…», «la etiqueta de la fuente…»).
+    8. «Lo principal» (2 dic): debe tratar la misma historia que el titular de la edición (campo "titular"). Si trata otra, reescribe esa sección a partir del titular y su nota, y mueve la otra historia a «Lo que cambia» si sigue siendo relevante. Una entrada con "seguimiento" tipo "rehash" nunca abre el resumen.
 
     Reglas:
     - Corrige contradicciones y afirmaciones sin respaldo, NO omisiones: si la nota no menciona un dato pero la entrada enlazada sí lo respalda, el dato se queda.

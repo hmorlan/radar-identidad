@@ -57,6 +57,7 @@ COUNTRY_NAMES = {
     "HK": "Hong Kong",
     "SG": "Singapur",
     "GB": "Reino Unido",
+    "AU": "Australia",
 }
 
 # Palabras clave en la consulta: reducen lo que Google devuelve a temas del radar.
@@ -67,7 +68,7 @@ QUERY_KEYWORDS = (
 )
 
 # Países y ámbitos que se buscan en inglés (Google News de EE. UU.).
-ENGLISH_COUNTRIES = {"US", "EU", "GLOBAL", "HK", "SG", "GB"}
+ENGLISH_COUNTRIES = {"US", "EU", "GLOBAL", "HK", "SG", "GB", "AU"}
 
 # Consulta en inglés (reguladores de EE. UU. y la UE).
 QUERY_KEYWORDS_EN = (
@@ -210,7 +211,7 @@ SOCIAL_HOSTS = ("facebook.com", "fb.watch", "instagram.com", "tiktok.com", "x.co
                 "twitter.com", "youtube.com", "youtu.be", "threads.net", "linkedin.com")
 # Guías de consumo de temporada (Black Friday, Navidad): no cambian en quién confiar.
 CONSUMER_GUIDE_RE = re.compile(
-    r"^\W*(?:c[oó]mo (?:evitar|protegerte|protegerse|identificar|detectar|comprar)|"
+    r"^\W*(?:c[oó]mo (?:evitar|proteger(?:te|se)?|identificar|detectar|comprar|cuidar)|gu[ií]a r[aá]pida|"
     r"\d+\s+consejos|consejos (?:para|de)|tips (?:para|de)|qu[eé] hacer si)\b", re.I)
 _AMP_PATH_RE = re.compile(r"/amp(?=/|$)", re.I)
 _AMP_QUERY_RE = re.compile(r"[?&](?:outputType=amp|amp=1)\b", re.I)
@@ -504,6 +505,13 @@ def collect(
 
         try:
             resp = session.get(search_url(spec, days), timeout=30)
+            # 2 dic: Google News devolvió 429 en Volaris y BCR; dos reintentos con pausa.
+            for espera in (5, 15):
+                if getattr(resp, "status_code", 200) != 429:
+                    break
+                logger.info(f"Reguladores: 429 en {spec.label}, reintento en {espera} s")
+                time.sleep(espera)
+                resp = session.get(search_url(spec, days), timeout=30)
             resp.raise_for_status()
             feed = feedparser.parse(resp.content)
         except Exception as e:  # noqa: BLE001
