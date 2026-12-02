@@ -58,18 +58,44 @@ def links_de_la_edicion(summary: Dict[str, Any]) -> List[Dict[str, str]]:
     return out
 
 
+def _norm_fecha(texto: str) -> str:
+    texto = (texto or "").replace("\\/", "/")
+    m = re.search(r"(\d{4})[-/](\d{2})[-/](\d{2})", texto)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    m = re.search(r"\b(\d{2})/(\d{2})/(\d{4})\b", texto)  # dd/mm/aaaa
+    if m and int(m.group(2)) <= 12:
+        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+    return ""
+
+
 def published_date(soup: Any) -> str:
+    """Fecha de publicación que declara la página.
+
+    2 dic: la FCA tiene article:published_time del 26 (creación en su CMS) pero muestra
+    «Published: 30/11/2026» y datePublished 30/11/2026. Se juntan todas las fechas de
+    publicación declaradas (no las de modificación) y se toma la más reciente."""
+    fechas = []
     for attrs in ({"property": "article:published_time"}, {"property": "og:published_time"},
                   {"name": "article:published_time"}, {"itemprop": "datePublished"},
-                  {"name": "citation_date"}, {"name": "date"}, {"name": "pubdate"}):
-        tag = soup.find("meta", attrs=attrs)
-        m = _DATE_RE.search((tag.get("content") or "").strip()) if tag else None
-        if m:
-            return m.group(1)
+                  {"name": "citation_date"}, {"name": "date"}, {"name": "pubdate"},
+                  {"name": "published-date"}, {"name": "dcterms.date"}, {"name": "DC.date.issued"}):
+        for tag in soup.find_all("meta", attrs=attrs):
+            f = _norm_fecha((tag.get("content") or "").strip())
+            if f:
+                fechas.append(f)
     for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
-        m = _JSONLD_DATE.search(script.string or script.get_text() or "")
-        if m:
-            return m.group(1)
+        for m in re.finditer(r'"datePublished"\s*:\s*"([^"]+)"', script.string or script.get_text() or ""):
+            f = _norm_fecha(m.group(1))
+            if f:
+                fechas.append(f)
+    texto = soup.get_text(" ", strip=True)[:20000] if hasattr(soup, "get_text") else ""
+    for m in re.finditer(r"(?:Published|Publicado|Fecha de publicaci[oó]n)\s*:?\s*(\d{1,2}/\d{2}/\d{4}|\d{4}-\d{2}-\d{2})", texto, re.I):
+        f = _norm_fecha(m.group(1).zfill(10))
+        if f:
+            fechas.append(f)
+    if fechas:
+        return max(fechas)
     tag = soup.find("time", attrs={"datetime": True})
     m = _DATE_RE.search(tag["datetime"].strip()) if tag else None
     return m.group(1) if m else ""

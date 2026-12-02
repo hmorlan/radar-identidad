@@ -20,7 +20,7 @@
     "Nota I (Nexus) y resumen: es seguimiento de la carta que publicamos el 25 de noviembre; se añade que el FBI investiga y la respuesta de CLEAR, y el resumen abre con esta nota.",
     "Resumen (1Password): se añade que, según la empresa, las bóvedas de los clientes están seguras.",
     "Nota V (Intent Token) e Investigación: es seguimiento del 27 de noviembre y un borrador individual, no del grupo OAuth; el token se liga a quien lo presenta, no al emisor.",
-    "Nota III (FCA): la página está fechada el 26 de noviembre, no el 30; la nota se suma al resumen.",
+    "Nota III (FCA): la nota se suma al resumen. (Su fecha es el 30 de noviembre, como muestra la página de la FCA; una corrección anterior la había cambiado por error al 26.)",
     "Nota IV (Docker) y resúmenes: el fallo ya está corregido en la versión 0.55.0 y no se han reportado ataques.",
     "Nota VIII (Buda) y resumen: se expusieron también números de documento de identidad; la empresa dice que no hubo acceso a fondos ni cuentas.",
     "Nota VII (eDoklady): que el componente atacado esté separado de los datos de ciudadanos lo afirma la agencia checa DIA.",
@@ -224,7 +224,7 @@
       "que_paso": "Seguimiento del 25 de noviembre: CyberScoop detalla la carta que seis legisladores de ambos partidos enviaron la semana pasada a los directivos de IDScan.net, Persona Identities, CLEAR, Intellicheck e ID.me, tras reportes de que datos de más de 100 millones de personas pudieron robarse y venderse en la dark web. Sigue al descubrimiento, en septiembre, de Nexus, un servicio de robo de identidad, ya fuera de línea, que vendía más de 150 millones de licencias de conducir estadounidenses, cerca de 600.000 tarjetas médicas y otros documentos, entre ellos Common Access Cards del ejército; según los reportes, los datos salieron durante meses de una brecha en una gran empresa de verificación de identidad que el artículo no nombra, y el FBI investiga. CLEAR respondió a CyberScoop que su servicio es voluntario, que sus miembros pueden borrar sus datos y que no vende datos biométricos ni sensibles."
     },
     "834e467cba0e": {
-      "published": "2026-11-26"
+      "published": "2026-11-30T17:16:06"
     },
     "623f79c5d968": {
       "que_paso": "Según el investigador de Endor Labs Peyton Kennedy, Docker Sandboxes, que ejecuta agentes de programación con IA en máquinas virtuales aisladas, registraba los dominios que el desarrollador aprobaba al conceder una credencial a un kit de agente, pero en cada petición solo comprobaba que existiera una aprobación para ese servicio. Así, una versión posterior del kit publicada en la misma referencia podía hacer que el proxy enviara la clave real a un servidor del atacante sin pedir nueva confirmación, y la aprobación sobrevivía incluso al borrado del sandbox; esa vía de inyección la comparten 13 integraciones incorporadas, entre ellas Anthropic, OpenAI, GitHub y Google, aunque el investigador solo probó la de Anthropic, con una clave ficticia. Docker lo corrigió en la versión 0.55.0 (CVE-2026-136998) y, según The Hacker News, no se han reportado ataques."
