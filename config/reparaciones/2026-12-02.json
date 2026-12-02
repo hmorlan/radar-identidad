@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-02",
+  "motivo": "Revisión editorial del 2 dic (Fable 5.2), verificada por Claude contra el texto completo de las 8 fuentes y el texto guardado por el pipeline: el resumen tradujo «as of November 2026» de CISA como «desde noviembre»; un resumen de Investigación decía que el Intent Token se liga al emisor (es sender-constrained); la nota de Nexus repetía la carta del titular del 25 nov sin marcar seguimiento y omitía la respuesta de CLEAR y la investigación del FBI; «Lo principal» abría con un repaso de 1Password sin su reserva; la fecha de la FCA era la de Google News (la página declara el 26 nov); el resumen omitía la nota de la FCA y la intrusión en NEXCOL, nombraba el feed crudo de ABC en la línea de Sanitas y decía «más de 400» organizaciones en React2Keys; Buda omitía que se expusieron números de documento de identidad; Docker omitía el parche y la ausencia de ataques; eDoklady daba por hecho lo que afirma la DIA; Intent Token, College Board y los borradores individuales del IETF salían como novedad o como del grupo de trabajo; Spherical Cow se citaba por la consultora y no por su autora.",
+  "fuentes": [
+    "Artefacto fuentes de la corrida 46837581163 (texto completo de las 8 notas)",
+    "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks (texto recolectado, news 9f18ffbb154d)",
+    "https://cyberscoop.com/bipartisan-lawmakers-press-id-verification-companies-on-nexus-breach/",
+    "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+    "https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents (fecha declarada en la página: 2026-11-26)",
+    "https://datatracker.ietf.org/doc/draft-chen-oauth-agent-intent-token/",
+    "https://www.biometricupdate.com/202611/czech-digital-id-app-edoklady-goes-offline-after-citizen-portal-hack",
+    "https://cointelegraph.com/news/buda-says-hacker-accessed-190k-customers-data-by-guessing-password",
+    "https://www.abc.es/tecnologia/sanitas-sufre-ciberataque-deja-descubierto-dni-datos-20261130111703-nt.html",
+    "Extractos del feed (sin confirmar contra la página original): BleepingComputer (React2Keys, NEXCOL), Cybersecurity Dive (1Password), The Record (College Board)",
+    "Ediciones del 25 nov (61fa563f522a), 27 nov (research 1a8218b23419) y 30 nov (524a4a9a7281)"
+  ],
+  "aviso": "Tras la revisión editorial corregimos una traducción del aviso de CISA, marcamos como seguimiento tres historias ya cubiertas y completamos cinco notas con datos de sus fuentes.",
+  "cambios": [
+    "Resumen, temas y Redes (CISA): el comunicado dice que a noviembre de 2026 había atendido numerosos incidentes, no que empezaran en noviembre.",
+    "Nota I (Nexus) y resumen: es seguimiento de la carta que publicamos el 25 de noviembre; se añade que el FBI investiga y la respuesta de CLEAR, y el resumen abre con esta nota.",
+    "Resumen (1Password): se añade que, según la empresa, las bóvedas de los clientes están seguras.",
+    "Nota V (Intent Token) e Investigación: es seguimiento del 27 de noviembre y un borrador individual, no del grupo OAuth; el token se liga a quien lo presenta, no al emisor.",
+    "Nota III (FCA): la página está fechada el 26 de noviembre, no el 30; la nota se suma al resumen.",
+    "Nota IV (Docker) y resúmenes: el fallo ya está corregido en la versión 0.55.0 y no se han reportado ataques.",
+    "Nota VIII (Buda) y resumen: se expusieron también números de documento de identidad; la empresa dice que no hubo acceso a fondos ni cuentas.",
+    "Nota VII (eDoklady): que el componente atacado esté separado de los datos de ciudadanos lo afirma la agencia checa DIA.",
+    "Resumen: Canadá desconectó su sistema NEXCOL tras una intrusión con IA, según BleepingComputer; React2Keys afectó a 400 organizaciones, no a más de 400.",
+    "Resumen y temas: College Board se marca como seguimiento del 30 de noviembre; Sanitas se atribuye a ABC.",
+    "Investigación: los borradores de WIMSE y Web Bot Auth son individuales, y el texto de Spherical Cow se atribuye a su autora, Heather Flanagan."
+  ],
+  "reemplazos": [
+    {
+      "antes": "Según Cybersecurity Dive, ya reseñado el 27 de noviembre, **1Password** [confirmó que un atacante accedió](/?date=2026-12-02&category=news#item-475fca0170f6) a la cuenta de **GitHub** de un empleado y, según la empresa, comprometió código fuente y robó datos limitados de clientes. **easyDNS** y **pCloud**",
+      "despues": "Seguimiento del 25 de noviembre: según CyberScoop, la carta de legisladores bipartidistas de **EE. UU.** [fue a **cinco** empresas de verificación de identidad](/?date=2026-12-02&category=news#item-2d86d29ab4e9) tras reportes de que datos de más de **100 millones** de personas pudieron robarse y venderse en la dark web; según esos reportes, los datos que vendía el servicio **Nexus** salieron de una brecha en una gran verificadora que el artículo no nombra, y el FBI investiga. **CLEAR**, una de las destinatarias, respondió que no vende datos biométricos ni sensibles. Según Cybersecurity Dive, ya reseñado el 27 de noviembre, **1Password** [confirmó que un atacante accedió](/?date=2026-12-02&category=news#item-475fca0170f6) a la cuenta de **GitHub** de un empleado y comprometió código fuente y datos limitados de clientes; según la empresa, las bóvedas de los clientes están seguras. **easyDNS** y **pCloud**",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- Según CyberScoop, legisladores bipartidistas de **EE. UU.** pidieron a **cinco** empresas de verificación de identidad explicaciones [sobre su manejo de datos personales](/?date=2026-12-02&category=news#item-2d86d29ab4e9) tras reportes de un posible robo de datos vinculado a **Nexus**, que podría involucrar datos de identidad de millones de personas.\n",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "y qué responden las **cinco** empresas de verificación de identidad a los legisladores por la brecha de **Nexus**.",
+      "despues": "y qué responden a los legisladores las otras **cuatro** empresas de verificación de identidad por el caso **Nexus**.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **pCloud** y **Jagex**: seguimiento de casos cubiertos el 30 de noviembre.",
+      "despues": "- **pCloud**, **College Board** y **Jagex**: seguimiento de casos cubiertos el 30 de noviembre.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "además, The Record informa de que el College Board",
+      "despues": "además, en un seguimiento del 30 de noviembre, The Record informa de que el College Board",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "**CISA** alertó de que actores de amenazas [usan marcos ofensivos agénticos](/?date=2026-12-02&category=news#item-5632cc77a67c) como ARTEX, Cairn, PentAGI, HexStrike y CyberStrikeAI para automatizar etapas de sus ataques, y afirma haber [observado y atendido desde noviembre](/?date=2026-12-02&category=social#item-bc31f1513156) numerosos incidentes con estas herramientas.",
+      "despues": "**CISA** alertó de que actores de amenazas [usan marcos ofensivos agénticos](/?date=2026-12-02&category=news#item-9f18ffbb154d) como ARTEX, Cairn, PentAGI, HexStrike y CyberStrikeAI para automatizar etapas de sus ataques, y afirma que, a noviembre de 2026, había observado y atendido numerosos incidentes con estas herramientas.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "CISA alertó de que [actores de amenazas usan marcos ofensivos agénticos](/?date=2026-12-02&category=news#item-5632cc77a67c) como ARTEX, Cairn, PentAGI, HexStrike y CyberStrikeAI para automatizar etapas de sus ataques, y en un comunicado afirma haber observado y respondido desde noviembre a numerosos incidentes",
+      "despues": "CISA alertó de que [actores de amenazas usan marcos ofensivos agénticos](/?date=2026-12-02&category=news#item-9f18ffbb154d) como ARTEX, Cairn, PentAGI, HexStrike y CyberStrikeAI para automatizar etapas de sus ataques, y en un comunicado afirma que, a noviembre de 2026, había observado y respondido a numerosos incidentes",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "**CISA** [afirma haber observado y respondido](/?date=2026-12-02&category=social#item-bc31f1513156) desde noviembre a numerosos incidentes",
+      "despues": "Según Zack Whittaker, que enlaza su comunicado, **CISA** [afirma que, a noviembre de 2026, había observado y respondido](/?date=2026-12-02&category=social#item-bc31f1513156) a numerosos incidentes",
+      "archivos": [
+        "summary.json",
+        "social.json"
+      ]
+    },
+    {
+      "antes": "Según su comunicado, el **gobierno de Canadá** podría",
+      "despues": "El **gobierno de Canadá**, según un comunicado propio, podría",
+      "archivos": [
+        "summary.json",
+        "social.json"
+      ]
+    },
+    {
+      "antes": "afirma en un nuevo comunicado que desde noviembre de 2026 ha «observado y respondido",
+      "despues": "afirma en un nuevo comunicado que a noviembre de 2026 había «observado y respondido",
+      "archivos": [
+        "social.json",
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "CISA informa de numerosos incidentes desde noviembre de 2026 con",
+      "despues": "CISA informa de que, a noviembre de 2026, había observado numerosos incidentes con",
+      "archivos": [
+        "social.json",
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Por su parte, el gobierno de **Canadá** advirtió que [podría retirar temporalmente algunas páginas](/?date=2026-12-02&category=social#item-9fa907cb1f3d) y servicios públicos tras ciberataques recientes con herramientas de IA;",
+      "despues": "Por su parte, según BleepingComputer, el gobierno de **Canadá** [desconectó su sistema de permisos de exportación NEXCOL](/?date=2026-12-02&category=news#item-e78dc0f59651) tras una intrusión con herramientas de IA, y advirtió que [podría retirar temporalmente algunas páginas](/?date=2026-12-02&category=social#item-9fa907cb1f3d) y servicios públicos;",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "**19.000** equipos en más de **400** organizaciones",
+      "despues": "**19.000** equipos en **400** organizaciones"
+    },
+    {
+      "antes": "credenciales](/?date=2026-12-02&category=news#item-3e63b53081ed) en más de 400 organizaciones",
+      "despues": "credenciales](/?date=2026-12-02&category=news#item-3e63b53081ed) en 400 organizaciones"
+    },
+    {
+      "antes": "[robaran claves de API de desarrolladores](/?date=2026-12-02&category=news#item-623f79c5d968); los dos casos",
+      "despues": "[robaran claves de API de desarrolladores](/?date=2026-12-02&category=news#item-623f79c5d968), aunque ya está corregido y no se han reportado ataques; los dos casos",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "[robaran claves de API de desarrolladores](/?date=2026-12-02&category=news#item-623f79c5d968). En investigación",
+      "despues": "[robaran claves de API de desarrolladores](/?date=2026-12-02&category=news#item-623f79c5d968), aunque ya está corregido y no se han reportado ataques. En investigación",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "[robaran claves de API de desarrolladores](/?date=2026-12-02&category=news#item-623f79c5d968).",
+      "despues": "[robaran claves de API de desarrolladores](/?date=2026-12-02&category=news#item-623f79c5d968), aunque ya está corregido y no se han reportado ataques."
+    },
+    {
+      "antes": "un JWT firmado y vinculado al emisor que captura",
+      "despues": "un JWT firmado y vinculado a quien lo presenta (sender-constrained) que captura"
+    },
+    {
+      "antes": "la versión 03 del borrador del **Intent Token**",
+      "despues": "la versión 03 del borrador individual del **Intent Token**"
+    },
+    {
+      "antes": "La versión 03 del borrador del Intent Token",
+      "despues": "La versión 03 del borrador individual del Intent Token"
+    },
+    {
+      "antes": "un borrador de **WIMSE**, ya reseñado el 30 de noviembre,",
+      "despues": "un borrador individual en el ámbito de **WIMSE**, ya reseñado el 30 de noviembre,"
+    },
+    {
+      "antes": "Otro borrador define cómo un verificador de **Web Bot Auth**",
+      "despues": "Otro borrador individual define cómo un verificador de **Web Bot Auth**"
+    },
+    {
+      "antes": "Otro borrador del **IETF** define cómo un verificador de **Web Bot Auth**",
+      "despues": "Otro borrador individual presentado al **IETF** define cómo un verificador de **Web Bot Auth**"
+    },
+    {
+      "antes": "En paralelo, un borrador del IETF define cómo un verificador de Web Bot Auth",
+      "despues": "En paralelo, un borrador individual presentado al IETF define cómo un verificador de Web Bot Auth"
+    },
+    {
+      "antes": "- La plataforma latinoamericana de intercambio de criptomonedas **Buda** [notificó el acceso a datos de facturación](/?date=2026-12-02&category=social#item-fe7d1731eae9) de **190.000** clientes después de que un atacante adivinara la contraseña de un colaborador externo.\n- El **FBI**",
+      "despues": "- La plataforma latinoamericana de intercambio de criptomonedas **Buda** [notificó el acceso a datos de facturación](/?date=2026-12-02&category=social#item-fe7d1731eae9) de **190.000** clientes después de que un atacante adivinara la contraseña de un colaborador externo; según Cointelegraph, se expusieron nombres y números de documento de identidad, y la empresa dice no tener evidencia de acceso a fondos ni cuentas.\n- La **FCA** británica [publicó ejemplos de buenas prácticas y áreas de mejora](/?date=2026-12-02&category=news#item-834e467cba0e) para las entidades financieras que tratan con agentes de IA personales y para quienes los desarrollan; aclara que son ilustrativos y no crean requisitos nuevos.\n- El **FBI**",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- Según RSS de noticias de tecnologia: [Sanitas confirma accesos no autorizados a perfiles de su app que expusieron DNI y datos de salud](/?date=2026-12-02&category=news#item-9162129324fa).",
+      "despues": "- En **España**, según ABC, **Sanitas** comunicó a sus clientes [accesos no autorizados a perfiles de la app MiSanitas](/?date=2026-12-02&category=news#item-9162129324fa) que, en algunos casos, expusieron nombre, DNI y el listado de informes médicos, aunque no su contenido.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "**Spherical Cow Consulting** [se pregunta](/?date=2026-12-02&category=news#item-95273f5b5c0d), en un texto de opinión",
+      "despues": "**Heather Flanagan**, en su blog Spherical Cow Consulting, [se pregunta](/?date=2026-12-02&category=research#item-dad970b38ed3), en un texto de opinión",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Spherical Cow Consulting se pregunta, [en un texto de opinión](/?date=2026-12-02&category=news#item-95273f5b5c0d)",
+      "despues": "Heather Flanagan, en su blog Spherical Cow Consulting, se pregunta, [en un texto de opinión](/?date=2026-12-02&category=research#item-dad970b38ed3)",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "un texto de opinión del blog **Spherical Cow Consulting** parte de los debates",
+      "despues": "un texto de opinión de **Heather Flanagan** en su blog **Spherical Cow Consulting** parte de los debates"
+    },
+    {
+      "antes": "Según el autor, muchos problemas de autenticación",
+      "despues": "Según la autora, muchos problemas de autenticación",
+      "archivos": [
+        "research.json",
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "¿Qué estamos identificando exactamente cuando identificamos a un agente de IA? - Spherical Cow Consulting",
+      "despues": "¿Qué estamos identificando exactamente cuando identificamos a un agente de IA?",
+      "archivos": [
+        "news.json"
+      ]
+    }
+  ],
+  "notas": {
+    "2d86d29ab4e9": {
+      "que_paso": "Seguimiento del 25 de noviembre: CyberScoop detalla la carta que seis legisladores de ambos partidos enviaron la semana pasada a los directivos de IDScan.net, Persona Identities, CLEAR, Intellicheck e ID.me, tras reportes de que datos de más de 100 millones de personas pudieron robarse y venderse en la dark web. Sigue al descubrimiento, en septiembre, de Nexus, un servicio de robo de identidad, ya fuera de línea, que vendía más de 150 millones de licencias de conducir estadounidenses, cerca de 600.000 tarjetas médicas y otros documentos, entre ellos Common Access Cards del ejército; según los reportes, los datos salieron durante meses de una brecha en una gran empresa de verificación de identidad que el artículo no nombra, y el FBI investiga. CLEAR respondió a CyberScoop que su servicio es voluntario, que sus miembros pueden borrar sus datos y que no vende datos biométricos ni sensibles."
+    },
+    "834e467cba0e": {
+      "published": "2026-11-26"
+    },
+    "623f79c5d968": {
+      "que_paso": "Según el investigador de Endor Labs Peyton Kennedy, Docker Sandboxes, que ejecuta agentes de programación con IA en máquinas virtuales aisladas, registraba los dominios que el desarrollador aprobaba al conceder una credencial a un kit de agente, pero en cada petición solo comprobaba que existiera una aprobación para ese servicio. Así, una versión posterior del kit publicada en la misma referencia podía hacer que el proxy enviara la clave real a un servidor del atacante sin pedir nueva confirmación, y la aprobación sobrevivía incluso al borrado del sandbox; esa vía de inyección la comparten 13 integraciones incorporadas, entre ellas Anthropic, OpenAI, GitHub y Google, aunque el investigador solo probó la de Anthropic, con una clave ficticia. Docker lo corrigió en la versión 0.55.0 (CVE-2026-136998) y, según The Hacker News, no se han reportado ataques."
+    },
+    "1a8218b23419": {
+      "titulo": "Nueva versión del Intent Token, borrador individual presentado al IETF para acotar lo que un agente ejecuta en nombre del usuario",
+      "que_paso": "Seguimiento del 27 de noviembre: se publicó la versión 03 de Intent Token, un borrador individual presentado al IETF (no adoptado por el grupo de trabajo OAuth), que define un perfil de JWT firmado y ligado a quien lo presenta (sender-constrained) para recoger los límites de autorización aprobados por el usuario o sus instrucciones atestiguadas por el host, junto con un techo de autorización y disparadores opcionales de verificación adicional (step-up). Parte de que los mecanismos tradicionales de OAuth 2.0 atan los tokens de acceso a scopes o parámetros conocidos en el momento del consentimiento, lo que deja una brecha semántica cuando un agente de IA decide los parámetros exactos en tiempo de ejecución."
+    },
+    "a6ac24263611": {
+      "por_que_importa": "Una intrusión en un componente que, según la DIA, está separado de los datos de ciudadanos (y sin indicios de fuga hasta ahora) llevó a apagar por precaución la credencial digital, y sin la app la policía no puede verificarla. Quien diseñe o acepte identidades digitales móviles debería prever un modo degradado, como la verificación sin conexión o una alternativa documental. También conviene separar los sistemas lo suficiente para que un incidente periférico no obligue a apagar la credencial."
+    },
+    "fe7d1731eae9": {
+      "source": "Cointelegraph",
+      "que_paso": "La plataforma latinoamericana de criptomonedas Buda notificó a sus clientes que un atacante accedió a datos de facturación de 190.000 clientes tras adivinar la contraseña de un colaborador externo en su plataforma contable, según recoge Cointelegraph. Según ese medio, se expusieron nombres, números de documento de identidad y comisiones facturadas; en Colombia, también correo, teléfono y, en la mayoría de los casos, dirección, y en Perú, algunas direcciones. Según la empresa, el acceso ocurrió y se detuvo el 19 de noviembre, y su cofundador Juan Ignacio Donoso dijo no tener evidencia de acceso a la plataforma, las billeteras, los fondos ni las cuentas de los clientes."
+    }
+  }
+}
