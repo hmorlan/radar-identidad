@@ -358,6 +358,10 @@
         "summary.json",
         "research.json"
       ]
+    },
+    {
+      "antes": "Intercambio de SIM",
+      "despues": "SIM swapping"
     }
   ],
   "notas": {
@@ -374,6 +378,9 @@
     "«Regulación y Latinoamérica»: entra la nota de trii (Colombia, Chile y Perú).",
     "Resumen y Redes: lo de que el servidor MCP de Gmail no puede enviar correo queda como un título sin verificar; Help Net Security dice que esos servidores piden confirmación.",
     "Investigación: los borradores del IETF se describen solo por lo que se pudo ver (el aviso de nueva versión); SPICE y myColorado se marcan como seguimiento del 25 de noviembre.",
-    "Precisiones: GoodGuys busca credenciales de Google y Okta; «The Com»; nombres de medio legibles."
-  ]
+    "Precisiones: GoodGuys busca credenciales de Google y Okta; «The Com»; nombres de medio legibles.",
+    "Terminología: «intercambio de SIM» pasa a SIM swapping (secuestro del número de teléfono)."
+  ],
+  "aviso_ronda": "Ajustamos la terminología técnica: los términos en inglés llevan una explicación breve.",
+  "motivo_ronda": "2 dic (Hiram): traducciones literales de términos técnicos que el lector no entiende; se dejan en inglés con explicación breve."
 }

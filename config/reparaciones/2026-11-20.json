@@ -23,6 +23,10 @@
     {
       "antes": "http://arxiv.org/",
       "despues": "https://arxiv.org/"
+    },
+    {
+      "antes": "instalar malware ladrón de información",
+      "despues": "instalar un infostealer (malware que roba credenciales y sesiones)"
     }
   ],
   "notas": {
@@ -43,5 +47,10 @@
       "url": "https://arxiv.org/abs/2611.24989",
       "published": "2026-11-18"
     }
-  }
+  },
+  "cambios": [
+    "Terminología: «malware ladrón de información» pasa a infostealer (malware que roba credenciales y sesiones)."
+  ],
+  "aviso_ronda": "Ajustamos la terminología técnica: los términos en inglés llevan una explicación breve.",
+  "motivo_ronda": "2 dic (Hiram): traducciones literales de términos técnicos que el lector no entiende; se dejan en inglés con explicación breve."
 }

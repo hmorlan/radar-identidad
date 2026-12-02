@@ -195,6 +195,18 @@
       "archivos": [
         "summary.json"
       ]
+    },
+    {
+      "antes": "claves de acceso a la nube",
+      "despues": "access keys de la nube"
+    },
+    {
+      "antes": "claves de acceso",
+      "despues": "access keys"
+    },
+    {
+      "antes": "clave de acceso",
+      "despues": "access key"
     }
   ],
   "notas": {
@@ -225,6 +237,9 @@
     "Nota VII (Reniec): se añade que aún falta el reglamento de uso del DNI digital; Reniec pasa al resumen.",
     "Nota III (AAuth) y nota VIII (brokers de identidad): se precisa que los borradores son propuestas iniciales y que, según los autores, 14 de las 33 fallas estaban corregidas.",
     "Resumen: se unen las dos menciones de la carta del Congreso, se precisa la ley de Vietnam (alcance y fecha) y se corrigen atribuciones en Redes.",
-    "Listas: nombres de medio legibles, avisos de seguimiento en español y una nota de Teletica que estaba atribuida por error al Banco de Costa Rica."
-  ]
+    "Listas: nombres de medio legibles, avisos de seguimiento en español y una nota de Teletica que estaba atribuida por error al Banco de Costa Rica.",
+    "Terminología: «claves de acceso» pasa a access keys (credenciales de acceso a la nube), para no confundirlas con las passkeys."
+  ],
+  "aviso_ronda": "Ajustamos la terminología técnica: los términos en inglés llevan una explicación breve.",
+  "motivo_ronda": "2 dic (Hiram): traducciones literales de términos técnicos que el lector no entiende; se dejan en inglés con explicación breve."
 }

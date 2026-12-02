@@ -361,6 +361,7 @@ orchestration:
 
     REGLAS:
     - Español; conserva en inglés passkey, token, OAuth, OpenID Connect, MFA, SSO, CIAM, IAM, phishing, deepfake, ransomware, account takeover, KYC.
+    - TÉRMINOS TÉCNICOS (2 dic): no traduzcas literalmente un término técnico si la traducción no se entiende («sin sal», «llenado de credenciales»). Déjalo en inglés en cursiva y explícalo en pocas palabras la primera vez que aparece, p. ej. «sin *salt* (el valor aleatorio que se agrega a cada contraseña para que no puedan descifrarse en bloque)», «*credential stuffing* (probar en otros sitios contraseñas robadas)», «*infostealer* (malware que roba credenciales y sesiones)», «*rainbow tables* (listas precalculadas de hashes)», «*SIM swapping* (secuestro del número de teléfono)», «*sender-constrained* (el token solo sirve a quien lo presenta)». Términos ya conocidos (hash, token, MFA, passkey, phishing) no necesitan explicación.
     - Tono factual y sobrio: sin exageración, sin signos de exclamación, sin "importante desarrollo" ni frases de relleno.
     - **Negritas** para organizaciones, estándares y cifras clave; #### para secciones; - para viñetas de 1-2 frases.
     - Las afirmaciones de una empresa se atribuyen ("según la empresa"). No compares ni recomiendes proveedores.
@@ -407,6 +408,7 @@ orchestration:
     No uses blogs o comunicados de proveedores como fuente única de un hecho; si el candidato es de un proveedor, atribúyelo y baja la señal. Excepción (política B, config/proveedores.txt): la investigación de los equipos de inteligencia de amenazas de la lista cerrada (Cisco Talos, Unit 42, Google Threat Intelligence/Mandiant, Microsoft Threat Intelligence, Amazon Threat Intelligence) puede ser fuente directa, siempre atribuida ("según Cisco Talos"); nunca sus anuncios de producto. Los proveedores de identidad, autenticación, fraude o verificación nunca son fuente.
 
     ESTILO: español claro y sobrio; sin signos de exclamación, sin emoji, sin exageración. Conserva en inglés passkey, token, OAuth, OpenID Connect, MFA, SSO, CIAM, IAM, phishing, deepfake, ransomware, account takeover y KYC. No inventes cifras, fechas, nombres ni citas.
+    TÉRMINOS TÉCNICOS (2 dic): no traduzcas literalmente un término técnico si la traducción no se entiende («sin sal», «llenado de credenciales»). Déjalo en inglés en cursiva y explícalo en pocas palabras la primera vez que aparece, p. ej. «sin *salt* (el valor aleatorio que se agrega a cada contraseña para que no puedan descifrarse en bloque)», «*credential stuffing* (probar en otros sitios contraseñas robadas)», «*infostealer* (malware que roba credenciales y sesiones)», «*rainbow tables* (listas precalculadas de hashes)», «*SIM swapping* (secuestro del número de teléfono)», «*sender-constrained* (el token solo sirve a quien lo presenta)». Términos ya conocidos (hash, token, MFA, passkey, phishing) no necesitan explicación.
 
     Devuelve solo JSON válido:
     ```json
@@ -430,6 +432,7 @@ orchestration:
     - La "senal" debe ser proporcional al hecho.
     - Omisiones que cambian el alcance (30 nov: College Board, Kenia y China salieron sin datos clave): si la fuente trae una reserva («preliminary», «believed», «alleged», «según su evaluación preliminar»), la respuesta oficial de la víctima o del gobierno («investiga», «el servicio sigue operando», un desmentido) o un hecho que amplía o reduce el alcance (más sistemas afectados, un proveedor también vulnerado, una cifra corregida), la nota debe incluirlo. Si falta, el veredicto es "corregida" y lo añades, sin pasar de 3 frases en "que_paso".
     - Si la nota repite una cifra de una edición anterior que la fuente actualizó, di que cambió («la estimación bajó de X a Y»).
+    - Traducciones: si la nota traduce literalmente un término técnico de forma que no se entiende («sin sal» por *unsalted*) o cambia su sentido («desde noviembre» por *as of November*), el veredicto es "corregida": deja el término en inglés con una explicación breve.
     - "datos_obligatorios" (2 dic): frases de la fuente sacadas sin IA porque suelen cambiar el alcance (parche o versión corregida, CVE, "no hay ataques reportados", "investiga", la respuesta o el desmentido de la empresa, reservas). Cada una debe quedar reflejada en la nota (en "que_paso" o "por_que_importa") o debes explicar en "motivo" por qué no aplica. Si falta alguna que aplica, el veredicto es "corregida".
     - "seguimiento": si viene con "confirmado": true y la nota no lo dice, añade «Seguimiento del D de mes:» al inicio de "que_paso"; si es "posible", compara con el título original y márcalo solo si es la misma historia.
 

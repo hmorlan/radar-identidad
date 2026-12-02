@@ -61,6 +61,8 @@ def _walk_replace(node: Any, antes: str, despues: str, changed: List[Tuple[dict,
     count = 0
     if isinstance(node, dict):
         for k, v in node.items():
+            if k == "reparaciones":
+                continue  # 2 dic: el registro cita el texto viejo a propósito
             if isinstance(v, str) and antes in v:
                 count += v.count(antes)
                 node[k] = v.replace(antes, despues)
@@ -123,16 +125,30 @@ def cambios_publicos(patch: Dict[str, Any]) -> List[str]:
     return out[:12]
 
 
+def _cambios_ronda(previos: List[Dict[str, Any]], patch: Dict[str, Any]) -> List[str]:
+    """2 dic: una segunda ronda de correcciones (p. ej. terminología en ediciones viejas)
+    solo lista lo que no estaba ya en los registros anteriores de la edición."""
+    ya = {c for r in previos for c in (r.get("cambios") or [])}
+    todos = [c.strip()[:240] for c in patch.get("cambios") or [] if isinstance(c, str) and c.strip()]
+    return [c for c in todos if c not in ya][:12]
+
+
+def _aviso_ronda(previos: List[Dict[str, Any]], patch: Dict[str, Any]) -> str:
+    if previos and patch.get("aviso_ronda"):
+        return str(patch["aviso_ronda"])[:400]
+    return str(patch.get("aviso") or "")[:400]
+
+
 def _update_public_notes(summary: Dict[str, Any], patch: Dict[str, Any]) -> bool:
     regs = [r for r in summary.get("reparaciones") or [] if isinstance(r, dict)]
     if not regs:
         return False
     last, changed = regs[-1], False
-    cambios = cambios_publicos(patch)
+    cambios = _cambios_ronda(regs[:-1], patch)
     if cambios and last.get("cambios") != cambios:
         last["cambios"] = cambios
         changed = True
-    aviso = str(patch.get("aviso") or "")[:400]
+    aviso = _aviso_ronda(regs[:-1], patch)
     if aviso and last.get("aviso") != aviso:
         last["aviso"] = aviso
         changed = True
@@ -255,13 +271,14 @@ def apply_patch(patch: Dict[str, Any], day_dir: Path, dry_run: bool = False) -> 
                   if isinstance(n, dict) and n.get("item_id") in _notes0
                   and json.dumps(n, sort_keys=True, ensure_ascii=False) != _notes0[n.get("item_id")]]
     resumen = summary.get("executive_summary", "") != _resumen0
+    previos = [r for r in summary.get("reparaciones") or [] if isinstance(r, dict)]
     summary.setdefault("reparaciones", []).append({
         "fecha": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        "motivo": patch.get("motivo", ""),
-        "aviso": str(patch.get("aviso") or aviso_publico(len(corregidas), resumen))[:400],
+        "motivo": patch.get("motivo_ronda") if previos and patch.get("motivo_ronda") else patch.get("motivo", ""),
+        "aviso": _aviso_ronda(previos, patch) or aviso_publico(len(corregidas), resumen)[:400],
         "notas_corregidas": corregidas,
         "resumen_corregido": resumen,
-        "cambios": cambios_publicos(patch),
+        "cambios": _cambios_ronda(previos, patch),
     })
     if not dry_run:
         for name, data in files.items():

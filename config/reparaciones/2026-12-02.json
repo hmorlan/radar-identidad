@@ -26,7 +26,9 @@
     "Nota VII (eDoklady): que el componente atacado esté separado de los datos de ciudadanos lo afirma la agencia checa DIA.",
     "Resumen: Canadá desconectó su sistema NEXCOL tras una intrusión con IA, según BleepingComputer; React2Keys afectó a 400 organizaciones, no a más de 400.",
     "Resumen y temas: College Board se marca como seguimiento del 30 de noviembre; Sanitas se atribuye a ABC.",
-    "Investigación: los borradores de WIMSE y Web Bot Auth son individuales, y el texto de Spherical Cow se atribuye a su autora, Heather Flanagan."
+    "Investigación: los borradores de WIMSE y Web Bot Auth son individuales, y el texto de Spherical Cow se atribuye a su autora, Heather Flanagan.",
+    "Nota II (easyDNS): «sin sal» pasa a sin salt, con la explicación de por qué permite recuperar contraseñas débiles.",
+    "Terminología: «claves de acceso» pasa a access keys (credenciales de acceso a la nube), para no confundirlas con las passkeys."
   ],
   "reemplazos": [
     {
@@ -217,6 +219,18 @@
       "archivos": [
         "news.json"
       ]
+    },
+    {
+      "antes": "SHA-256 sin sal,",
+      "despues": "SHA-256 sin salt (el valor aleatorio que se agrega a cada contraseña para que no puedan descifrarse en bloque),"
+    },
+    {
+      "antes": "Claves de acceso",
+      "despues": "Access keys"
+    },
+    {
+      "antes": "claves de acceso",
+      "despues": "access keys"
     }
   ],
   "notas": {
@@ -240,5 +254,7 @@
       "source": "Cointelegraph",
       "que_paso": "La plataforma latinoamericana de criptomonedas Buda notificó a sus clientes que un atacante accedió a datos de facturación de 190.000 clientes tras adivinar la contraseña de un colaborador externo en su plataforma contable, según recoge Cointelegraph. Según ese medio, se expusieron nombres, números de documento de identidad y comisiones facturadas; en Colombia, también correo, teléfono y, en la mayoría de los casos, dirección, y en Perú, algunas direcciones. Según la empresa, el acceso ocurrió y se detuvo el 19 de noviembre, y su cofundador Juan Ignacio Donoso dijo no tener evidencia de acceso a la plataforma, las billeteras, los fondos ni las cuentas de los clientes."
     }
-  }
+  },
+  "aviso_ronda": "Ajustamos la terminología técnica: los términos en inglés llevan una explicación breve.",
+  "motivo_ronda": "2 dic (Hiram): traducciones literales de términos técnicos que el lector no entiende; se dejan en inglés con explicación breve."
 }

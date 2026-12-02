@@ -35,6 +35,30 @@
     {
       "antes": "http://arxiv.org/",
       "despues": "https://arxiv.org/"
+    },
+    {
+      "antes": "un ejemplo del riesgo de que el acceso dependa de un secreto al portador",
+      "despues": "un ejemplo del riesgo de que el acceso dependa de un bearer token (un secreto que sirve a cualquiera que lo tenga)"
+    },
+    {
+      "antes": "secretos al portador",
+      "despues": "bearer tokens"
+    },
+    {
+      "antes": "Secretos al portador",
+      "despues": "Bearer tokens"
+    },
+    {
+      "antes": "claves de acceso",
+      "despues": "access keys"
+    },
+    {
+      "antes": "clave de acceso a la nube robada",
+      "despues": "access key de la nube robada"
+    },
+    {
+      "antes": "clave de acceso",
+      "despues": "access key"
     }
   ],
   "notas": {
@@ -55,5 +79,11 @@
     "49d1fd50401c": {
       "url": "https://datatracker.ietf.org/doc/draft-mckenna-webbotauth-collection-attestation/"
     }
-  }
+  },
+  "cambios": [
+    "Terminología: «secretos al portador» pasa a bearer tokens (secretos que sirven a cualquiera que los tenga).",
+    "Terminología: «claves de acceso» pasa a access keys (credenciales de acceso a la nube), para no confundirlas con las passkeys."
+  ],
+  "aviso_ronda": "Ajustamos la terminología técnica: los términos en inglés llevan una explicación breve.",
+  "motivo_ronda": "2 dic (Hiram): traducciones literales de términos técnicos que el lector no entiende; se dejan en inglés con explicación breve."
 }

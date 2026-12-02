@@ -47,7 +47,7 @@
 			<p>
 				Ya publicada, otro modelo que no hizo la edición la revisa como editor: contrasta cada
 				nota con su fuente, revisa la página y busca lo que faltó. Las correcciones las aprueba
-				una persona y quedan registradas en la edición.
+				una persona antes de publicarse.
 			</p>
 			<p>
 				<strong>La IA puede equivocarse.</strong> Por eso cada nota enlaza a su fuente original:

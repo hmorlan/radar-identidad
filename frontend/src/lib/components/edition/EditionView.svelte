@@ -7,7 +7,7 @@
 	Todo el texto de las notas se pinta como texto (nunca HTML).
 -->
 <script lang="ts">
-	import type { DaySummary, Category, EditionNote, HeroImage, Reparacion } from '$lib/types';
+	import type { DaySummary, Category, EditionNote, HeroImage } from '$lib/types';
 	import { CATEGORY_CONFIG } from '$lib/types';
 	import { formatDate, formatDayOfWeek } from '$lib/services/dateUtils';
 	import { safeHtml } from '$lib/services/safeHtml';
@@ -30,18 +30,8 @@
 	const EXPANDED = 2;
 
 	$: notes = (summary.edition?.notas ?? []) as EditionNote[];
-	// Correcciones después de publicar (25 nov): cada nota corregida lo dice y la
-	// edición las lista al final de las notas, con fecha y aviso.
-	$: reparaciones = (summary.reparaciones ?? []).filter((r): r is Reparacion => !!r && !!r.fecha);
-	// Varias reparaciones el mismo día se muestran como una: la más reciente (su aviso
-	// y su lista de cambios ya describen la edición corregida).
-	$: reparacionesPorDia = Object.values(
-		reparaciones.reduce<Record<string, Reparacion>>((acc, r) => ((acc[r.fecha] = r), acc), {})
-	);
-	$: corregidaEn = reparaciones.reduce<Record<string, string>>((acc, r) => {
-		for (const id of r.notas_corregidas ?? []) acc[id] = r.fecha;
-		return acc;
-	}, {});
+	// 2 dic (Hiram): las correcciones son parte del proceso interno; se guardan en
+	// summary.json → reparaciones, pero el sitio no las muestra.
 	$: domingo = summary.edition?.tipo === 'domingo';
 	$: weekday = formatDayOfWeek(summary.date);
 	$: dateLong = formatDate(summary.date);
@@ -110,28 +100,9 @@
 
 	<div class="notas">
 		{#each notes as note, i (note.item_id)}
-			<NotaEdicion {note} index={i} collapsed={i >= EXPANDED} corregidaEl={corregidaEn[note.item_id] ?? ''} />
+			<NotaEdicion {note} index={i} collapsed={i >= EXPANDED} />
 		{/each}
 	</div>
-	{#if reparacionesPorDia.length}
-		<section id="correcciones" class="columna correcciones" aria-label="Correcciones">
-			<h2 class="t-kicker text-oro mb-3">Correcciones</h2>
-			<ul>
-				{#each reparacionesPorDia as r}
-					<li>
-						<strong>{shortDate(r.fecha)}.</strong>
-						{r.aviso || 'Tras la revisión editorial corregimos datos de esta edición.'}
-						{#if r.cambios?.length}
-							<ul class="cambios">
-								{#each r.cambios as c}<li>{c}</li>{/each}
-							</ul>
-						{/if}
-					</li>
-				{/each}
-			</ul>
-			<p class="t-meta">Las correcciones las aprueba una persona antes de publicarse.</p>
-		</section>
-	{/if}
 {:else}
 	<section class="columna resumen">
 		<h2 class="t-kicker text-oro mb-3">Resumen de la edición</h2>
@@ -384,28 +355,5 @@
 			flex-direction: column;
 			align-items: flex-start;
 		}
-	}
-	.correcciones {
-		padding-top: 24px;
-		padding-bottom: 8px;
-		border-top: 1px solid rgb(var(--filete));
-		color: rgb(var(--tinta-suave));
-	}
-	.correcciones ul {
-		list-style: none;
-		padding: 0;
-		margin: 0 0 8px;
-	}
-	.correcciones li {
-		margin-bottom: 6px;
-		line-height: 1.5;
-	}
-	.correcciones ul.cambios {
-		list-style: disc;
-		padding-left: 1.25rem;
-		margin: 4px 0 0;
-	}
-	.correcciones ul.cambios li {
-		margin-bottom: 2px;
 	}
 </style>
