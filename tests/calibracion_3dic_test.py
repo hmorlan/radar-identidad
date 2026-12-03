@@ -127,6 +127,18 @@ class FuentesTest(unittest.TestCase):
             self.assertTrue(matches(t), t)
         self.assertFalse(matches("Quantum computing stocks rally"))
 
+    def test_temas_de_la_segunda_ronda(self):
+        from agents.gatherers.identity_filter import matches
+        for t in ("Thousands of API keys leaked in public repos", "CFPB open banking rule delayed",
+                  "Google enforces DMARC", "Condusef alerta sobre el call masking",
+                  "Nuevo registro de líneas celulares", "North Korean IT workers got hired",
+                  "Llave MX será obligatoria", "World ID orb banned",
+                  "Chrome ships Device Bound Session Credentials", "Cameras adopt C2PA",
+                  "AI browser prompt injection"):
+            self.assertTrue(matches(t), t)
+        for t in ("New eSIM plans launched", "Worldcoin traded at $0.24", "World Cup tickets on sale"):
+            self.assertFalse(matches(t), t)
+
     def test_proveedor_por_ruta_no_tapa_unit42(self):
         from agents.gatherers.identity_filter import is_identity_vendor as v
         self.assertTrue(v("https://www.paloaltonetworks.com/blog/identity-security/pq/"))

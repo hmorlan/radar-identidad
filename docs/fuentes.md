@@ -63,6 +63,10 @@ El 2 dic once medios cubrieron el hallazgo de Anthropic sobre criptografía de r
 
 El filtro de identidad (`agents/gatherers/identity_filter.py`) reconoce ahora poscuántica, ML-DSA/ML-KEM, criptoanálisis, autoridades de certificación, desconfianza en raíces y verificación de edad. `blog.cloudflare.com` y el blog de identidad de Palo Alto quedan excluidos como proveedores (`config/proveedores.txt`; las entradas con ruta excluyen solo esa sección, Unit 42 sigue).
 
+### Segunda ronda del 3 dic: temas que casi no se recolectaban
+
+Medición sobre 8 ediciones: 0 notas de identidades no humanas, open banking, data brokers, DMARC, caller ID o SIM swapping. El filtro de identidad reconoce ahora esos temas más trabajadores falsos, identificación de gobierno (Llave MX, cédulas, DNI digital), prueba de humanidad, sesiones ligadas al dispositivo, C2PA y prompt injection. Búsquedas nuevas en `config/empresas.txt` (vista previa de 7 días): línea telefónica como identidad (0), identificación digital de gobierno (4, varias son guías de trámite que el triage debe puntuar bajo), prueba de humanidad (se quitó «Worldcoin» suelto: traía precios del token) y procedencia de contenido (2).
+
 ## Alerta de fuentes caídas (2026-11-07)
 
 Cada día, `.github/workflows/source-health.yml` revisa todas las fuentes de esta página (feeds, arXiv cs.CR, Mastodon, Bluesky y reguladores) con `scripts/check_feeds.py`. Cuenta como falla: error HTTP o de red, un feed que ya no es RSS/Atom, arXiv sin artículos en 7 días, o la página de prensa de un regulador que deja de devolver notas (señal de que el sitio cambió). Tras dos fallas seguidas la corrida termina en rojo y GitHub manda correo; si el repo tiene Issues activados, además se abre un issue `salud-fuentes`. Una fuente que solo publica poco (INACTIVA, SIN RESULTADOS) se lista pero no abre alerta. Primera revisión completa: 43 fuentes, todas OK.

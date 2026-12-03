@@ -76,3 +76,9 @@ GLOBAL | Migración poscuántica de la autenticación | "post-quantum" (passkey 
 US | NSA (criptografía poscuántica) | NSA ("post-quantum" OR "quantum-resistant" OR "CNSA 2.0")
 GB | Ofcom (verificación de edad) | Ofcom ("age verification" OR "age checks" OR "Online Safety Act")
 AU | eSafety (verificación de edad) | eSafety ("age verification" OR "age assurance" OR "age checks")
+
+# ===== Temas que casi no se recolectaban (agregado 2026-12-03, decisión de Hiram) =====
+MX | Línea telefónica como identidad (SIM swapping, registro de líneas) | "SIM swapping" OR "duplicado de SIM" OR "robo de línea" OR "registro de líneas" OR "padrón de telefonía"
+MX | Identificación digital de gobierno (Llave MX, CURP biométrica) | "Llave MX" OR "CURP biométrica" OR "cédula digital" OR "DNI digital"
+GLOBAL | Prueba de humanidad (World ID) | "World ID" OR "proof of personhood" OR "prueba de humanidad" OR (Worldcoin (iris OR regulator OR ban OR biometric))
+GLOBAL | Procedencia de contenido (C2PA) | C2PA OR "Content Credentials" OR "content provenance"

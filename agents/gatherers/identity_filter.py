@@ -45,6 +45,32 @@ _TERMS = [
     # Agentes de IA que actúan en nuestro nombre
     r"agentes? de (?:ia|inteligencia artificial)", r"\bagentes?\b.{0,60}\b(?:ia|inteligencia artificial)\b", r"\bai agents?\b", r"\bagentic", r"\bmcp\b",
     r"agent d.ia", r"agents? ia\b", r"agent name service", r"agent identity", r"identidad de (?:los )?agentes",
+    # 3 dic (segunda ronda): temas que casi no se recolectaban.
+    # Identidades no humanas y secretos
+    r"non-human identit", r"machine identit", r"identidad(?:es)? no humanas?", r"workload identit",
+    r"\bapi keys?\b", r"claves? (?:de )?api\b", r"service accounts?", r"cuentas? de servicio",
+    r"secrets? (?:leak|sprawl|expos)", r"secretos? (?:filtrad|expuest)",
+    # Acceso delegado a cuentas financieras y venta de datos
+    r"open banking", r"open finance", r"finanzas abiertas", r"banca abierta",
+    r"data brokers?", r"venta de datos", r"br[oó]kers? de datos",
+    # Correo, llamadas y línea telefónica como prueba de identidad
+    r"\bdmarc\b", r"\bbimi\b", r"\bdkim\b", r"business email compromise", r"compromiso de correo",
+    r"caller id", r"call masking", r"stir/shaken", r"identificador de llamadas",
+    r"sim.?swap", r"duplicado de (?:la )?sim", r"intercambio de sim", r"robo de l[ií]nea",
+    r"padr[oó]n (?:nacional )?de (?:usuarios|l[ií]neas|telefon)", r"registro de l[ií]neas",
+    # Identidades falsas en el trabajo
+    r"fake (?:it |remote )?workers?", r"north korean (?:it |remote )?workers?",
+    r"trabajadores? (?:de ti |remotos? )?(?:falsos?|norcoreanos?)", r"synthetic identit", r"identidad(?:es)? sint[eé]ticas?",
+    # Identificación de gobierno y prueba de humanidad
+    r"llave ?mx", r"c[eé]dula (?:digital|de identidad)", r"\bdni (?:digital|electr)", r"\breniec\b", r"\brenaper\b",
+    r"registradur[ií]a", r"documento nacional de identidad", r"mobile driver", r"\bmdl\b",
+    r"world ?id\b", r"proof of (?:personhood|humanity)", r"prueba de humanidad", r"iris scan", r"escaneo de iris",
+    # Sesiones ligadas al dispositivo y robo de sesiones
+    r"device.bound", r"\bdbsc\b", r"\bdpop\b", r"attestation", r"play integrity", r"robo de sesi", r"session (?:theft|cookie)",
+    r"infostealer",
+    # Procedencia de contenido y agentes manipulados
+    r"\bc2pa\b", r"content credentials", r"content provenance", r"procedencia de(?:l)? contenido", r"marcas? de agua",
+    r"watermark", r"synthid", r"prompt injection", r"inyecci[oó]n de (?:prompts?|instrucciones)",
     # 3 dic: la criptografía que firma y autentica (migración poscuántica, certificados web).
     r"post-?quantum", r"pos-?cu[aá]ntic", r"post-?cu[aá]ntic", r"\bpqc\b", r"ml-dsa", r"ml-kem",
     r"quantum-(?:safe|resistant)", r"criptoan[aá]lisis", r"cryptanaly", r"cryptographic (?:break|attack)",
