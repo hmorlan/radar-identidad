@@ -169,3 +169,17 @@ https://www.iupana.com/feed/
 https://blog.talosintelligence.com/rss/
 # Palo Alto Networks Unit 42, ~3-5/semana
 https://unit42.paloaltonetworks.com/feed/
+
+# ===== Plataformas que fijan reglas de acceso (agregado 2026-12-03, decisión de Hiram) =====
+# Anuncios de plataformas que cambian cómo un agente o una persona se autentica o
+# accede (p. ej. el Workspace AI Tools Addendum de Google, MCP obligatorio desde el
+# 1 feb 2027). Entran como SUJETO, atribuidos («según la empresa»), con hecho, fecha y
+# fuente primaria. No son proveedores de identidad; Microsoft Entra y Cloudflare sí
+# lo son (o venden protección contra bots) y siguen fuera salvo vía prensa.
+# Google Workspace Updates, ~5/día (casi todo producto): solo lo de identidad
+https://workspaceupdates.googleblog.com/feeds/posts/default  filtro=identidad
+# Google Cloud, Security & Identity, ~1/día
+https://cloudblog.withgoogle.com/products/identity-security/rss/  filtro=identidad
+# Apple Developer News, ~3/semana (passkeys, Sign in with Apple, verificación de edad)
+https://developer.apple.com/news/rss/news.rss  filtro=identidad
+

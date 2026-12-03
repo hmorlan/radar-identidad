@@ -36,6 +36,17 @@ Verificado con `scripts/check_feeds.py`: cada fuente respondió 200 y publicó e
 
 **Descartadas:** El Financiero (sin notas de identidad), CISA y El Economista (403), feed antiguo de ESET (dominio muerto), Microsoft Entra (inactivo desde hace más de un año), OWASP (inactivo desde junio). En la ronda del 2026-11-11: Help Net Security y Finextra (muchas notas de producto y comunicados de empresas), Xataka, Omicrono y Clarín (casi nada de identidad), SC Media (feed vacío), Infobae (feed vacío), Forbes México (403).
 
+## Plataformas y FIDO (agregadas 2026-12-03, check_feeds OK)
+
+| Fuente | Feed | Filtro | Nota |
+|---|---|---|---|
+| Google Workspace Updates | `https://workspaceupdates.googleblog.com/feeds/posts/default` | filtro=identidad | ~5/día, casi todo producto; pasa lo de agentes, MCP, OAuth y admin |
+| Google Cloud, Security & Identity | `https://cloudblog.withgoogle.com/products/identity-security/rss/` | filtro=identidad | ~1/día |
+| Apple Developer News | `https://developer.apple.com/news/rss/news.rss` | filtro=identidad | passkeys, Sign in with Apple, verificación de edad |
+| FIDO Alliance | `https://fidoalliance.org/feed/` | sin filtro | estándares y adopción de passkeys; los webinars patrocinados se descartan |
+
+Descartado: Google Security Blog (check_feeds lo marca inactivo desde abril de 2026). Microsoft Entra y Cloudflare no entran como fuente primaria (política B).
+
 ## Alerta de fuentes caídas (2026-11-07)
 
 Cada día, `.github/workflows/source-health.yml` revisa todas las fuentes de esta página (feeds, arXiv cs.CR, Mastodon, Bluesky y reguladores) con `scripts/check_feeds.py`. Cuenta como falla: error HTTP o de red, un feed que ya no es RSS/Atom, arXiv sin artículos en 7 días, o la página de prensa de un regulador que deja de devolver notas (señal de que el sitio cambió). Tras dos fallas seguidas la corrida termina en rojo y GitHub manda correo; si el repo tiene Issues activados, además se abre un issue `salud-fuentes`. Una fuente que solo publica poco (INACTIVA, SIN RESULTADOS) se lista pero no abre alerta. Primera revisión completa: 43 fuentes, todas OK.
