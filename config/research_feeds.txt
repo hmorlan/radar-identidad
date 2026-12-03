@@ -12,8 +12,7 @@ https://csrc.nist.gov/CSRC/media/feeds/pubs/drafts-open-for-comment.xml
 https://datatracker.ietf.org/group/oauth/documents/feed/
 # OpenID Foundation, ~3/semana; relevancia alta (p. ej. modelo de amenazas para agentes de IA)
 https://openid.net/feed/
-# FIDO Alliance, ~2/semana: passkeys, certificación, casos de adopción (agregado 2026-12-03)
-https://fidoalliance.org/feed/
+# FIDO Alliance ya entra por Noticias (config/rss_feeds.txt); aquí estaba duplicada (3 dic).
 # W3C News, ~2/semana; fuente primaria de WebAuthn y Verifiable Credentials
 https://www.w3.org/news/feed/
 # IETF WIMSE WG: identidad de workloads y agentes (feed completo; ?significant=1 llega vacío)

@@ -43,7 +43,7 @@ Verificado con `scripts/check_feeds.py`: cada fuente respondió 200 y publicó e
 | Google Workspace Updates | `https://workspaceupdates.googleblog.com/feeds/posts/default` | filtro=identidad | ~5/día, casi todo producto; pasa lo de agentes, MCP, OAuth y admin |
 | Google Cloud, Security & Identity | `https://cloudblog.withgoogle.com/products/identity-security/rss/` | filtro=identidad | ~1/día |
 | Apple Developer News | `https://developer.apple.com/news/rss/news.rss` | filtro=identidad | passkeys, Sign in with Apple, verificación de edad |
-| FIDO Alliance | `https://fidoalliance.org/feed/` | sin filtro | estándares y adopción de passkeys; los webinars patrocinados se descartan |
+| FIDO Alliance | `https://fidoalliance.org/feed/` | sin filtro | ya estaba en Noticias desde noviembre; el 3 dic se agregó por error también en Investigación y se quitó el duplicado |
 
 Descartado: Google Security Blog (check_feeds lo marca inactivo desde abril de 2026). Microsoft Entra y Cloudflare no entran como fuente primaria (política B).
 

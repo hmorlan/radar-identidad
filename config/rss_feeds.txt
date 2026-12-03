@@ -172,7 +172,7 @@ https://unit42.paloaltonetworks.com/feed/
 
 # ===== Plataformas que fijan reglas de acceso (agregado 2026-12-03, decisión de Hiram) =====
 # Anuncios de plataformas que cambian cómo un agente o una persona se autentica o
-# accede (p. ej. el Workspace AI Tools Addendum de Google, MCP obligatorio desde el
+# accede (p. ej. el Workspace AI Tools Addendum de Google, los agentes deben usar los servidores MCP o el CLI de Workspace y, según Futurum, las llamadas REST directas quedan en cuota Standard desde el
 # 1 feb 2027). Entran como SUJETO, atribuidos («según la empresa»), con hecho, fecha y
 # fuente primaria. No son proveedores de identidad; Microsoft Entra y Cloudflare sí
 # lo son (o venden protección contra bots) y siguen fuera salvo vía prensa.
