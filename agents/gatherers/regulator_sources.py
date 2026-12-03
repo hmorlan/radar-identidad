@@ -64,7 +64,7 @@ COUNTRY_NAMES = {
 QUERY_KEYWORDS = (
     '(identidad OR suplantación OR "robo de identidad" OR fraude OR estafa OR phishing '
     'OR autenticación OR contraseña OR biometría OR "firma electrónica" OR ciberseguridad '
-    'OR "datos personales" OR "inteligencia artificial" OR credenciales)'
+    'OR "datos personales" OR "inteligencia artificial" OR credenciales OR poscuántica OR criptografía)'
 )
 
 # Países y ámbitos que se buscan en inglés (Google News de EE. UU.).
@@ -74,7 +74,8 @@ ENGLISH_COUNTRIES = {"US", "EU", "GLOBAL", "HK", "SG", "GB", "AU"}
 QUERY_KEYWORDS_EN = (
     '(identity OR "identity theft" OR impersonation OR fraud OR scam OR phishing OR '
     'authentication OR password OR biometric OR deepfake OR "account takeover" OR '
-    '"data broker" OR "personal data" OR privacy OR "artificial intelligence" OR "AI agent")'
+    '"data broker" OR "personal data" OR privacy OR "artificial intelligence" OR "AI agent" OR '
+    '"post-quantum" OR cryptography OR "age verification")'
 )
 
 # Mismo criterio aplicado a lo que se lee directo de las páginas de prensa y a los
@@ -86,7 +87,10 @@ TOPIC_RE = re.compile(
     r"reconocimiento facial|passkey|"
     r"identity|impersonat|fraud|scam|authenticat|password|biometric|account takeover|"
     r"data broker|personal data|privacy|artificial intelligence|\bAI\b|cyber|"
-    r"agentic|\bai agents?\b|verifiable credential|digital wallet|identity wallet|\beudi\b",
+    r"agentic|\bai agents?\b|verifiable credential|digital wallet|identity wallet|\beudi\b|"
+    # 3 dic: criptografía que firma y autentica, certificados web y verificación de edad.
+    r"post-?quantum|pos-?cu[aá]ntic|post-?cu[aá]ntic|\bpqc\b|cryptograph|encryption|cifrado|"
+    r"certificate|root (?:store|program)|age (?:verification|assurance)|online safety",
     re.I,
 )
 

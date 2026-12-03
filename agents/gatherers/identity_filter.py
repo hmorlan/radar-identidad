@@ -37,7 +37,7 @@ _TERMS = [
     # Verificación, regulación e identidad digital
     r"verifiable credential", r"credenciales? verificables?", r"decentrali[sz]ed identi",
     r"identificador(?:es)? descentralizado", r"\bkyc\b", r"biometr", r"reconocimiento facial", r"facial recogn", r"reconnaissance faciale",
-    r"verificaci[oó]n de (?:identidad|edad)", r"identity verification", r"age verification",
+    r"verificaci[oó]n de (?:identidad|edad)", r"identity verification", r"age verification", r"age (?:checks?|assurance)", r"comprobaci[oó]n de edad", r"online safety act",
     r"v[ée]rification d.(?:identit|[aâ]ge)", r"eidas", r"\beudi\b", r"digital id\b", r"\bid digital", r"digital driver.?s licen[cs]e",
     r"licencia (?:de conducir )?digital", r"digital wallet", r"identity wallet",
     r"cartera digital", r"\bcurp\b", r"firma electr", r"signature [ée]lectronique",
@@ -45,6 +45,14 @@ _TERMS = [
     # Agentes de IA que actúan en nuestro nombre
     r"agentes? de (?:ia|inteligencia artificial)", r"\bagentes?\b.{0,60}\b(?:ia|inteligencia artificial)\b", r"\bai agents?\b", r"\bagentic", r"\bmcp\b",
     r"agent d.ia", r"agents? ia\b", r"agent name service", r"agent identity", r"identidad de (?:los )?agentes",
+    # 3 dic: la criptografía que firma y autentica (migración poscuántica, certificados web).
+    r"post-?quantum", r"pos-?cu[aá]ntic", r"post-?cu[aá]ntic", r"\bpqc\b", r"ml-dsa", r"ml-kem",
+    r"quantum-(?:safe|resistant)", r"criptoan[aá]lisis", r"cryptanaly", r"cryptographic (?:break|attack)",
+    r"certificate authorit", r"\bdistrust", r"root certificate", r"\bca certificates?", r"certificados? ra[ií]z", r"autoridad(?:es)? de certificaci[oó]n", r"root (?:store|program)",
+    r"cryptograph(?:y|ers?|ic) (?:break|incident|review|crisis)", r"break(?:ing|s)? (?:the )?encryption",
+    r"encryption (?:break|crisis|discover)", r"quantum.{0,40}(?:encrypt|cifrad)", r"(?:encrypt|cifrad).{0,40}cu[aá]ntic",
+    r"\blattice", r"ret[ií]culos?",
+    r"\bca/b(?:rowser)? forum", r"\bcabforum", r"certificados? (?:digital|ssl|tls)", r"tls certificate",
 ]
 _RE = re.compile("|".join(_TERMS), re.IGNORECASE)
 
@@ -159,8 +167,13 @@ def is_identity_vendor(url: str = "", author: str = "") -> bool:
     entrada la firma uno de ellos."""
     from urllib.parse import urlparse
     dominios, nombres = _load_proveedores()
-    host = (urlparse(url or "").hostname or "").lower().removeprefix("www.")
-    if host and any(host == d or host.endswith("." + d) for d in dominios):
+    parsed = urlparse(url or "")
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    ruta = f"{host}{parsed.path or ''}".lower()
+    # 3 dic: una entrada con ruta (dominio/ruta) excluye solo esa sección del sitio,
+    # p. ej. el blog de identidad de Palo Alto sin tocar a Unit 42.
+    if host and any(ruta.startswith(d) if "/" in d else (host == d or host.endswith("." + d))
+                    for d in dominios):
         return True
     a = (author or "").strip().lower()
     return bool(a) and a in nombres

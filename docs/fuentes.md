@@ -47,6 +47,22 @@ Verificado con `scripts/check_feeds.py`: cada fuente respondió 200 y publicó e
 
 Descartado: Google Security Blog (check_feeds lo marca inactivo desde abril de 2026). Microsoft Entra y Cloudflare no entran como fuente primaria (política B).
 
+## Criptografía, certificados y verificación de edad (agregadas 2026-12-03)
+
+El 2 dic once medios cubrieron el hallazgo de Anthropic sobre criptografía de retículos y la edición no lo publicó (puntaje máximo 50). Se agregan fuentes para la criptografía que firma y autentica, la confianza en certificados web y la verificación de edad. Todas por Google News (`config/empresas.txt`) salvo Mozilla:
+
+| Fuente | Dónde | Vista previa (96 h) |
+|---|---|---|
+| CIRG (Cryptography Incident Review Group) | `config/empresas.txt`, por su cobertura en prensa (no tiene RSS) | 1 |
+| Confianza en certificados web (CA/Browser Forum, Chrome Root Program, raíces de Mozilla, desconfianza en CA) | `config/empresas.txt` | 1 (Apple deja de confiar en eMudhra) |
+| Migración poscuántica de la autenticación | `config/empresas.txt` | 4 |
+| NSA (criptografía poscuántica) | `config/empresas.txt` (con `site:nsa.gov` Google solo devolvía páginas de 2006-2022) | 4 |
+| Ofcom (verificación de edad) | `config/empresas.txt` (mismo problema con `site:`) | 4 |
+| eSafety (verificación de edad) | `config/empresas.txt` | 1 |
+| Mozilla Security Blog | `https://blog.mozilla.org/security/feed/`, `filtro=identidad` | ~2/mes |
+
+El filtro de identidad (`agents/gatherers/identity_filter.py`) reconoce ahora poscuántica, ML-DSA/ML-KEM, criptoanálisis, autoridades de certificación, desconfianza en raíces y verificación de edad. `blog.cloudflare.com` y el blog de identidad de Palo Alto quedan excluidos como proveedores (`config/proveedores.txt`; las entradas con ruta excluyen solo esa sección, Unit 42 sigue).
+
 ## Alerta de fuentes caídas (2026-11-07)
 
 Cada día, `.github/workflows/source-health.yml` revisa todas las fuentes de esta página (feeds, arXiv cs.CR, Mastodon, Bluesky y reguladores) con `scripts/check_feeds.py`. Cuenta como falla: error HTTP o de red, un feed que ya no es RSS/Atom, arXiv sin artículos en 7 días, o la página de prensa de un regulador que deja de devolver notas (señal de que el sitio cambió). Tras dos fallas seguidas la corrida termina en rojo y GitHub manda correo; si el repo tiene Issues activados, además se abre un issue `salud-fuentes`. Una fuente que solo publica poco (INACTIVA, SIN RESULTADOS) se lista pero no abre alerta. Primera revisión completa: 43 fuentes, todas OK.

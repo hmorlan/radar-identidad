@@ -183,3 +183,6 @@ https://cloudblog.withgoogle.com/products/identity-security/rss/  filtro=identid
 # Apple Developer News, ~3/semana (passkeys, Sign in with Apple, verificación de edad)
 https://developer.apple.com/news/rss/news.rss  filtro=identidad
 
+# Mozilla Security Blog, ~2/mes: su programa de raíces decide en qué autoridades de
+# certificación confía Firefox (agregado 2026-12-03). Solo lo de identidad y certificados.
+https://blog.mozilla.org/security/feed/  filtro=identidad

@@ -1495,6 +1495,24 @@ Every entry needs a nonempty summary and reasoning and a numeric score 0-100.
                 raise
             logger.warning(f"  {self.category} REDUCE: freshness policy failed: {exc}")
 
+        # 3 dic: historias que cubren muchos medios pero el triage puntuó bajo
+        # (p. ej. el hallazgo criptográfico de Anthropic, 11 medios, máx. 50).
+        coverage_groups: List[List[str]] = []
+        if self.category == "news":
+            try:
+                from .coverage_review import revisar
+                coverage_groups = await revisar(
+                    analyzed_items, self.async_client,
+                    quick_profile=ThinkingLevel.QUICK, deep_profile=ThinkingLevel.DEEP,
+                    excluir=self._exclude_from_top,
+                )
+                if coverage_groups:
+                    analyzed_items.sort(key=lambda x: x.importance_score, reverse=True)
+            except Exception as exc:
+                if _is_replay_integrity_error(exc):
+                    raise
+                logger.warning(f"  {self.category} REDUCE: coverage review failed: {exc}")
+
         # Select top candidates for final ranking (top 50 by score)
         eligible_items = [item for item in analyzed_items if not self._exclude_from_top(item)]
         excluded_count = len(analyzed_items) - len(eligible_items)
@@ -1605,7 +1623,8 @@ Every entry needs a nonempty summary and reasoning and a numeric score 0-100.
         # cuentan el mismo hecho se pliegan en la principal ("También lo cubren").
         from .same_story import exact_duplicate_groups, fold_same_story
         # 30 nov: también los duplicados exactos (URL o título) fuera del ranking.
-        groups = list(ranking_result.get('mismo_hecho') or []) + exact_duplicate_groups(analyzed_items)
+        groups = (list(ranking_result.get('mismo_hecho') or []) + exact_duplicate_groups(analyzed_items)
+                  + coverage_groups)
         if groups:
             analyzed_items, folded = fold_same_story(groups, analyzed_items, top_ids)
             top_ids = list(dict.fromkeys(folded.get(i, i) for i in top_ids))

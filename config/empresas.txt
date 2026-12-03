@@ -63,3 +63,16 @@ GT | Banrural | "Banrural"
 
 # ===== Chile y Perú =====
 CL | Falabella y Banco Falabella | "Banco Falabella" OR "CMR Falabella" OR "Falabella"
+
+# ===== Criptografía que firma y autentica (agregado 2026-12-03, decisión de Hiram) =====
+# El CIRG (21 criptógrafos, a título personal) evalúa avances de criptoanálisis y no tiene
+# RSS; el programa de raíces de Chrome y el CA/Browser Forum deciden en qué certificados
+# confía la web. Se siguen por su cobertura en prensa.
+GLOBAL | Grupo de revisión de incidentes criptográficos (CIRG) | "Cryptography Incident Review Group" OR "cirg.org"
+GLOBAL | Confianza en certificados web | "CA/Browser Forum" OR "Chrome Root Program" OR "Mozilla root store" OR "certificate authority" distrust
+GLOBAL | Migración poscuántica de la autenticación | "post-quantum" (passkey OR passkeys OR FIDO OR "ML-DSA" OR certificate OR authentication)
+# NSA, Ofcom y eSafety: sus sitios en Google News (site:) solo devuelven páginas viejas,
+# así que se siguen por su cobertura en prensa con el tema acotado en la consulta.
+US | NSA (criptografía poscuántica) | NSA ("post-quantum" OR "quantum-resistant" OR "CNSA 2.0")
+GB | Ofcom (verificación de edad) | Ofcom ("age verification" OR "age checks" OR "Online Safety Act")
+AU | eSafety (verificación de edad) | eSafety ("age verification" OR "age assurance" OR "age checks")

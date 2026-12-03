@@ -77,3 +77,8 @@ humansecurity.com | HUMAN Security
 datadome.co | DataDome
 kasada.io | Kasada
 castle.io | Castle
+# Agregados 2026-12-03: llegaron por la búsqueda de migración poscuántica.
+# Palo Alto vende identidad (CyberArk); se excluye solo su blog de identidad, no Unit 42.
+paloaltonetworks.com/blog/identity-security | Palo Alto Networks Identity Security
+# Cloudflare (protección contra bots): solo vía prensa, ya decidido en CLAUDE.md.
+cloudflare.com | Cloudflare

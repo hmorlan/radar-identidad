@@ -59,7 +59,7 @@ PRIMARY_FOLLOWUP_WINDOW_DAYS = 7
 
 # How far back to search for prior coverage of a stale anchor fact.
 OLD_ANCHOR_LOOKBACK_DAYS = 45
-OLD_ANCHOR_MAX_LLM_CHECKS = int(os.getenv("OLD_ANCHOR_MAX_LLM_CHECKS", "4"))
+OLD_ANCHOR_MAX_LLM_CHECKS = int(os.getenv("OLD_ANCHOR_MAX_LLM_CHECKS", "10"))
 OLD_ANCHOR_LLM_ENABLED = os.getenv("OLD_ANCHOR_LLM_ENABLED", "true").lower() not in {"0", "false", "no"}
 
 # Minimum original score to bother checking (skip low-scoring items)
@@ -155,6 +155,44 @@ MATERIAL_NEW_DEVELOPMENT_SIGNALS = (
     "sued",
     "unveiled",
     "updated",
+    # Radar de Identidad (3 dic): hechos nuevos típicos del radar, en inglés y español.
+    "advisory",
+    "arrested",
+    "charged",
+    "confirmed",
+    "exploited",
+    "fined",
+    "lifts",
+    "negotiat",
+    "urges",
+    "warns",
+    "adjudic",
+    "advierte",
+    "alerta",
+    "anuncia",
+    "anunció",
+    "aprueba",
+    "aprobó",
+    "arresta",
+    "bloquea",
+    "confirma",
+    "corrige",
+    "demanda",
+    "detiene",
+    "entra en vigor",
+    "exige",
+    "explota",
+    "firma",
+    "informe",
+    "lanza",
+    "levanta",
+    "multa",
+    "negocia",
+    "ordena",
+    "parche",
+    "publica",
+    "publicó",
+    "sanciona",
 )
 
 OLD_ANCHOR_STOPWORDS = {
@@ -166,14 +204,12 @@ OLD_ANCHOR_STOPWORDS = {
     "with", "would", "you", "your",
 }
 
-OLD_ANCHOR_ENTITY_TERMS = {
-    "anthropic", "claude", "google", "gemini", "microsoft", "openai", "uber"
-}
+# Heurística del proyecto original (gasto de tokens de IA). En el radar "token"
+# es un término de identidad y casaba cualquier nota de Google/Microsoft con
+# tokens, así que se apaga (3 dic): la decisión pasa por el adjudicador.
+OLD_ANCHOR_ENTITY_TERMS: Set[str] = set()
 
-OLD_ANCHOR_FACT_TERMS = {
-    "budget", "burned", "burnt", "cost", "costs", "exhausted",
-    "justify", "roi", "spend", "spending", "token", "tokens"
-}
+OLD_ANCHOR_FACT_TERMS: Set[str] = set()
 
 OLD_ANCHOR_CATEGORIES = {"news", "social", "reddit"}
 
@@ -1599,16 +1635,17 @@ Return JSON only:
   "new_material_development": "briefly name the concrete new event, or empty string"
 }}
 
-Mark stale_anchor=false when today's item has a concrete new action, release, filing, outage, policy change, measured result, or official announcement beyond commentary around the old fact."""
+Mark stale_anchor=false when today's item has a concrete new action, release, filing, outage, policy change, measured result, or official announcement beyond commentary around the old fact. A new step by another actor also counts as new: a regulator report or sanction, a government advisory, a negotiation or agreement between companies, a deadline, an arrest, a confirmed exploitation, or independent experts' assessment. Those are follow-ups, not stale. Articles may be in Spanish."""
 
     async def _adjudicate_old_anchor(
         self,
         item: AnalyzedItem,
         matches: List[Dict[str, Any]],
         async_client,
-    ) -> Tuple[bool, str]:
+    ) -> Tuple[Optional[bool], str]:
+        """True/False with the editor's reason, or None when it could not decide."""
         if not async_client or not OLD_ANCHOR_LLM_ENABLED:
-            return False, ""
+            return None, ""
 
         prompt = self._build_old_anchor_adjudication_prompt(item, matches)
         try:
@@ -1632,7 +1669,7 @@ Mark stale_anchor=false when today's item has a concrete new action, release, fi
             if _is_replay_integrity_error(exc):
                 raise
             logger.debug(f"Old-anchor LLM adjudication failed for {item.item.id}: {exc}")
-            return False, ""
+            return None, ""
 
     def _mark_old_anchor_item(
         self,
@@ -1694,9 +1731,17 @@ Mark stale_anchor=false when today's item has a concrete new action, release, fi
 
             reason = ""
             should_mark = state == "stale"
-            if state == "ambiguous" and llm_checks < OLD_ANCHOR_MAX_LLM_CHECKS:
+            # 3 dic: también las "stale" por heurística pasan por el editor, para
+            # que un hecho nuevo sobre un tema ya cubierto (p. ej. Amazon y Meta
+            # negocian levantar el bloqueo a Muse) entre como seguimiento y no
+            # quede topado. Si el editor no responde, se respeta la heurística.
+            if llm_checks < OLD_ANCHOR_MAX_LLM_CHECKS:
                 llm_checks += 1
-                should_mark, reason = await self._adjudicate_old_anchor(item, matches, async_client)
+                verdict, reason = await self._adjudicate_old_anchor(item, matches, async_client)
+                if verdict is not None:
+                    should_mark = verdict
+                elif state == "ambiguous":
+                    should_mark = False
 
             if not should_mark:
                 continue
