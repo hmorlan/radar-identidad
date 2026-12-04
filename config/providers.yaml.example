@@ -161,8 +161,8 @@ pipeline:
 
   # Tope de gasto en LLM por corrida (USD). Al alcanzarlo se bloquean las llamadas
   # restantes y la corrida no publica. PIPELINE_MAX_COST_USD tiene prioridad.
-  # Estimación previa (sin medir aún): ~US$3-4 por edición de 2-3 días.
-  max_cost_usd: 6.0
+  # Estimación (4 dic): ~US$5-5.50 por edición con editor final y zona gris; tope 9 (presupuesto B).
+  max_cost_usd: 9.0
 
 # =============================================================================
 # Example: OpenAI-compatible proxy configuration
