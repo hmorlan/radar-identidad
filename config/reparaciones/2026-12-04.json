@@ -1,0 +1,205 @@
+{
+ "date": "2026-12-04",
+ "motivo": "Revisión editorial del 4 dic (Fable 5.2), verificada por Claude contra el texto completo de las 8 fuentes y el texto guardado por el pipeline: «Lo principal» atribuía a las tres agencias un llamado a migrar de inmediato que hizo solo la NSA para redes clasificadas, decía que la urgencia venía de la IA «más que» de la computación cuántica (la fuente dice «alongside») y omitía que no hay amenaza inmediata; «Lo principal» no trataba el titular; la nota de la NSA estaba marcada como seguimiento de una publicación sobre Anthropic que la fuente no vincula y omitía la petición de la NSA y el respaldo de ocho empresas; el resumen de Noticias tenía una viñeta cortada en «EE.» y otra de pCloud sin enlace ya reseñada; la línea de bancos y Seguro Social se atribuía al reportero y en condicional; la viñeta de la Condusef era el título pegado; la entrada de Matt Blaze decía lo contrario de su publicación; títulos de Redes con URL; FIDO presentaba como especificación lo que es una iniciativa; Spherical Cow se citaba por la consultora; dos entradas del listado repetían historias del 27 nov sin marca.",
+ "fuentes": [
+  "Artefacto fuentes de la corrida 47293875177 (texto completo de las 8 notas)",
+  "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
+  "https://therecord.media/uk-cryptography-cyber-encryption (texto recolectado, news 3d9b63c03714; sin confirmar contra la página original)",
+  "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+  "https://techcrunch.com/2026/12/03/us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-and-x/ (texto recolectado) y publicación de Zack Whittaker en Bluesky (social 55540a52d3c8)",
+  "https://federate.social/@mattblaze/117721251741783486 (texto recolectado)",
+  "https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident",
+  "https://fidoalliance.org/fido-alliance-launches-effort-to-end-industry-reliance-on-phishable-sms-otps/",
+  "https://elceo.com/actualidad/condusef-alerta-por-fraudes-bancarios-a-traves-de-llamadas-telefonicas/",
+  "https://datatracker.ietf.org/doc/draft-nandakumar-wimse-delegator-bound-chains/",
+  "Ediciones del 27 nov (SPID, 1Password), 30 nov y 2 dic (pCloud; social 62262491c94e)"
+ ],
+ "aviso": "Tras la revisión editorial precisamos quién pidió acelerar la migración poscuántica y con qué reservas, abrimos el resumen con la historia del titular y corregimos atribuciones y textos incompletos.",
+ "cambios": [
+  "Resumen y nota de la NSA: el llamado a acelerar de inmediato la migración poscuántica es de la NSA, por separado y para las redes clasificadas y militares; las agencias dicen que la amenaza se suma a la cuántica y no es inmediata ni generalizada.",
+  "Nota de la NSA: se añade que ocho empresas (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle) respaldaron el llamado sin decir quién hizo los hallazgos, y lo que dijo el NCSC británico el 3 de diciembre.",
+  "Nota de la NSA y resúmenes: no es seguimiento de lo publicado el 2 de diciembre; la fuente dice que no está claro si las agencias se refieren a la investigación de Anthropic.",
+  "Resumen: «Lo principal» trata ahora la historia del titular, la campaña de phishing por código de dispositivo en Entra ID, con las cifras de Huntress.",
+  "Resumen y temas (bancos y Seguro Social): lo publica TechCrunch y lo da como hallazgo de investigadores, no como posibilidad; un banco retiró el código.",
+  "Noticias: se quita una viñeta cortada a media frase y otra de pCloud que repetía lo publicado el 30 de noviembre y el 2 de diciembre.",
+  "Resumen (Condusef): la viñeta explica la alerta en lugar de repetir el título.",
+  "Redes (Matt Blaze): lee el aviso de la NSA como cambios en su mayoría a medio plazo y sin motivo de pánico, no como un llamado a migrar de inmediato.",
+  "Nota de FIDO y Noticias: PNPV es una iniciativa de estandarización recién lanzada, todavía sin especificación.",
+  "Nota de Acquia: el 3 de diciembre amplió la rotación a credenciales en archivos, configuración y base de datos, y a las claves SAML.",
+  "Redes, temas e Investigación: títulos sin direcciones web, el texto de Spherical Cow se atribuye a su autora, Heather Flanagan, y se precisa que dos borradores del IETF son individuales.",
+  "Noticias: la reforma del SPID en Italia y el caso de 1Password se marcan como ya reseñados el 27 de noviembre."
+ ],
+ "reemplazos": [
+  {
+   "antes": "#### Lo principal\nSegún The Record, la **NSA**, **CISA** y la **ONCD** de EE. UU. [pidieron migrar de inmediato](/?date=2026-12-04&category=news#item-4452a5ecac4e) a criptografía poscuántica y atribuyen la urgencia a «descubrimientos recientes» no divulgados de empresas de IA, más que a la computación cuántica; según elDiario.es y LA NACION, **OpenAI**, **Anthropic**, **Microsoft**, **Google**, **Amazon** y **Apple**, entre otras, respaldaron el llamado.\n\n#### Lo que cambia\n- **Microsoft Entra ID**: según BleepingComputer, una [campaña activa de phishing](/?date=2026-12-04&category=news#item-bb8432127420) por código de dispositivo registró más de **400** equipos falsos en **305** *tenants* (el entorno de cada organización en Entra ID). Este tipo de phishing abusa del inicio de sesión con código pensado para equipos sin teclado, y el resultado es que equipos del atacante quedan dados de alta como si fueran de la organización.\n",
+   "despues": "#### Lo principal\nSegún Huntress, citada por BleepingComputer, una [campaña activa de phishing](/?date=2026-12-04&category=news#item-bb8432127420) por código de dispositivo sumó en noviembre **468** registros de equipos Windows falsos ligados a **326** identidades de **Microsoft Entra ID** en **305** organizaciones. El ataque abusa del inicio de sesión con código pensado para equipos sin teclado; el equipo del atacante queda dado de alta en la organización y su acceso sobrevive al cambio de contraseña mientras no se elimine el dispositivo.\n\n#### Lo que cambia\n- **NSA, CISA y ONCD**: según The Record, las tres agencias afirmaron que empresas de IA les revelaron [«descubrimientos recientes»](/?date=2026-12-04&category=news#item-4452a5ecac4e) que afectan a algunos sistemas criptográficos en uso, una amenaza que se suma a la de la computación cuántica y que, según las agencias, no es inmediata ni generalizada. Por separado, la **NSA** pidió acelerar de inmediato la migración a criptografía poscuántica en las redes clasificadas y militares del Gobierno. **Amazon**, **Anthropic**, **Apple**, **Cloudflare**, **Google**, **Microsoft**, **OpenAI** y **Oracle** [respaldaron el llamado](/?date=2026-12-04&category=news#item-ceacbbe39dcc) sin decir cuáles hicieron los hallazgos. **Matt Blaze** [sostiene en Mastodon](/?date=2026-12-04&category=social#item-513620d6f3e0) que, tomado al pie de la letra, el aviso no da motivo de pánico, sobre todo para sistemas comerciales.\n",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "- Sobre el aviso de la **NSA**, **Matt Blaze** [sostiene en Mastodon](/?date=2026-12-04&category=social#item-513620d6f3e0) que, tomado al pie de la letra, no da motivo de pánico, sobre todo para sistemas comerciales, aunque conviene pensar en rutas de migración.\n",
+   "despues": "",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "- Según EL CEO: [La Condusef alerta sobre fraudes bancarios con llamadas que muestran el número del banco](/?date=2026-12-04&category=news#item-ea5d62210098).",
+   "despues": "- La **Condusef** [alertó en México de fraudes con *call masking*](/?date=2026-12-04&category=news#item-ea5d62210098), llamadas que muestran el número del banco, según declaraciones de su presidente recogidas por Reforma y citadas por EL CEO.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Además, según investigadores citados por **Zack Whittaker**, [bancos estadounidenses enviarían](/?date=2026-12-04&category=news#item-23b22916b80e) **números de Seguro Social** y datos de solicitantes a plataformas como **Reddit** y **X**.",
+   "despues": "Además, según TechCrunch, investigadores hallaron que [bancos estadounidenses comparten](/?date=2026-12-04&category=news#item-23b22916b80e) **números de Seguro Social** y datos de solicitantes de cuentas con plataformas publicitarias como **Reddit** y **X**; uno de los bancos retiró el código de rastreo tras el hallazgo.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Según investigadores citados por Zack Whittaker, bancos estadounidenses [enviarían números de Seguro Social](/?date=2026-12-04&category=news#item-23b22916b80e) a plataformas como Reddit y X.",
+   "despues": "Según TechCrunch, investigadores hallaron que bancos estadounidenses [comparten números de Seguro Social](/?date=2026-12-04&category=news#item-23b22916b80e) con plataformas publicitarias como Reddit y X.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "- Según investigadores citados en la publicación, **bancos estadounidenses** [enviarían en tiempo real](/?date=2026-12-04&category=social#item-55540a52d3c8) **números de Seguro Social** y datos de solicitantes a plataformas como **Reddit** y **X**.",
+   "despues": "- Zack Whittaker, de TechCrunch, difundió en Bluesky que investigadores hallaron que **bancos estadounidenses** [comparten en tiempo real](/?date=2026-12-04&category=social#item-55540a52d3c8) **números de Seguro Social** y datos de solicitantes con plataformas como **Reddit** y **X**; avisaron al menos a ocho bancos y solo uno respondió."
+  },
+  {
+   "antes": "- Ya reseñado el 2 de diciembre: según The Record, **NSA**",
+   "despues": "- Según The Record, **NSA**"
+  },
+  {
+   "antes": "En un seguimiento de lo reseñado el 2 de diciembre, según The Record, la NSA",
+   "despues": "Según The Record, la NSA",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "\n- Legisladores de la Cámara y el Senado de EE.",
+   "despues": ""
+  },
+  {
+   "antes": "\n- **pCloud** confirmó que copias cifradas de bóvedas de **pCloud Pass** quedaron expuestas en el ciberataque reciente.",
+   "despues": ""
+  },
+  {
+   "antes": "[inició un estándar de verificación](/?date=2026-12-04&category=news#item-d1dbd4d77e81) de posesión del número telefónico (**PNPV**), respaldado por operadoras.",
+   "despues": "[inició el trabajo para estandarizar una verificación](/?date=2026-12-04&category=news#item-d1dbd4d77e81) de posesión del número telefónico (**PNPV**) respaldada por operadoras."
+  },
+  {
+   "antes": "Blaze resume el aviso de la NSA para migrar de inmediato a PQC, motivado por avances en IA y descubrimientos aún no revelados. Recomienda pensar en rutas de migración, aunque sin alarma para sistemas comerciales.",
+   "despues": "Matt Blaze lee el aviso de la NSA como un conjunto de cambios en su mayoría a medio plazo para sistemas de seguridad nacional, motivados por avances de IA y hallazgos aún no divulgados; no ve motivo de pánico, sobre todo para sistemas comerciales, pero recomienda pensar en rutas de migración.",
+   "archivos": [
+    "social.json"
+   ]
+  },
+  {
+   "antes": "- **Blaze** resume un aviso de la **NSA**",
+   "despues": "- **Matt Blaze** resume un aviso de la **NSA**"
+  },
+  {
+   "antes": "post-cuántica",
+   "despues": "poscuántica",
+   "archivos": [
+    "social.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "La declaración de la NSA (https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Artic...",
+   "despues": "Matt Blaze: el aviso de la NSA sobre criptografía poscuántica no justifica el pánico",
+   "archivos": [
+    "social.json"
+   ]
+  },
+  {
+   "antes": "Perplexity afirma haber detectado un ataque de IA contra su infraestructura\n\nwww.perplexity.ai/hub/blo...",
+   "despues": "Perplexity afirma haber detectado un ataque de IA contra su infraestructura",
+   "archivos": [
+    "social.json"
+   ]
+  },
+  {
+   "antes": "Prensa 🗞️ | El País entrevistó a nuestra Coordinadora de Políticas Públicas, Marina Meira, sobre las...",
+   "despues": "Derechos Digitales cuestiona las leyes de ocho países latinoamericanos para vetar a menores en redes",
+   "archivos": [
+    "social.json"
+   ]
+  },
+  {
+   "antes": "NUEVO, y sin relación con nada más hoy: bancos de EE. UU. comparten información personal y números de Seguro Social...",
+   "despues": "Bancos de EE. UU. comparten números de Seguro Social con plataformas publicitarias, según investigadores",
+   "archivos": [
+    "social.json"
+   ]
+  },
+  {
+   "antes": "- Un audio-blog de **Spherical Cow Consulting**, ya reseñado el 2 de diciembre, analiza",
+   "despues": "- En un pódcast ya reseñado el 2 de diciembre, **Heather Flanagan** (Spherical Cow Consulting) analiza"
+  },
+  {
+   "antes": "y Spherical Cow Consulting, en un audio-blog ya reseñado el 2 de diciembre, advierte",
+   "despues": "y Heather Flanagan, en un pódcast ya reseñado el 2 de diciembre, advierte",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Varios borradores del IETF buscan",
+   "despues": "Varios borradores presentados al IETF, dos de ellos individuales, buscan",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "con la clave de su token padre",
+   "despues": "con la clave que confirma su token padre",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "¿Qué estamos identificando realmente cuando identificamos a un agente de IA? - Spherical Cow Consulting",
+   "despues": "¿Qué estamos identificando realmente cuando identificamos a un agente de IA?",
+   "archivos": [
+    "news.json"
+   ]
+  },
+  {
+   "antes": "El Consejo de Ministros italiano aprobó preliminarmente una reforma",
+   "despues": "Seguimiento del 27 de noviembre: el Consejo de Ministros italiano aprobó de forma preliminar una reforma",
+   "archivos": [
+    "news.json"
+   ]
+  },
+  {
+   "antes": "Según el título del resumen en video de Dark Reading, 1Password habría sido vulnerada",
+   "despues": "Ya reseñado el 27 de noviembre: según el título de un resumen en video de Dark Reading, 1Password habría sido vulnerada",
+   "archivos": [
+    "news.json"
+   ]
+  }
+ ],
+ "notas": {
+  "4452a5ecac4e": {
+   "titulo": "La NSA pide acelerar la migración poscuántica en redes clasificadas; empresas de IA revelaron hallazgos que afectan a criptografía en uso",
+   "que_paso": "Según The Record, la NSA, CISA y la Oficina del Director Nacional de Ciberseguridad afirmaron el 2 de diciembre que empresas de IA revelaron «descubrimientos recientes» que afectan a algunos sistemas criptográficos en uso, una amenaza que se suma a la de la computación cuántica y que, según las agencias, no es inmediata ni generalizada. Por separado, la NSA pidió a quienes operan y proveen las redes clasificadas y militares del Gobierno acelerar «de inmediato» la migración a criptografía poscuántica; su guía no dice que algún algoritmo esté roto. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle respaldaron el llamado sin decir cuáles hicieron los hallazgos; no está claro si las agencias aluden a la investigación de Anthropic, y el 3 de diciembre el NCSC británico dijo que una amenaza nueva a algoritmos en uso es independiente de ese trabajo."
+  },
+  "e249ca03afff": {
+   "source": "Acquia",
+   "que_paso": "Según los hallazgos preliminares de Acquia, la empresa detrás del CMS Drupal, un incidente de seguridad de noviembre pudo permitir que personas no autorizadas copiaran datos de configuración de los entornos de sus clientes, incluidas variables de entorno que pueden contener credenciales; la investigación sigue abierta. La empresa pide a todos sus clientes y socios borrar y reemitir las credenciales guardadas en sus entornos y en Pipelines; el 3 de diciembre amplió esa petición a las credenciales guardadas en archivos, configuración y base de datos y a las claves SAML: si la clave privada y el certificado SAML del sitio estaban en el entorno, hay que generar unos nuevos sin reutilizar la clave anterior. También recomienda rotar de forma preventiva los tokens de API de las integraciones con Acquia DAM, aunque afirma que por ahora no hay pruebas de que estén comprometidas."
+  },
+  "d1dbd4d77e81": {
+   "por_que_importa": "Quien hoy ancla la apertura de cuentas, el segundo factor o la recuperación al OTP por SMS tiene aquí una iniciativa de estandarización, todavía en sus inicios, que conviene seguir antes de decidir nuevas inversiones en ese canal. Según la FIDO Alliance, el objetivo es sustituir un código que puede robarse con phishing por una prueba criptográfica respaldada por la operadora."
+  },
+  "ea5d62210098": {
+   "que_paso": "La Comisión Nacional para la Protección y Defensa de los Usuarios de Servicios Financieros (Condusef) de México alertó sobre fraudes telefónicos que usan call masking (ocultar el número real y mostrar otro, en este caso el del banco). Así lo explicó su presidente, Óscar Rosado Jiménez, en declaraciones recogidas por Reforma y citadas por EL CEO. Los estafadores avisan de supuestos movimientos inusuales, cargos no reconocidos o bloqueos de cuenta para que la víctima entregue sus datos."
+  }
+ }
+}
