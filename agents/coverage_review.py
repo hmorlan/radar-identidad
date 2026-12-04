@@ -167,3 +167,79 @@ async def revisar(items: List[Any], client, quick_profile: int, deep_profile: in
     veredictos = await _llamar(client, REPUNTUAR, json.dumps(contexto, ensure_ascii=False), deep_profile,
                                "coverage_review.rescore", "Vuelve a puntuar los grupos según tus instrucciones.")
     return aplicar(candidatos, veredictos or {})
+
+
+# ---------------------------------------------------------------------------
+# Zona gris (4 dic): Opus vuelve a ver lo que Haiku dejó entre 50 y 74
+# ---------------------------------------------------------------------------
+# El 2 dic el hallazgo criptográfico (50), Muse (55) y la ICO (55) quedaron fuera
+# con un razonamiento de Haiku que no conectaba el tema con la identidad. Una
+# llamada a Opus con las notas de la franja media, solo para subir las que lo
+# merecen (nunca baja puntajes). ``ZONA_GRIS=0`` lo apaga.
+ZONA_MIN = float(os.getenv("ZONA_GRIS_MIN", "50"))
+ZONA_MAX = float(os.getenv("ZONA_GRIS_MAX", "75"))
+ZONA_LIMITE = int(os.getenv("ZONA_GRIS_LIMIT", "30"))
+ZONA_SUBIDA_MIN = 10.0
+
+ZONA_GRIS = """Eres el editor de un radar en español sobre identidad digital y confianza. Regla de entrada: ¿la noticia cambia cómo decidimos en quién o en qué confiar (personas, máquinas, agentes de IA, proveedores, canales, la criptografía que firma y autentica)?
+
+Un primer filtro automático puntuó estas notas en la franja media (50-74) y a veces no ve el ángulo de identidad: criptografía poscuántica que firma passkeys y tokens, un agente de IA que compra con la cuenta del usuario, un regulador que audita reconocimiento facial, una cartera de identidad de gobierno, un bypass de autenticación en SSO, quién paga un fraude. Revisa cada nota y di qué puntaje merece (0-100).
+
+Escala: alto (75-100) cambia decisiones de confianza, autenticación o acceso, o es un desarrollo de plataforma, estándar o regulador con fecha; medio (50-74) seguridad con ángulo claro de identidad pero menor; bajo (0-49) sin ángulo de identidad o confianza, malware genérico, notas de mercado, guías de trámite.
+
+Sé exigente: la mayoría deben quedarse donde están. Devuelve solo las notas que merecen al menos 10 puntos más que su puntaje actual.
+
+Devuelve solo JSON:
+{"subir": [{"id": "id de la nota", "importance_score": 80, "reasoning": "una frase en español"}]}"""
+
+
+def candidatas_zona_gris(items: Sequence[Any], excluir=None) -> List[Any]:
+    zona = [it for it in items
+            if ZONA_MIN <= float(it.importance_score or 0) < ZONA_MAX and not (excluir and excluir(it))]
+    zona.sort(key=lambda it: float(it.importance_score or 0), reverse=True)
+    return zona[:ZONA_LIMITE]
+
+
+def aplicar_zona_gris(candidatas: Sequence[Any], veredictos: Dict[str, Any]) -> int:
+    por_id = {it.item.id: it for it in candidatas}
+    subidas = 0
+    for v in (veredictos or {}).get("subir") or []:
+        if not isinstance(v, dict):
+            continue
+        it = por_id.get(str(v.get("id")))
+        try:
+            nuevo = max(0.0, min(100.0, float(v.get("importance_score"))))
+        except (TypeError, ValueError):
+            continue
+        if it is None:
+            continue
+        viejo = float(it.importance_score or 0)
+        if nuevo - viejo < ZONA_SUBIDA_MIN:
+            continue
+        it.importance_score = nuevo
+        it.reasoning = f"[Revisión editorial: {viejo:.0f} → {nuevo:.0f}] {str(v.get('reasoning') or '').strip()}".strip()
+        meta = it.item.metadata if isinstance(it.item.metadata, dict) else {}
+        it.item.metadata = meta
+        meta["zona_gris"] = {"puntaje_previo": viejo}
+        logger.info(f"ZONA GRIS: \"{it.item.title}\" {viejo:.0f} -> {nuevo:.0f}")
+        subidas += 1
+    return subidas
+
+
+async def revisar_zona_gris(items: List[Any], client, deep_profile: int, excluir=None) -> int:
+    """Sube en sitio el puntaje de las notas de la franja media que lo merecen."""
+    if os.getenv("ZONA_GRIS", "1").lower() in {"0", "false", "no"} or not client:
+        return 0
+    candidatas = candidatas_zona_gris(items, excluir)
+    if not candidatas:
+        return 0
+    datos = [{
+        "id": it.item.id, "medio": _fuente(it), "puntaje": it.importance_score,
+        "titulo": (it.item.title or "")[:200],
+        "resumen": (it.summary or "")[:500],
+        "texto": " ".join((it.item.content or "").split())[:600],
+        "razon_del_filtro": (it.reasoning or "")[:250],
+    } for it in candidatas]
+    veredictos = await _llamar(client, ZONA_GRIS, json.dumps(datos, ensure_ascii=False), deep_profile,
+                               "zona_gris.rescore", "Revisa las notas de la lista según tus instrucciones.")
+    return aplicar_zona_gris(candidatas, veredictos or {})

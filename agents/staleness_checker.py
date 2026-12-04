@@ -261,6 +261,23 @@ def _ip_is_blocked(ip_str: str) -> bool:
     )
 
 
+# 4 dic: «EE. UU.» se partía en dos oraciones y la viñeta quedó en «…Senado de EE.».
+_ABREVIATURAS = re.compile(
+    r"(?:\b(?:EE|UU|p\. ej|ej|etc|Sr|Sra|Dr|Dra|núm|art|aprox|vs|Inc|Ltd|Corp|S\.A|Jr|No|St|Mr|Ms|U\.S|U\.K)\.|\b[A-Z]\.)$")
+
+
+def split_sentences(line: str) -> List[str]:
+    """Parte en oraciones sin cortar en abreviaturas (EE. UU., p. ej., iniciales)."""
+    raw = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9_*`\[ÁÉÍÓÚÑ¿¡«])", line)
+    out: List[str] = []
+    for seg in raw:
+        if out and _ABREVIATURAS.search(out[-1].rstrip()):
+            out[-1] = f"{out[-1]} {seg}"
+        else:
+            out.append(seg)
+    return out
+
+
 class StalenessChecker:
     """
     Checks analyzed items against known model release dates.
@@ -1453,7 +1470,7 @@ class StalenessChecker:
                 sanitized_lines.append(line)
                 continue
 
-            segments = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9_*`\[])", line)
+            segments = split_sentences(line)
             kept_segments = []
             for segment in segments:
                 if any(

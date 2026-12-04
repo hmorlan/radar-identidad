@@ -122,6 +122,10 @@ Para agregar una fuente: añadirla al `.txt` correspondiente, correr `scripts/ch
 
 **Cobertura amplia (desde el 3 dic):** antes del ranking de Noticias, `agents/coverage_review.py` agrupa con Haiku las notas que cuentan el mismo hecho; los grupos con 5 o más medios distintos y puntaje máximo menor a 60 los vuelve a puntuar Opus viendo todo el grupo (máx. 3 grupos, ~US$0.05–0.15 por edición; `COVERAGE_REVIEW=0` lo apaga). El grupo se pliega como "También lo cubren".
 
+**Zona gris (desde el 4 dic):** en Noticias e Investigación, `agents/coverage_review.py` (`revisar_zona_gris`) manda a Opus, en una llamada, hasta 30 notas que Haiku puntuó entre 50 y 74; Opus solo puede subirlas (mínimo 10 puntos), nunca bajarlas. ~US$0.30–0.80 por edición; `ZONA_GRIS=0` lo apaga.
+
+**Editor final (fase 4.45, desde el 4 dic):** después de la coherencia, `agents/edition_notes.py` (`final_edit`) baja el texto completo de cada entrada enlazada (hasta 40, aunque su RSS sea largo) y Opus revisa titular, resumen ejecutivo, resúmenes, temas y notas contra él con el prompt `orchestration.edition_editor` (quién dijo qué, reservas que cambian el sentido, certeza, cifras, «Lo principal» = titular, seguimientos, viñetas rotas, autores). Mismo formato de ajustes que la coherencia; ~US$1–2 por edición; `EDITION_EDITOR=0` lo apaga. Hace antes de publicar lo que hacía la verificación de las 5:15 después.
+
 **Frescura (desde el 3 dic):** `agents/staleness_checker.py` ya no topa en 55 una nota solo porque el tema salió antes: también las que la heurística marca como viejas pasan por el editor (Haiku, hasta 10 por categoría) y, si traen un hecho nuevo (otro actor, una negociación, un informe, una sanción, una fecha), entran y la continuidad las marca como seguimiento. Las señales de hecho nuevo incluyen español y se apagó la heurística de gasto de tokens del proyecto original.
 
 **Seguimientos:** la continuidad (`agents/continuity/coordinator.py`) compara contra las últimas 3 ediciones publicadas, no contra días de calendario (30 nov: con L-M-V, el lunes no veía la edición del viernes). Desde el 2 dic, `agents/continuity/entities.py` agrega una pista sin IA (`posible_seguimiento`: nombres poco frecuentes y cifras en común con notas anteriores, p. ej. IDScan → Nexus); el redactor y la verificación de notas reciben ambas, y toda nota con seguimiento confirmado abre con «Seguimiento del D de mes:».
@@ -151,6 +155,7 @@ Para agregar una fuente: añadirla al `.txt` correspondiente, correr `scripts/ch
 | 2 | Análisis por categoría |
 | 3 | Temas transversales entre categorías |
 | 4 | Resumen ejecutivo |
+| 4.2–4.45 | Notas, verificación, coherencia y editor final con el texto completo de las fuentes |
 | 4.5 | Enlaces internos en los resúmenes |
 | 4.6 | Detección de lanzamientos de modelos |
 | 4.7 | Imagen de la edición (21:9) |

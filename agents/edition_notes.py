@@ -229,21 +229,27 @@ def _fetch_url(category: str, a: AnalyzedItem) -> str:
     return a.item.url or ""
 
 
-def _wants_full_text(category: str, a: AnalyzedItem) -> bool:
+def _wants_full_text(category: str, a: AnalyzedItem, force: bool = False) -> bool:
     it = a.item
     url = _fetch_url(category, a).lower()
     if not url.startswith(("http://", "https://")) or any(h in url for h in _FULLTEXT_SKIP_HOSTS):
         return False
+    meta = it.metadata if isinstance(it.metadata, dict) else {}
+    if force:
+        # 4 dic (editor final): toda entrada enlazada, aunque el RSS sea largo,
+        # salvo las que ya tienen su texto completo.
+        return not meta.get("texto_completo")
     if url != (it.url or "").lower():
         return True   # el original de un post: se baja siempre (texto y fecha)
     return category in ("news", "social") and len(it.content or "") < FULLTEXT_MIN
 
 
-async def enrich_full_text(candidates: List[Tuple[str, AnalyzedItem]]) -> int:
-    """Guarda en ``metadata['texto_completo']`` el texto de la página cuando el RSS es corto."""
+async def enrich_full_text(candidates: List[Tuple[str, AnalyzedItem]], force: bool = False) -> int:
+    """Guarda en ``metadata['texto_completo']`` el texto de la página cuando el RSS es corto
+    (o siempre, con ``force``)."""
     if os.getenv("EDITION_FULLTEXT", "1") == "0":
         return 0
-    todo = [(cat, a) for cat, a in candidates if _wants_full_text(cat, a)]
+    todo = [(cat, a) for cat, a in candidates if _wants_full_text(cat, a, force)]
     sem = asyncio.Semaphore(FULLTEXT_CONCURRENCY)
 
     async def one(cat: str, a: AnalyzedItem) -> bool:
@@ -278,7 +284,8 @@ async def enrich_full_text(candidates: List[Tuple[str, AnalyzedItem]]) -> int:
         return True
 
     got = sum(await asyncio.gather(*(one(c, a) for c, a in todo))) if todo else 0
-    logger.info("Texto completo: %d de %d candidatos con RSS corto", got, len(todo))
+    logger.info("Texto completo: %d de %d %s", got, len(todo),
+                "entradas enlazadas" if force else "candidatos con RSS corto")
     return got
 
 
@@ -305,7 +312,9 @@ def _clip_sentence(text: Optional[str], limit: int) -> str:
     if len(text) <= limit:
         return text
     head = text[:limit]
-    cut = max(head.rfind(". "), head.rfind(".» "), head.rfind('." '))
+    from .staleness_checker import split_sentences
+    partes = split_sentences(head)
+    cut = len(head) - len(partes[-1]) - 2 if len(partes) > 1 else -1
     if cut >= limit // 2:
         logger.warning(f"Texto de nota recortado a la última oración ({len(text)} > {limit} caracteres)")
         return head[:cut + 1].rstrip()
@@ -718,6 +727,137 @@ async def reconcile_derived(
     return edition
 
 
+# --------------------------------------------------------------------------
+# Fase 4.45: editor final con el texto completo de las fuentes (4 dic)
+# --------------------------------------------------------------------------
+# Las siete ediciones del 23 nov al 4 dic necesitaron parche, y casi todo lo que
+# corrigió el parche lo encontró la verificación posterior, que lee el texto
+# completo de cada fuente. Aquí se hace lo mismo ANTES de publicar: se baja el
+# texto de cada entrada enlazada y Opus revisa titular, resúmenes, temas y notas.
+EDITOR_CLIP = 6000
+EDITOR_MAX_ENTRIES = 40
+NOTE_FIELDS = ("title", "que_paso", "por_que_importa", "pregunta_de_fondo")
+
+
+def editor_texts(edition: "Edition", derived: Dict[str, str]) -> Dict[str, str]:
+    texts = {TITULAR_FIELD: edition.titular or "", **(derived or {})}
+    for n in edition.notas:
+        for f in NOTE_FIELDS:
+            v = getattr(n, f, "") or ""
+            if v:
+                texts[f"nota:{n.item_id}:{f}"] = v
+    return {k: v for k, v in texts.items() if v}
+
+
+def editor_entries(texts: Dict[str, str], edition: "Edition",
+                   linked: Dict[str, Tuple[str, AnalyzedItem]]) -> List[Tuple[str, AnalyzedItem]]:
+    """Entradas a revisar: las de las notas primero, luego las que enlazan los textos."""
+    ids: List[str] = [n.item_id for n in edition.notas]
+    for k in [TITULAR_FIELD, "executive_summary"] + sorted(t for t in texts if t not in (TITULAR_FIELD, "executive_summary")):
+        for iid in _INTERNAL_ID.findall(texts.get(k, "")):
+            ids.append(iid)
+    out, seen = [], set()
+    for iid in ids:
+        if iid in linked and iid not in seen:
+            seen.add(iid)
+            out.append(linked[iid])
+    return out[:EDITOR_MAX_ENTRIES]
+
+
+def editor_context(texts: Dict[str, str], entries: List[Tuple[str, AnalyzedItem]]) -> str:
+    fuentes = []
+    for cat, a in entries:
+        it = a.item
+        meta = it.metadata if isinstance(it.metadata, dict) else {}
+        full = meta.get("texto_completo")
+        seg = _seguimiento(a)
+        cont = getattr(a, "continuation", None)
+        fuentes.append({
+            "id": it.id, "categoria": cat,
+            "titulo": _clip(it.title, 300),
+            "medio": display_source(it.source or "", it.url or ""),
+            "autor": clean_author(it.author, it.source or ""),
+            "fecha": str(it.published)[:10],
+            "texto_completo": bool(full),
+            "texto": _clip(full or it.content, EDITOR_CLIP),
+            "solo_aviso": (not full) and _solo_aviso(it.content, it.title),
+            "seguimiento": ({"tipo": getattr(cont, "continuation_type", ""),
+                             "fecha_original": getattr(cont, "original_date", "")} if cont else
+                            ({"tipo": "posible", **seg} if seg else None)),
+        })
+    return json.dumps({"textos": texts, "fuentes": fuentes}, ensure_ascii=False, indent=1)
+
+
+def apply_editor(edition: "Edition", edits: List[Dict[str, str]]) -> List[Dict[str, str]]:
+    """Aplica en la edición los ajustes del titular y las notas; devuelve los de los resúmenes."""
+    notas = {n.item_id: n for n in edition.notas}
+    resto = []
+    for e in edits:
+        campo = e["campo"]
+        if campo == TITULAR_FIELD:
+            edition.titular = apply_edits({campo: edition.titular}, [e])[campo]
+        elif campo.startswith("nota:"):
+            _, iid, f = campo.split(":", 2)
+            n = notas.get(iid)
+            if n is not None and f in NOTE_FIELDS:
+                nuevo = apply_edits({campo: getattr(n, f, "") or ""}, [e])[campo]
+                setattr(n, f, nuevo)
+                if n.verificacion == "verificada":
+                    n.verificacion = "corregida"
+        else:
+            resto.append(e)
+    return resto
+
+
+async def final_edit(
+    async_client: Any,
+    prompt_accessor: Any,
+    edition: "Edition",
+    derived: Dict[str, str],
+    target_date: str,
+    max_notes: int = 8,
+    linked: Optional[Dict[str, Tuple[str, AnalyzedItem]]] = None,
+) -> "Edition":
+    """Never raises; on failure the edition stays as the coherence phase left it."""
+    if os.getenv("EDITION_EDITOR", "1") == "0" or not edition.notas or not linked:
+        return edition
+    prompt = _prompt(prompt_accessor, "edition_editor", target_date, max_notes)
+    if not prompt:
+        edition.degradations.append("editor final: falta orchestration.edition_editor")
+        return edition
+    current = apply_edits(dict(derived or {}), edition.ajustes)
+    texts = editor_texts(edition, current)
+    entries = editor_entries(texts, edition, linked)
+    try:
+        await enrich_full_text(entries, force=True)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("Editor final: no se pudo bajar el texto completo (%s)", e)
+    nonce = new_fence_nonce()
+    try:
+        with attempt_timeout(_edition_timeout()):
+            response = await async_client.call_with_thinking(
+                messages=[{"role": "user", "content": build_fenced_user_message(
+                    editor_context(texts, entries), nonce,
+                    task_line="Revisa los textos cercados contra el texto completo de sus fuentes, "
+                              "según tus instrucciones de sistema.")}],
+                system=build_hardened_system(prompt, nonce),
+                profile=ThinkingLevel.DEEP,
+                caller="orchestrator.edition_editor",
+                full_output_budget=True,
+            )
+        edits = parse_coherence(response.content, texts)
+    except Exception as e:  # noqa: BLE001
+        logger.error("Editor final falló: %s", e)
+        edition.degradations.append(f"editor final: falló ({type(e).__name__}); se publica sin su revisión")
+        return edition
+    for e in edits:
+        logger.info("Editor final: %s · %s", e["campo"], e.get("motivo") or "ajuste")
+    edition.ajustes = list(edition.ajustes or []) + apply_editor(edition, edits)
+    logger.info("Editor final: %d ajuste(s) con %d fuentes (%d con texto completo)", len(edits), len(entries),
+                sum(1 for _, a in entries if isinstance(a.item.metadata, dict) and a.item.metadata.get("texto_completo")))
+    return edition
+
+
 async def build_edition(
     async_client: Any,
     prompt_accessor: Any,
@@ -790,8 +930,10 @@ async def build_edition(
         return edition
     linked = {a.item.id: (cat, a) for cat, report in (category_reports or {}).items()
               for a in (getattr(report, "all_items", None) or [])}
-    return await reconcile_derived(async_client, prompt_accessor, edition, by_id,
-                                   derived or {}, target_date, max_notes, linked=linked)
+    edition = await reconcile_derived(async_client, prompt_accessor, edition, by_id,
+                                      derived or {}, target_date, max_notes, linked=linked)
+    return await final_edit(async_client, prompt_accessor, edition, derived or {},
+                            target_date, max_notes, linked=linked)
 
 
 def _prompt(prompt_accessor: Any, name: str, target_date: str, max_notes: int) -> Optional[str]:

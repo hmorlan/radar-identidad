@@ -88,6 +88,11 @@ class NoNetwork(unittest.TestCase):
         patcher = mock.patch.object(en, "_fetch_page", side_effect=RuntimeError("sin red en tests"))
         patcher.start()
         self.addCleanup(patcher.stop)
+        # 4 dic: el editor final es una llamada más; sus tests van aparte
+        # (tests/calibracion_4dic_test.py).
+        env = mock.patch.dict(os.environ, {"EDITION_EDITOR": "0"})
+        env.start()
+        self.addCleanup(env.stop)
 
 
 class FakeClient:

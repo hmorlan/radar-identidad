@@ -1512,6 +1512,18 @@ Every entry needs a nonempty summary and reasoning and a numeric score 0-100.
                 if _is_replay_integrity_error(exc):
                     raise
                 logger.warning(f"  {self.category} REDUCE: coverage review failed: {exc}")
+        # 4 dic: Opus revisa la franja media (50-74) de Noticias e Investigación.
+        if self.category in ("news", "research"):
+            try:
+                from .coverage_review import revisar_zona_gris
+                if await revisar_zona_gris(analyzed_items, self.async_client,
+                                           deep_profile=ThinkingLevel.DEEP,
+                                           excluir=self._exclude_from_top):
+                    analyzed_items.sort(key=lambda x: x.importance_score, reverse=True)
+            except Exception as exc:
+                if _is_replay_integrity_error(exc):
+                    raise
+                logger.warning(f"  {self.category} REDUCE: gray-zone review failed: {exc}")
 
         # Select top candidates for final ranking (top 50 by score)
         eligible_items = [item for item in analyzed_items if not self._exclude_from_top(item)]
