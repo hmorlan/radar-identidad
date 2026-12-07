@@ -68,6 +68,9 @@ _TERMS = [
     # Sesiones ligadas al dispositivo y robo de sesiones
     r"device.bound", r"\bdbsc\b", r"\bdpop\b", r"attestation", r"play integrity", r"robo de sesi", r"session (?:theft|cookie)",
     r"infostealer",
+    # 7 dic: identidad y ubicación del hardware de IA (Fleet Intelligence, control de exportación).
+    r"fleet intelligence", r"(?:gpu|chip)s? (?:identity|location|verification|tracking|checks?)",
+    r"verif\w* (?:the )?(?:gpu|chip)s?", r"chip (?:smuggling|diversion)", r"contrabando de chips",
     # Procedencia de contenido y agentes manipulados
     r"\bc2pa\b", r"content credentials", r"content provenance", r"procedencia de(?:l)? contenido", r"marcas? de agua",
     r"watermark", r"synthid", r"prompt injection", r"inyecci[oó]n de (?:prompts?|instrucciones)",

@@ -44,6 +44,9 @@ GLOBAL | Google (agentes y pagos) | "Agent Payments Protocol" OR "Project Marine
 # 7 dic: plataformas que fijan reglas a los agentes externos (registro, identidad,
 # verificación). El Daily Brief del 7 dic trajo Salesforce Agent Identity y no la teníamos.
 GLOBAL | Salesforce (identidad de agentes) | Salesforce ("Agent Identity" OR "agent registration" OR "external agents" OR Agentforce identity)
+# 7 dic: identidad y ubicación del hardware de IA y verificación de quien renta cómputo
+# (Fleet Intelligence, 30 nov). Nvidia entra como sujeto («según Nvidia»), no como fuente.
+GLOBAL | Nvidia (identidad de GPU y control de exportación) | Nvidia ("Fleet Intelligence" OR "location verification" OR attestation OR "know your customer" OR "export controls" OR Megaspeed)
 GLOBAL | Laboratorios chinos de IA | (DeepSeek OR Qwen OR Kimi OR Moonshot OR Zhipu OR Doubao OR Manus) (agent OR "data leak" OR security OR identity)
 
 # ===== Plataformas de agentes =====
