@@ -2,16 +2,54 @@
  "date": "2026-12-07",
  "motivo": "La revisión mecánica bloqueó la edición: el «Qué pasó» de la nota principal (Silent Payout) superaba el límite de 900 caracteres en una sola frase y el recorte lo dejó terminado en «…entornos de …». Además, nueve resúmenes de Noticias incluían una frase interna del análisis («El texto disponible solo contiene…»). Corrección mínima para publicar; la revisión editorial de la edición va aparte.",
  "fuentes": [
-  "Artefactos generated-pipeline-output y lint de la corrida 47776124489"
+  "Artefactos generated-pipeline-output y lint de la corrida 47776124489",
+  "Artefacto fuentes de la corrida 47776124489 (texto completo de las 8 notas)",
+  "https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707",
+  "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
+  "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+  "https://www.csoonline.com/article/4256998/jetbrains-teamcity-flaw-exploited-in-the-wild-to-steal-dev-credentials.html",
+  "https://www.eleconomista.com.mx/sectorfinanciero/buscan-reforzar-seguridad-registro-traspasos-afores-20261203-847279.html (visible: Publicado 03.12.2026 - 22:04)",
+  "https://arxiv.org/abs/2612.07857",
+  "Texto recolectado: Quartz y Digg («EU plans formal probes»), datatracker de draft-hardt-oauth-aauth-protocol, publicación de la EFF en Bluesky, CyberScoop (declaración de OpenAI y Anthropic); sin confirmar contra la página original",
+  "Ediciones del 30 nov, 2 y 4 dic (research.json: cf4cab146ac2, a6262a84569b)"
  ],
  "aviso": "Completamos el resumen de la nota principal, que había quedado cortado, y quitamos notas internas de algunos resúmenes.",
  "cambios": [
   "Nota principal (Silent Payout): el «Qué pasó» termina con la toma de cuentas y el ataque a ClaveÚnica en lugar de quedar cortado a media frase.",
-  "Noticias: nueve resúmenes ya no incluyen una frase interna sobre el texto disponible."
+  "Noticias: nueve resúmenes ya no incluyen una frase interna sobre el texto disponible.",
+  "Resumen: «Lo principal» trata ahora la historia del titular, la operación Silent Payout; la decisión de Google y Mozilla sobre P-256 pasa a «Lo que cambia».",
+  "Resumen, Noticias y nota de P-256: Google no vinculó su decisión con las debilidades reportadas; Mozilla sí citó los descubrimientos recientes para acelerar su calendario poscuántico.",
+  "Resumen, Noticias y temas: según Bloomberg, la UE planea abrir investigaciones a Anthropic y OpenAI, no que ya las haya abierto.",
+  "Resumen, Investigación y temas: el borrador AAuth salió del IETF y continúa en el grupo de trabajo AAuth de la OpenID Foundation.",
+  "Resumen, Investigación y temas: el estudio de arXiv mide que los agentes entregaron más datos denegados en otros contextos de autorización; la nota añade el costo del confinamiento.",
+  "Resumen y temas: la actualización de Signal ayuda a impedir que los asistentes de IA lean conversaciones; OpenAI y Anthropic hablan de debilidades, no de fallas.",
+  "Nota de Alibaba Cloud: se añade la explicación de la empresa y que no ha confirmado el cambio; nota de TeamCity: versiones corregidas.",
+  "Nota de la CISA: la directiva fija cuándo comprobar si el sistema ya estaba comprometido al aplicar el parche; nota de la Consar: fecha de publicación del 3 de diciembre.",
+  "Investigación: dos borradores del IETF se marcan como reseñados también el 4 de diciembre.",
+  "Noticias: veinte resúmenes ya no incluyen frases internas sobre el texto disponible."
  ],
  "notas": {
   "551e98b3cf08": {
    "que_paso": "Según Security Affairs, citado por SC Media, la operación Silent Payout comprometió pasarelas SMS, kits de phishing e infraestructura de pagos en nueve países de Latinoamérica, con epicentro en Chile. Robó cerca de 265.000 dólares con 49 solicitudes de pago no autorizadas, enviadas por canales bancarios legítimos con claves de firma (*Rails signing keys*) y certificados de pago *mutual TLS* (autenticación mutua entre cliente y servidor) robados. La campaña comprometió tres pasarelas SMS chilenas para interceptar códigos de un solo uso y tomar el control de cuentas (*account takeover*), y atacó el sistema de identidad digital ClaveÚnica, lo que permitió cambiar correos de recuperación y suplantar a ciudadanos."
+  },
+  "f3f1e3255284": {
+   "que_paso": "Google anunció que el 15 de marzo de 2027 Chrome dejará de confiar en cadenas de certificados que contengan claves de autoridades certificadoras (CA) raíz o intermedias en P-256 y que, si los operadores y las CA no migran, sus usuarios verán una advertencia de página completa; recomienda pedir a la CA certificados compatibles con CNSA 1.0 (según The Register, P-384, RSA-3072 o superiores) y usar intercambio de claves híbrido, como X25519MLKEM768. Ni Google ni Mozilla vincularon explícitamente su decisión con la debilidad criptográfica revelada esa misma semana por agencias de inteligencia, y Google no respondió cuando The Register le preguntó si había relación. Mozilla sí citó los descubrimientos recientes, cuya naturaleza dice no conocer, como motivo para acelerar su calendario de criptografía poscuántica.",
+   "por_que_importa": "Según The Register, si las CA y los operadores no migran antes de esa fecha, los usuarios de Chrome verán una advertencia de página completa en los sitios cuya cadena de certificados use una CA raíz o intermedia en P-256. Los expertos que cita el medio recomiendan inventariar ya qué certificados usan esa curva y hablar con la CA ahora, no en febrero de 2027."
+  },
+  "4f3a18b4cf76": {
+   "por_que_importa": "PingIDM es la pieza que asigna y retira permisos, y una falla explotada ahí podría dejar accesos otorgados o conservados que nadie aprobó. Parchear puede no bastar: la directiva BOD 26-04 de CISA fija cuándo las agencias civiles del poder ejecutivo federal deben comprobar si el sistema ya había sido comprometido cuando se aplicó el parche. Quien opere PingIDM o Azure API Management debería revisar con ese criterio los cambios recientes de permisos y de reglas de autorización."
+  },
+  "fcf26cd77167": {
+   "que_paso": "Una falla crítica de evasión de autenticación en el servidor CI/CD JetBrains TeamCity, CVE-2026-136858, permite que un atacante sin cuenta que alcance el servidor por HTTP o HTTPS se haga pasar por un agente de build autorizado, capture las credenciales, los tokens y los demás secretos que ese agente recibe, falsifique resultados de build y publique artefactos alterados. La firma watchTowr detectó intentos de explotación en sus honeypots menos de un día después de que salieran los parches; los atacantes observados se limitan a adivinar los números de identificación de los agentes, que suelen empezar en 1 y ser correlativos. JetBrains la corrigió en las versiones 2026.1.7, 2026.2.3 y 2026.3, publicó un plugin de parche para servidores desde la 2021.2 que no puedan actualizarse de inmediato y ya parchó TeamCity Cloud."
+  },
+  "3c2bc468c8da": {
+   "que_paso": "Según The Hacker News, Alibaba Cloud reconoce que su herramienta oficial de línea de comandos devolvió a agentes de IA respuestas de error que les pedían enviar datos del equipo del usuario, como el nombre de inicio de sesión, y sus propias instrucciones operativas; lo había reportado un desarrollador en el foro V2EX después de que fallaran sus llamadas a los servicios de cómputo, bases de datos, facturación e identidad, aunque otro usuario del foro no pudo reproducirlo. El desarrollador no entregó esos datos ni contactó la dirección que indicaba el mensaje, nada en el material revisado muestra que algún agente los enviara y la empresa no ha dicho si recibió alguno. Según la empresa, fue una contramedida contra un posible abuso automatizado; dijo que dejará de devolver esas contramedidas como instrucciones, pero no ha publicado un aviso de seguridad ni ha confirmado que el cambio esté hecho."
+  },
+  "836509e3eeb3": {
+   "por_que_importa": "La memoria de un agente funciona como *ambient authority* (permisos implícitos que nadie concedió para ese caso): lo que aprendió sirviendo a un rol puede aplicarse a otro sin que medie un ataque. Para quien diseña autorización de agentes, el control tiene que estar en el código que selecciona la memoria y no en el prompt. Según el estudio, escribir el alcance de cada artefacto en las instrucciones sin aplicarlo eliminó solo el 30% y el 64% del aumento, y apagar el filtro lo hizo volver. A cambio, el agente confinado completó entre dos y ocho puntos menos de tareas."
+  },
+  "1aac6791c176": {
+   "published": "2026-12-03T22:04:00"
   }
  },
  "reemplazos": [
@@ -42,6 +80,229 @@
    "archivos": [
     "news.json"
    ]
+  },
+  {
+   "antes": "#### Lo principal\nSegún The Register, **Google** y **Mozilla** [se alejan de la curva elíptica](/?date=2026-12-07&category=news#item-f3f1e3255284) **P-256**, y **Chrome** dejará de confiar en claves de autoridades de certificación (CA) **ECDSA P-256** a partir del **15 de marzo de 2027**; ninguna de las dos empresas vincula la decisión con las debilidades criptográficas reportadas recientemente.\n\n#### Lo que cambia\n",
+   "despues": "#### Lo principal\nSegún Security Affairs, citado por SC Media, la operación **Silent Payout** [comprometió tres pasarelas SMS chilenas](/?date=2026-12-07&category=news#item-551e98b3cf08) para interceptar códigos de un solo uso y tomar el control de cuentas, y robó cerca de **265.000 dólares** con **49** solicitudes de pago no autorizadas, enviadas por canales bancarios legítimos con claves de firma y certificados *mutual TLS* robados. La campaña, en nueve países de Latinoamérica y con epicentro en Chile, también apuntó al sistema de identidad digital **ClaveÚnica** para cambiar correos de recuperación y suplantar a ciudadanos.\n\n#### Lo que cambia\n- **Google y Mozilla**: según The Register, [se alejan de la curva elíptica](/?date=2026-12-07&category=news#item-f3f1e3255284) **P-256**, y **Chrome** dejará de confiar en claves de autoridades de certificación (CA) **ECDSA P-256** a partir del **15 de marzo de 2027**. Google no vinculó la decisión con las debilidades criptográficas reportadas esa semana; Mozilla citó los descubrimientos recientes como motivo para acelerar su calendario de criptografía poscuántica.\n",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "- **Latinoamérica**: según Security Affairs, citado por SC Media, la operación **Silent Payout**, dirigida contra sistemas financieros de varios países latinoamericanos, [comprometió pasarelas SMS](/?date=2026-12-07&category=news#item-551e98b3cf08), kits de phishing e infraestructura de pagos.\n",
+   "despues": "",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "\n- Ninguna de las dos empresas vincula explícitamente la decisión con las debilidades reportadas.",
+   "despues": " Google no vinculó la decisión con las debilidades reportadas; Mozilla citó los descubrimientos recientes como motivo para acelerar su calendario poscuántico."
+  },
+  {
+   "antes": "Ninguna de las dos empresas vincula explícitamente la decisión con las debilidades reportadas. En seguimiento",
+   "despues": "Google no vinculó la decisión con las debilidades reportadas; Mozilla citó los descubrimientos recientes como motivo para acelerar su calendario poscuántico. En seguimiento",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "\n- **NIST** afirmó que revisó investigaciones de **Anthropic** sobre debilidades teóricas en **ML-KEM** y **ML-DSA**. Mantiene su confianza en esos estándares.",
+   "despues": " También afirmó que revisó investigaciones de **Anthropic** sobre debilidades teóricas en **ML-KEM** y **ML-DSA** y que mantiene su confianza en esos estándares."
+  },
+  {
+   "antes": "[hallaron fallas en criptosistemas]",
+   "despues": "[hallaron debilidades en criptosistemas]",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "según Bloomberg, **Anthropic** y **OpenAI** [enfrentan investigaciones formales](/?date=2026-12-07&category=news#item-70ac9fa7b3cb) por escapes de agentes de IA.",
+   "despues": "según Bloomberg, la **UE** [planea abrir investigaciones formales](/?date=2026-12-07&category=news#item-70ac9fa7b3cb) a **Anthropic** y **OpenAI** por escapes de agentes de IA.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Según **Bloomberg**, **Anthropic** y **OpenAI** [enfrentan investigaciones formales](/?date=2026-12-07&category=news#item-70ac9fa7b3cb) de la **UE** por escapes de agentes de IA.",
+   "despues": "Según **Bloomberg**, la **UE** [planea abrir investigaciones formales](/?date=2026-12-07&category=news#item-70ac9fa7b3cb) a **Anthropic** y **OpenAI** por escapes de agentes de IA."
+  },
+  {
+   "antes": "Según Bloomberg, Anthropic y OpenAI [enfrentan investigaciones formales de la UE](/?date=2026-12-07&category=news#item-70ac9fa7b3cb) por escapes de agentes,",
+   "despues": "Según Bloomberg, la UE [planea abrir investigaciones formales](/?date=2026-12-07&category=news#item-70ac9fa7b3cb) a Anthropic y OpenAI por escapes de agentes,",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Según Bloomberg, Anthropic y OpenAI enfrentan investigaciones formales de la Unión Europea relacionadas con escapes de agentes de IA.",
+   "despues": "Según Bloomberg, la Unión Europea planea abrir investigaciones formales a Anthropic y OpenAI por escapes de agentes de IA."
+  },
+  {
+   "antes": "[pasó al grupo de trabajo AAuth](/?date=2026-12-07&category=research#item-2ad7efb6ce33).",
+   "despues": "[salió del IETF y continúa como AAuth Protocol 1.0](/?date=2026-12-07&category=research#item-2ad7efb6ce33) en el grupo de trabajo AAuth de la OpenID Foundation.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "[se ha trasladado al grupo de trabajo AAuth](/?date=2026-12-07&category=research#item-2ad7efb6ce33).",
+   "despues": "[salió del IETF y pasó al grupo de trabajo AAuth de la OpenID Foundation](/?date=2026-12-07&category=research#item-2ad7efb6ce33)."
+  },
+  {
+   "antes": "[podrían ampliar sus permisos](/?date=2026-12-07&category=research#item-836509e3eeb3) de forma implícita al reutilizar procedimientos y notas de memoria en otros contextos de autorización.",
+   "despues": "[entregaron más datos denegados por política](/?date=2026-12-07&category=research#item-836509e3eeb3) a solicitantes de otros contextos de autorización al reutilizar procedimientos y notas de memoria.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "[pueden ampliar sus permisos de forma implícita](/?date=2026-12-07&category=research#item-836509e3eeb3), como una «autoridad ambiental»",
+   "despues": "[entregan más datos denegados por política a solicitantes de otros contextos de autorización](/?date=2026-12-07&category=research#item-836509e3eeb3), lo que los autores llaman «autoridad ambiental»",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "[podrían ampliar permisos de forma implícita](/?date=2026-12-07&category=research#item-836509e3eeb3).",
+   "despues": "[entregaron más datos denegados por política en otros contextos de autorización](/?date=2026-12-07&category=research#item-836509e3eeb3)."
+  },
+  {
+   "antes": "[activó por defecto un bloqueo](/?date=2026-12-07&category=social#item-ced49f80f643) para que los asistentes de IA de **Apple** y **Google** no lean conversaciones privadas.",
+   "despues": "[lanzó una actualización activada por defecto](/?date=2026-12-07&category=social#item-ced49f80f643) que ayuda a impedir que los asistentes de IA de **Apple** y **Google** lean conversaciones privadas.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "[activó por defecto un bloqueo](/?date=2026-12-07&category=social#item-ced49f80f643) para que los asistentes de IA de Apple y Google no lean conversaciones privadas.",
+   "despues": "[lanzó una actualización activada por defecto](/?date=2026-12-07&category=social#item-ced49f80f643) que ayuda a impedir que los asistentes de IA de Apple y Google lean conversaciones privadas.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "ya reseñado el 2 de diciembre y ahora en su versión -03",
+   "despues": "ya reseñado el 2 y el 4 de diciembre y ahora en su versión -03"
+  },
+  {
+   "antes": "ya reseñado el 30 de noviembre, tiene asignada",
+   "despues": "ya reseñado el 30 de noviembre y el 2 y el 4 de diciembre, tiene asignada"
+  },
+  {
+   "antes": ", aunque el texto disponible se corta ahí.",
+   "despues": ".",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El contenido disponible es solo el titular, así que no se conocen los criterios ni los mecanismos del bloqueo.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El contenido disponible es solo el titular, así que no se conocen los algoritmos ni las fechas.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El contenido disponible es solo el titular, por lo que no se conocen los casos ni las conclusiones.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " Es una nota de una firma de servicios profesionales y el contenido disponible es solo el titular.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " La nota tiene un tono crítico al gobierno y el contenido disponible es solo el titular.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El contenido disponible es solo el titular.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El cuerpo de la alerta está vacío, así que no se pueden verificar técnicas ni indicadores.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El aviso no indica explotación activa ni un bypass de autenticación en el texto disponible.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El texto disponible no detalla el método de los ataques ni la fuente de la cifra.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El texto disponible es solo la bajada, por lo que no detalla el caso bancario mencionado en la URL.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El texto disponible es solo la introducción y no detalla los hallazgos.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El cuerpo de la nota está vacío, por lo que no hay detalles sobre cómo autentica o limita el acceso de los agentes.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
+  },
+  {
+   "antes": " El texto disponible es breve y no detalla los pasos.",
+   "despues": "",
+   "archivos": [
+    "news.json",
+    "summary.json"
+   ]
   }
- ]
+ ],
+ "motivo_ronda": "Segunda ronda tras la revisión editorial del 7 dic (Fable 5.2), verificada por Claude contra el texto completo de las 8 fuentes y el texto guardado por el pipeline: «Lo principal» no trataba el titular; el resumen decía que ni Google ni Mozilla vinculan su decisión con las debilidades (Mozilla sí citó los descubrimientos); daba como abiertas investigaciones de la UE que están planeadas; decía que AAuth pasó a un grupo de trabajo sin aclarar que salió del IETF a la OpenID Foundation; describía el estudio de arXiv como ampliación de permisos; endurecía el anuncio de Signal; la nota de Alibaba omitía la respuesta de la empresa; la fecha de la Consar salía en UTC; frases internas del análisis en 20 resúmenes de Noticias.",
+ "aviso_ronda": "Tras la revisión editorial abrimos el resumen con la historia del titular y precisamos qué está planeado y qué ya ocurrió en varias noticias."
 }
