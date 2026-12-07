@@ -65,6 +65,19 @@ def _apply_code(line: str) -> str:
     return _CODE_RE.sub(r'<code>\1</code>', line)
 
 
+# 7 dic: el triage dejó en 9 resúmenes frases sobre su propio insumo («El texto
+# disponible solo contiene el título.»), que el lector veía en Noticias.
+_FRASE_INTERNA_RE = re.compile(
+    r"\s*[^.!?]*\b(?:el texto disponible|solo contiene el t[ií]tulo|el texto recolectado|"
+    r"no se dispone del texto|la entrada solo incluye)[^.!?]*[.!?]?", re.IGNORECASE)
+
+
+def _quitar_frases_internas(texto: str) -> str:
+    if not texto or not _FRASE_INTERNA_RE.search(texto):
+        return texto or ""
+    return _FRASE_INTERNA_RE.sub("", texto).strip()
+
+
 def _safe_url(url):
     """Return url only if it uses an allowlisted scheme; else '' (blocks javascript:/data: etc.)."""
     if not url or not isinstance(url, str):
@@ -531,7 +544,7 @@ class JSONGenerator:
                     'source': base.get('source', ''),
                     'source_type': base.get('source_type', ''),
                     'tags': base.get('tags', []),
-                    'summary': item.get('summary', ''),
+                    'summary': _quitar_frases_internas(item.get('summary', '')),
                     'importance_score': item.get('importance_score', 50),
                     'reasoning': item.get('reasoning', ''),
                     'themes': item.get('themes', []),
@@ -550,7 +563,7 @@ class JSONGenerator:
                     'source': item.get('source', ''),
                     'source_type': item.get('source_type', ''),
                     'tags': item.get('tags', []),
-                    'summary': item.get('summary', item.get('llm_summary', '')),
+                    'summary': _quitar_frases_internas(item.get('summary', item.get('llm_summary', ''))),
                     'importance_score': item.get('importance_score', 50),
                     'reasoning': item.get('reasoning', ''),
                     'themes': item.get('themes', []),

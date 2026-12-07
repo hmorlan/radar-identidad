@@ -428,6 +428,10 @@ class OrchestrationPrompts(BaseModel):
         default=None,
         description="Radar de Identidad: lleva las correcciones de la verificación a resúmenes y temas"
     )
+    edition_editor: Optional[str] = Field(
+        default=None,
+        description="Radar de Identidad: editor final con el texto completo de las fuentes (fase 4.45)"
+    )
 
     model_config = {"extra": "ignore"}
 

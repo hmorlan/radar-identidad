@@ -315,9 +315,18 @@ def _clip_sentence(text: Optional[str], limit: int) -> str:
     from .staleness_checker import split_sentences
     partes = split_sentences(head)
     cut = len(head) - len(partes[-1]) - 2 if len(partes) > 1 else -1
-    if cut >= limit // 2:
+    # 7 dic: una frase de 500 caracteres al final hacía caer al recorte duro
+    # («…entornos de …») y la revisión mecánica bloqueó la edición. Si la última
+    # oración no cabe, se corta en su último «;» o «,» y se cierra con punto.
+    clausula = max(head.rfind("; "), head.rfind(", "))
+    if clausula > cut and clausula >= limit * 3 // 4:
+        logger.warning(f"Texto de nota recortado en una cláusula ({len(text)} > {limit} caracteres)")
+        return head[:clausula].rstrip(" ,;") + "."
+    if cut >= limit // 3:
         logger.warning(f"Texto de nota recortado a la última oración ({len(text)} > {limit} caracteres)")
         return head[:cut + 1].rstrip()
+    if clausula >= limit // 2:
+        return head[:clausula].rstrip(" ,;") + "."
     return _clip(text, limit)
 
 

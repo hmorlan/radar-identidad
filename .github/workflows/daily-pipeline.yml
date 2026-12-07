@@ -854,6 +854,12 @@ jobs:
           set -euo pipefail
           python3 -m pip install --no-input playwright
           python3 -m playwright install --with-deps chromium
+          # 7 dic: si la revisión mecánica bloqueó la publicación, el sitio no se
+          # compiló (lo compila deploy_site.sh) y no había capturas: la revisión
+          # editorial abortaba. Se compila aquí para revisar la edición bloqueada.
+          if [[ ! -f web/index.html ]]; then
+            (cd frontend && npm ci --no-audit --no-fund && npm run build)
+          fi
           report_date="${TARGET_DATE_INPUT:-$(TZ=America/Mexico_City date +%F)}"
           python3 scripts/capturas.py --web-dir web --date "$report_date" --out capturas
 

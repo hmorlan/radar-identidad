@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-07",
+ "motivo": "La revisión mecánica bloqueó la edición: el «Qué pasó» de la nota principal (Silent Payout) superaba el límite de 900 caracteres en una sola frase y el recorte lo dejó terminado en «…entornos de …». Además, nueve resúmenes de Noticias incluían una frase interna del análisis («El texto disponible solo contiene…»). Corrección mínima para publicar; la revisión editorial de la edición va aparte.",
+ "fuentes": [
+  "Artefactos generated-pipeline-output y lint de la corrida 47776124489"
+ ],
+ "aviso": "Completamos el resumen de la nota principal, que había quedado cortado, y quitamos notas internas de algunos resúmenes.",
+ "cambios": [
+  "Nota principal (Silent Payout): el «Qué pasó» termina con la toma de cuentas y el ataque a ClaveÚnica en lugar de quedar cortado a media frase.",
+  "Noticias: nueve resúmenes ya no incluyen una frase interna sobre el texto disponible."
+ ],
+ "notas": {
+  "551e98b3cf08": {
+   "que_paso": "Según Security Affairs, citado por SC Media, la operación Silent Payout comprometió pasarelas SMS, kits de phishing e infraestructura de pagos en nueve países de Latinoamérica, con epicentro en Chile. Robó cerca de 265.000 dólares con 49 solicitudes de pago no autorizadas, enviadas por canales bancarios legítimos con claves de firma (*Rails signing keys*) y certificados de pago *mutual TLS* (autenticación mutua entre cliente y servidor) robados. La campaña comprometió tres pasarelas SMS chilenas para interceptar códigos de un solo uso y tomar el control de cuentas (*account takeover*), y atacó el sistema de identidad digital ClaveÚnica, lo que permitió cambiar correos de recuperación y suplantar a ciudadanos."
+  }
+ },
+ "reemplazos": [
+  {
+   "antes": " El texto disponible solo contiene el título y el resumen de la alerta.",
+   "despues": "",
+   "archivos": [
+    "news.json"
+   ]
+  },
+  {
+   "antes": " El texto disponible solo contiene el título.",
+   "despues": "",
+   "archivos": [
+    "news.json"
+   ]
+  },
+  {
+   "antes": " El texto disponible solo contiene el título del comunicado.",
+   "despues": "",
+   "archivos": [
+    "news.json"
+   ]
+  },
+  {
+   "antes": " El texto disponible solo contiene el título y no describe las técnicas.",
+   "despues": "",
+   "archivos": [
+    "news.json"
+   ]
+  }
+ ]
+}
