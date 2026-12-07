@@ -11,7 +11,9 @@
   "https://www.eleconomista.com.mx/sectorfinanciero/buscan-reforzar-seguridad-registro-traspasos-afores-20261203-847279.html (visible: Publicado 03.12.2026 - 22:04)",
   "https://arxiv.org/abs/2612.07857",
   "Texto recolectado: Quartz y Digg («EU plans formal probes»), datatracker de draft-hardt-oauth-aauth-protocol, publicación de la EFF en Bluesky, CyberScoop (declaración de OpenAI y Anthropic); sin confirmar contra la página original",
-  "Ediciones del 30 nov, 2 y 4 dic (research.json: cf4cab146ac2, a6262a84569b)"
+  "Ediciones del 30 nov, 2 y 4 dic (research.json: cf4cab146ac2, a6262a84569b)",
+  "https://hunt.io/blog/operation-silent-payout-payment-fraud-latin-america",
+  "https://securityaffairs.com/204654/cyber-crime/operation-silent-payout-hackers-steal-265000-through-legitimate-payment-systems.html"
  ],
  "aviso": "Completamos el resumen de la nota principal, que había quedado cortado, y quitamos notas internas de algunos resúmenes.",
  "cambios": [
@@ -26,11 +28,15 @@
   "Nota de Alibaba Cloud: se añade la explicación de la empresa y que no ha confirmado el cambio; nota de TeamCity: versiones corregidas.",
   "Nota de la CISA: la directiva fija cuándo comprobar si el sistema ya estaba comprometido al aplicar el parche; nota de la Consar: fecha de publicación del 3 de diciembre.",
   "Investigación: dos borradores del IETF se marcan como reseñados también el 4 de diciembre.",
-  "Noticias: veinte resúmenes ya no incluyen frases internas sobre el texto disponible."
+  "Noticias: veinte resúmenes ya no incluyen frases internas sobre el texto disponible.",
+  "Titular, resumen y nota de Silent Payout: la fuente original es un informe de Hunt.io; los 49 pagos fueron aceptados por el sistema de pagos, sin confirmación de que se liquidaran, y la herramienta contra ClaveÚnica se desplegó sin registros que confirmen su uso.",
+  "Silent Payout: al menos nueve países, ocho de ellos latinoamericanos (el informe incluye a Grecia)."
  ],
  "notas": {
   "551e98b3cf08": {
-   "que_paso": "Según Security Affairs, citado por SC Media, la operación Silent Payout comprometió pasarelas SMS, kits de phishing e infraestructura de pagos en nueve países de Latinoamérica, con epicentro en Chile. Robó cerca de 265.000 dólares con 49 solicitudes de pago no autorizadas, enviadas por canales bancarios legítimos con claves de firma (*Rails signing keys*) y certificados de pago *mutual TLS* (autenticación mutua entre cliente y servidor) robados. La campaña comprometió tres pasarelas SMS chilenas para interceptar códigos de un solo uso y tomar el control de cuentas (*account takeover*), y atacó el sistema de identidad digital ClaveÚnica, lo que permitió cambiar correos de recuperación y suplantar a ciudadanos."
+   "que_paso": "Según un informe de Hunt.io, recogido por Security Affairs y SC Media, la operación Silent Payout comprometió tres pasarelas SMS chilenas para interceptar códigos de un solo uso y tomar el control de cuentas (*account takeover*), con kits de phishing e infraestructura de pagos en al menos nueve países, ocho de ellos latinoamericanos, y epicentro en Chile. Con claves de firma (*Rails signing keys*) y un certificado de pago *mutual TLS* (autenticación mutua entre cliente y servidor) robados, los atacantes enviaron 49 órdenes de pago por unos 265.000 dólares que el sistema de pagos aceptó; Hunt.io aclara que la aceptación no confirma que cada pago se haya liquidado. Los investigadores también hallaron desplegada una herramienta para cambiar el correo de recuperación de cuentas de ClaveÚnica, la identidad digital del Estado chileno, pero no hay registros que confirmen su uso.",
+   "titulo": "Operación Silent Payout: pasarelas SMS comprometidas en Chile y una herramienta contra ClaveÚnica, según Hunt.io",
+   "por_que_importa": "El código por SMS se interceptó en la pasarela que lo entrega, no en el teléfono de la víctima, y la recuperación de cuenta de ClaveÚnica aparece como posible vía para suplantar ciudadanos. Quien acepta ese login o ese factor hereda el riesgo de toda la cadena. Para bancos y procesadores, las claves de firma y los certificados de pago son identidades de máquina que mueven dinero: conviene revisar su custodia y rotación, la separación entre prueba y producción y el monitoreo de anomalías en órdenes de pago."
   },
   "f3f1e3255284": {
    "que_paso": "Google anunció que el 15 de marzo de 2027 Chrome dejará de confiar en cadenas de certificados que contengan claves de autoridades certificadoras (CA) raíz o intermedias en P-256 y que, si los operadores y las CA no migran, sus usuarios verán una advertencia de página completa; recomienda pedir a la CA certificados compatibles con CNSA 1.0 (según The Register, P-384, RSA-3072 o superiores) y usar intercambio de claves híbrido, como X25519MLKEM768. Ni Google ni Mozilla vincularon explícitamente su decisión con la debilidad criptográfica revelada esa misma semana por agencias de inteligencia, y Google no respondió cuando The Register le preguntó si había relación. Mozilla sí citó los descubrimientos recientes, cuya naturaleza dice no conocer, como motivo para acelerar su calendario de criptografía poscuántica.",
@@ -301,8 +307,28 @@
     "news.json",
     "summary.json"
    ]
+  },
+  {
+   "antes": "Silent Payout interceptó códigos SMS en Chile y atacó ClaveÚnica, según Security Affairs",
+   "despues": "Silent Payout interceptó códigos SMS en Chile y preparó una herramienta contra ClaveÚnica, según Hunt.io"
+  },
+  {
+   "antes": "#### Lo principal\nSegún Security Affairs, citado por SC Media, la operación **Silent Payout** [comprometió tres pasarelas SMS chilenas](/?date=2026-12-07&category=news#item-551e98b3cf08) para interceptar códigos de un solo uso y tomar el control de cuentas, y robó cerca de **265.000 dólares** con **49** solicitudes de pago no autorizadas, enviadas por canales bancarios legítimos con claves de firma y certificados *mutual TLS* robados. La campaña, en nueve países de Latinoamérica y con epicentro en Chile, también apuntó al sistema de identidad digital **ClaveÚnica** para cambiar correos de recuperación y suplantar a ciudadanos.\n\n",
+   "despues": "#### Lo principal\nSegún un informe de Hunt.io, recogido por Security Affairs y SC Media, la operación **Silent Payout** [comprometió tres pasarelas SMS chilenas](/?date=2026-12-07&category=news#item-551e98b3cf08) para interceptar códigos de un solo uso y tomar el control de cuentas. Con claves de firma y un certificado *mutual TLS* robados, los atacantes enviaron **49** órdenes de pago por unos **265.000 dólares** que el sistema de pagos aceptó; el informe aclara que eso no confirma que cada pago se haya liquidado. La campaña, en al menos nueve países y con epicentro en Chile, también desplegó una herramienta para cambiar el correo de recuperación de cuentas de **ClaveÚnica**, la identidad digital del Estado chileno, aunque no hay registros que confirmen su uso.\n\n"
+  },
+  {
+   "antes": "Según **Security Affairs**, citado por **SC Media**, la operación **Silent Payout**",
+   "despues": "Según un informe de **Hunt.io** recogido por **Security Affairs** y **SC Media**, la operación **Silent Payout**"
+  },
+  {
+   "antes": "Según Security Affairs, citado por SC Media, la operación Silent Payout [comprometió pasarelas SMS]",
+   "despues": "Según un informe de Hunt.io recogido por Security Affairs y SC Media, la operación Silent Payout [comprometió pasarelas SMS]"
+  },
+  {
+   "antes": "Según Security Affairs, citado por SC Media, la operación Silent Payout comprometió pasarelas SMS, kits de phishing e infraestructura de pagos en nueve países latinoamericanos. El objetivo sería facilitar fraude financiero a gran escala.",
+   "despues": "Según un informe de Hunt.io recogido por Security Affairs y SC Media, la operación Silent Payout comprometió pasarelas SMS, kits de phishing e infraestructura de pagos en al menos nueve países, ocho de ellos latinoamericanos. El objetivo sería facilitar fraude financiero a gran escala."
   }
  ],
- "motivo_ronda": "Segunda ronda tras la revisión editorial del 7 dic (Fable 5.2), verificada por Claude contra el texto completo de las 8 fuentes y el texto guardado por el pipeline: «Lo principal» no trataba el titular; el resumen decía que ni Google ni Mozilla vinculan su decisión con las debilidades (Mozilla sí citó los descubrimientos); daba como abiertas investigaciones de la UE que están planeadas; decía que AAuth pasó a un grupo de trabajo sin aclarar que salió del IETF a la OpenID Foundation; describía el estudio de arXiv como ampliación de permisos; endurecía el anuncio de Signal; la nota de Alibaba omitía la respuesta de la empresa; la fecha de la Consar salía en UTC; frases internas del análisis en 20 resúmenes de Noticias.",
- "aviso_ronda": "Tras la revisión editorial abrimos el resumen con la historia del titular y precisamos qué está planeado y qué ya ocurrió en varias noticias."
+ "motivo_ronda": "Tercera ronda (7 dic): verificado contra Hunt.io y Security Affairs. Security Affairs atribuye todo a un informe de Hunt.io y usa «allegedly»; Hunt.io dice que la aceptación de los 49 pagos no confirma su liquidación y que el uso de la herramienta contra ClaveÚnica no está verificado. La edición decía «robó» y «permitió suplantar a ciudadanos». Segunda ronda tras la revisión editorial del 7 dic (Fable 5.2), verificada por Claude contra el texto completo de las 8 fuentes y el texto guardado por el pipeline: «Lo principal» no trataba el titular; el resumen decía que ni Google ni Mozilla vinculan su decisión con las debilidades (Mozilla sí citó los descubrimientos); daba como abiertas investigaciones de la UE que están planeadas; decía que AAuth pasó a un grupo de trabajo sin aclarar que salió del IETF a la OpenID Foundation; describía el estudio de arXiv como ampliación de permisos; endurecía el anuncio de Signal; la nota de Alibaba omitía la respuesta de la empresa; la fecha de la Consar salía en UTC; frases internas del análisis en 20 resúmenes de Noticias.",
+ "aviso_ronda": "Tras la revisión editorial precisamos qué está confirmado en la operación Silent Payout y qué ya ocurrió o solo está planeado en varias noticias."
 }

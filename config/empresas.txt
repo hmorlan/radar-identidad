@@ -28,7 +28,11 @@ MX | Autoridades contra el fraude digital | "Policía Cibernética" OR "CERT-MX"
 # Autoridades financieras citadas por la prensa (agregado 2026-11-20): Milenio y Plaza de
 # Armas publicaron los 13 incidentes de Banxico y la suplantación +18.8 % de Condusef, que
 # no salen en sus propias páginas de prensa (esas siguen en regulators.txt).
-MX | Autoridades financieras en prensa | Banxico OR Condusef OR CNBV
+# 7 dic: separadas, porque el tope por consulta (EMPRESAS_MAX_POR_EMPRESA) las hacía
+# competir: Condusef llenaba los 4 lugares y Banxico o la CNBV no entraban.
+MX | Banxico en prensa | Banxico
+MX | CNBV en prensa | CNBV OR "Comisión Nacional Bancaria y de Valores"
+MX | Condusef en prensa | Condusef
 
 # ===== Laboratorios de IA de frontera (agregado 2026-11-30, decisión de Hiram) =====
 # Agentes que compran, pagan o actúan con nuestras cuentas, y la seguridad de sus
@@ -37,6 +41,9 @@ MX | Autoridades financieras en prensa | Banxico OR Condusef OR CNBV
 GLOBAL | OpenAI (agentes y pagos) | "ChatGPT Wallet" OR "ChatGPT agent" OR "Instant Checkout" OR "Agentic Commerce Protocol" OR "ChatGPT Atlas"
 GLOBAL | Anthropic (agentes y seguridad) | Anthropic ("AI agent" OR "agentic" OR misuse OR "threat intelligence" OR breach)
 GLOBAL | Google (agentes y pagos) | "Agent Payments Protocol" OR "Project Mariner" OR "Gemini agent" OR "Gemini Enterprise" agent
+# 7 dic: plataformas que fijan reglas a los agentes externos (registro, identidad,
+# verificación). El Daily Brief del 7 dic trajo Salesforce Agent Identity y no la teníamos.
+GLOBAL | Salesforce (identidad de agentes) | Salesforce ("Agent Identity" OR "agent registration" OR "external agents" OR Agentforce identity)
 GLOBAL | Laboratorios chinos de IA | (DeepSeek OR Qwen OR Kimi OR Moonshot OR Zhipu OR Doubao OR Manus) (agent OR "data leak" OR security OR identity)
 
 # ===== Plataformas de agentes =====
