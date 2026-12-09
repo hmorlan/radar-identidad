@@ -328,7 +328,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "Variante: ${{ inputs.variante }} · effort ${{ inputs.effort }} · tope US$${{ inputs.max_cost_usd }}"
+          echo "Variante: ${{ inputs.variante }} · effort ${{ inputs.effort }} · tope ${{ inputs.max_cost_usd }} dólares"
           python3 run_pipeline.py --config-dir ./config --data-dir ./data --web-dir ./web \
             --date "${{ inputs.target_date }}" --resume-from 4.2 2>&1 | tee replay.log
 
