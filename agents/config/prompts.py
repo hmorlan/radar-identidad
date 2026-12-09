@@ -31,6 +31,25 @@ from .schema import PromptConfig
 logger = logging.getLogger(__name__)
 
 
+
+def unknown_prompt_keys(raw: dict) -> list:
+    """Claves de prompts.yaml que el esquema no conoce (y Pydantic ignoraría)."""
+    from .schema import (AnalyzerPrompts, GatheringPrompts, OrchestrationPrompts,
+                         PostProcessingPrompts, PromptConfig)
+    if not isinstance(raw, dict):
+        return []
+    faltan = [k for k in raw if k not in PromptConfig.model_fields]
+    secciones = {"gathering": GatheringPrompts, "orchestration": OrchestrationPrompts,
+                 "post_processing": PostProcessingPrompts}
+    for nombre, modelo in secciones.items():
+        sec = raw.get(nombre)
+        if isinstance(sec, dict):
+            faltan += [f"{nombre}.{k}" for k in sec if k not in modelo.model_fields]
+    for cat, sec in (raw.get("analysis") or {}).items():
+        if isinstance(sec, dict):
+            faltan += [f"analysis.{cat}.{k}" for k in sec if k not in AnalyzerPrompts.model_fields]
+    return faltan
+
 def load_prompts(config_dir: str) -> PromptConfig:
     """Load and validate prompts configuration.
 
@@ -69,6 +88,12 @@ def load_prompts(config_dir: str) -> PromptConfig:
     except Exception as e:
         logger.error(f"Failed to load {prompts_path}: {e}")
         sys.exit(1)
+
+    for clave in unknown_prompt_keys(raw_config):
+        # 7 dic: el esquema ignoraba en silencio orchestration.edition_editor y el
+        # editor final no corrió. Ahora toda clave desconocida se avisa en el log, y
+        # tests/prompt_schema_keys_test.py falla si config/prompts.yaml trae alguna.
+        logger.warning(f"Clave de prompt desconocida (se ignora): {clave}")
 
     try:
         config = PromptConfig.model_validate(raw_config)
