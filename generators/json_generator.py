@@ -69,7 +69,7 @@ def _apply_code(line: str) -> str:
 # disponible solo contiene el título.»), que el lector veía en Noticias.
 _FRASE_INTERNA_RE = re.compile(
     r"\s*[^.!?]*\b(?:el texto disponible|solo contiene el t[ií]tulo|el texto recolectado|"
-    r"no se dispone del texto|la entrada solo incluye)[^.!?]*[.!?]?", re.IGNORECASE)
+    r"no se dispone del texto|la entrada solo incluye|por eso queda al final|m[aá]s divulgativa que informativa)[^.!?]*[.!?]?", re.IGNORECASE)
 
 
 def _quitar_frases_internas(texto: str) -> str:
@@ -212,6 +212,9 @@ class JSONGenerator:
         """Plain-text edition notes with scheme-checked URLs (rendered as text, never HTML)."""
         def text(value: Any, limit: int = 1200) -> str:
             value = re.sub(r"<[^>]+>", "", str(value or ""))
+            # 9 dic: las notas se pintan como texto plano (NotaEdicion.svelte), así que
+            # las cursivas o negritas de markdown que pide el prompt salían con asteriscos.
+            value = re.sub(r"\*{1,2}([^*\n]+?)\*{1,2}", r"\1", value)
             return " ".join(value.split())[:limit]
 
         notes = []

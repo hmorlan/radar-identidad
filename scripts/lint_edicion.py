@@ -34,7 +34,7 @@ INGLES = re.compile(r"\b(yesterday|as first reported|also flagged|following yest
 INTERNOS = re.compile(r"(la etiqueta (de la fuente|del origen)|conviene verificar la jurisdicci|este ciclo|"
                       r"solo tiene \*{0,2}\w+\*{0,2} candidatos|se descartaron|indicada en el t[ií]tulo|queda detr[aá]s de|"
                       r"el texto disponible solo contiene|empresa observada;|no guarda relaci[oó]n con el radar|"
-                      r"\bnota sobre [A-ZÁÉÍÓÚ][^:]{2,60} \(empresa)", re.I)
+                      r"\bnota sobre [A-ZÁÉÍÓÚ][^:]{2,60} \(empresa|por eso queda al final|m[aá]s divulgativa que informativa)", re.I)
 TITULO_SUFIJO = re.compile(r"(\s[-–|•]\s[A-ZÁÉÍÓÚ][\w .-]{1,30}$|\(\d{1,2}:\d{2}\s*h\)\s*$)")
 ENLACE = re.compile(r"/\?date=([0-9-]{10})&(?:amp;)?category=(\w+)#item-([0-9a-fA-F]+)")
 FUENTE_CRUDA = re.compile(r"(^page \d+\s*[-–|]|\s-\s*articles$|^www\.|^[a-z0-9-]+(\.[a-z0-9-]+)+$|\.(mx|com|org|net)$|[.:;,]$|\brss\b|\bfeed\b|^stories by .+ on medium$)", re.I)
@@ -121,6 +121,20 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
                 add("comentario_interno", f"{name}:{path}", f"«{m_int.group(0)}» … {value[:120]}")
 
     notas = (summary.get("edition") or {}).get("notas") or []
+    # 9 dic: avisos nuevos (no bloquean). Las notas se pintan como texto plano, y
+    # «Lo principal» no coincidió con el titular en 5 ediciones seguidas.
+    for i, n in enumerate(notas):
+        for campo in ("title", "que_paso", "por_que_importa", "pregunta_de_fondo"):
+            v = str(n.get(campo) or "")
+            if re.search(r"\*[^*\s][^*]*\*", v):
+                add("markdown_crudo", f"summary.json:edition.notas[{i}].{campo}", v)
+    resumen = str(summary.get("executive_summary") or "")
+    m_lp = re.search(r"#### Lo principal\s*\n(.*?)(?:\n####|\Z)", resumen, re.S)
+    if notas and m_lp:
+        primero = ENLACE.search(m_lp.group(1))
+        if not primero or primero.group(3) != str(notas[0].get("item_id")):
+            add("principal_no_titular", "summary.json:executive_summary",
+                f"titular {notas[0].get('item_id')} · primer enlace {primero.group(3) if primero else 'ninguno'}")
     # 2 dic: nota cuya entrada ya tiene seguimiento confirmado y no lo dice.
     for i, n in enumerate(notas):
         cat = n.get("category") or "news"
