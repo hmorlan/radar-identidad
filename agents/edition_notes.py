@@ -663,8 +663,12 @@ def parse_coherence(content: str, texts: Dict[str, str]) -> List[Dict[str, str]]
         if text.count(antes) != 1:
             logger.warning("Coherencia: ajuste ignorado en %s (el texto original no aparece una vez)", campo)
             continue
-        if not set(_MD_LINK.findall(antes)) <= set(_MD_LINK.findall(despues)):
-            logger.warning("Coherencia: ajuste ignorado en %s (perdía enlaces)", campo)
+        perdidos = set(_MD_LINK.findall(antes)) - set(_MD_LINK.findall(despues))
+        if perdidos:
+            # 9 dic: la corrección buena de HashiCorp se descartó aquí y no se supo por
+            # qué. Se registra qué enlace perdía y el texto, para diagnosticarlo.
+            logger.warning("Coherencia: ajuste ignorado en %s (perdía enlaces: %s) · antes=%r · despues=%r",
+                           campo, ", ".join(sorted(perdidos)), antes[:300], despues[:300])
             continue
         if len(despues) > max(2 * len(antes), len(antes) + 300):
             logger.warning("Coherencia: ajuste ignorado en %s (reescribía de más)", campo)
@@ -773,7 +777,38 @@ def editor_entries(texts: Dict[str, str], edition: "Edition",
     return out[:EDITOR_MAX_ENTRIES]
 
 
-def editor_context(texts: Dict[str, str], entries: List[Tuple[str, AnalyzedItem]]) -> str:
+def edition_fused() -> bool:
+    """9 dic (paso 4 del plan, en prueba con replay): coherencia (4.4) y editor final
+    (4.45) en una sola pasada con el texto completo de las fuentes."""
+    return os.getenv("EDITION_FUSED", "0") == "1"
+
+
+FUSED_ADDENDUM = (
+    "\n\nModo fusionado: esta pasada sustituye también a la revisión de coherencia. "
+    "Además de revisar cada texto contra el texto completo de sus fuentes, lleva a "
+    "titular, resumen ejecutivo, resúmenes y temas cada corrección de la verificación de "
+    "notas (lista «correcciones»): si una nota se corrigió o se descartó, ningún otro texto "
+    "puede seguir afirmando lo que la verificación quitó. La sección «Lo principal» del "
+    "resumen ejecutivo debe tratar la historia del titular; si trata otra, corrígela. "
+    "Al reescribir una frase, conserva todos sus enlaces internos (cada «](…)»): un ajuste "
+    "que pierde un enlace se descarta."
+)
+
+
+def editor_corrections(edition: "Edition", by_id: Dict[str, Tuple[str, AnalyzedItem]]) -> List[Dict[str, Any]]:
+    out: List[Dict[str, Any]] = []
+    for n in edition.notas:
+        if n.verificacion == "corregida":
+            out.append({"id": n.item_id, "veredicto": "corregida", "motivo": n.nota_verificacion,
+                        "nota_corregida": {"titulo": n.title, "que_paso": n.que_paso}})
+    for d in edition.descartadas:
+        out.append({"id": d.get("id"), "veredicto": "descartada", "motivo": d.get("motivo", ""),
+                    "titulo_descartado": d.get("titulo", "")})
+    return out
+
+
+def editor_context(texts: Dict[str, str], entries: List[Tuple[str, AnalyzedItem]],
+                   correcciones: Optional[List[Dict[str, Any]]] = None) -> str:
     fuentes = []
     for cat, a in entries:
         it = a.item
@@ -794,7 +829,10 @@ def editor_context(texts: Dict[str, str], entries: List[Tuple[str, AnalyzedItem]
                              "fecha_original": getattr(cont, "original_date", "")} if cont else
                             ({"tipo": "posible", **seg} if seg else None)),
         })
-    return json.dumps({"textos": texts, "fuentes": fuentes}, ensure_ascii=False, indent=1)
+    data: Dict[str, Any] = {"textos": texts, "fuentes": fuentes}
+    if correcciones is not None:
+        data["correcciones"] = correcciones
+    return json.dumps(data, ensure_ascii=False, indent=1)
 
 
 def apply_editor(edition: "Edition", edits: List[Dict[str, str]]) -> List[Dict[str, str]]:
@@ -826,14 +864,18 @@ async def final_edit(
     target_date: str,
     max_notes: int = 8,
     linked: Optional[Dict[str, Tuple[str, AnalyzedItem]]] = None,
+    by_id: Optional[Dict[str, Tuple[str, AnalyzedItem]]] = None,
 ) -> "Edition":
     """Never raises; on failure the edition stays as the coherence phase left it."""
+    fused = edition_fused()
     if os.getenv("EDITION_EDITOR", "1") == "0" or not edition.notas or not linked:
         return edition
     prompt = _prompt(prompt_accessor, "edition_editor", target_date, max_notes)
     if not prompt:
         edition.degradations.append("editor final: falta orchestration.edition_editor")
         return edition
+    if fused:
+        prompt = prompt + FUSED_ADDENDUM
     current = apply_edits(dict(derived or {}), edition.ajustes)
     texts = editor_texts(edition, current)
     entries = editor_entries(texts, edition, linked)
@@ -846,7 +888,8 @@ async def final_edit(
         with attempt_timeout(_edition_timeout()):
             response = await async_client.call_with_thinking(
                 messages=[{"role": "user", "content": build_fenced_user_message(
-                    editor_context(texts, entries), nonce,
+                    editor_context(texts, entries,
+                                   editor_corrections(edition, by_id or {}) if fused else None), nonce,
                     task_line="Revisa los textos cercados contra el texto completo de sus fuentes, "
                               "según tus instrucciones de sistema.")}],
                 system=build_hardened_system(prompt, nonce),
@@ -939,10 +982,13 @@ async def build_edition(
         return edition
     linked = {a.item.id: (cat, a) for cat, report in (category_reports or {}).items()
               for a in (getattr(report, "all_items", None) or [])}
-    edition = await reconcile_derived(async_client, prompt_accessor, edition, by_id,
-                                      derived or {}, target_date, max_notes, linked=linked)
+    if edition_fused() and os.getenv("EDITION_EDITOR", "1") != "0":
+        logger.info("Modo fusionado: coherencia y editor final en una sola pasada")
+    else:
+        edition = await reconcile_derived(async_client, prompt_accessor, edition, by_id,
+                                          derived or {}, target_date, max_notes, linked=linked)
     return await final_edit(async_client, prompt_accessor, edition, derived or {},
-                            target_date, max_notes, linked=linked)
+                            target_date, max_notes, linked=linked, by_id=by_id)
 
 
 def _prompt(prompt_accessor: Any, name: str, target_date: str, max_notes: int) -> Optional[str]:

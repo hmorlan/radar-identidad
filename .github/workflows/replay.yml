@@ -1,0 +1,351 @@
+name: Replay de notas (sin publicar)
+
+# 9 dic (plan de diciembre, paso 3): vuelve a correr las fases 4.2-4.45 sobre los
+# checkpoints de una corrida ya publicada, con otra variante, para comparar antes de
+# llevar un cambio a producción. NO publica: no sube a R2, no despliega el sitio y no
+# guarda nada en el repo. Solo deja el resultado como artefacto «replay-…».
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID de la corrida de Daily Pipeline cuyos checkpoints se reusan."
+        required: true
+      target_date:
+        description: "Fecha de esa edición (YYYY-MM-DD)."
+        required: true
+      variante:
+        description: "actual (4.4 + 4.45) o fusionada (una sola pasada)."
+        required: true
+        default: fusionada
+        type: choice
+        options: [actual, fusionada]
+      effort:
+        description: "Esfuerzo de Opus para las fases de notas."
+        required: true
+        default: xhigh
+        type: choice
+        options: [xhigh, high]
+      max_cost_usd:
+        description: "Tope de gasto de Claude para este replay (US$)."
+        required: true
+        default: "4"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: replay-notas
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    if: github.repository == 'hmorlan/radar-identidad'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TZ: America/Mexico_City
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_API_BASE: ${{ secrets.ANTHROPIC_API_BASE }}
+      ANTHROPIC_MODEL: ${{ inputs.anthropic_model || vars.ANTHROPIC_MODEL || 'claude-opus-5-5' }}
+      # Model override precedence: explicit dispatch input > LLM_DEFAULT_MODEL
+      # repo variable (standing default, set 2026-09-30 to z-ai/glm-5.3-flashx
+      # after GLM-Flash flapping killed the 09-29/09-30 morning runs on
+      # reddit_analyzer batches) > empty (leave the provider secret's model
+      # selection exactly as configured). Deliberately excludes vars.ANTHROPIC_MODEL
+      # and the hardcoded fallback on the line above: ANTHROPIC_MODEL is ALWAYS
+      # populated, so treating "ANTHROPIC_MODEL is set" as "an override happened"
+      # would pin every scheduled run to the fallback model and clobber the
+      # llm.routes in PIPELINE_PROVIDERS_YAML. Empty here == no override.
+      LLM_MODEL_OVERRIDE: ${{ inputs.anthropic_model || vars.LLM_DEFAULT_MODEL || '' }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      # Rollback is a repository-variable change; historical replay stays isolated.
+      NEWS_RELEVANCE_PROVIDER: ${{ vars.NEWS_RELEVANCE_PROVIDER || 'llm' }}
+      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+      SCRAPECREATORS_BASE: ${{ vars.SCRAPECREATORS_BASE || 'https://api.scrapecreators.com' }}
+      REDDIT_PROXY_URL: ${{ secrets.REDDIT_PROXY_URL }}
+      REDDIT_USER_AGENT: ${{ vars.REDDIT_USER_AGENT || 'Radar-de-Identidad/1.0' }}
+      LESSWRONG_PROXY_URL: ${{ secrets.LESSWRONG_PROXY_URL }}
+      PIPELINE_PROXY_URL: ${{ secrets.PIPELINE_PROXY_URL }}
+      MULLVAD_RELAY_FILTER: ${{ vars.MULLVAD_RELAY_FILTER || 'us' }}
+      PIPELINE_BASE_URL: ${{ vars.PIPELINE_BASE_URL || 'https://radar.hirammorlan.com' }}
+      PIPELINE_COMMIT_PATHS: ${{ vars.PIPELINE_COMMIT_PATHS || 'web/data config/model_releases.yaml config/ecosystem_context.yaml' }}
+      # Radar de Identidad usa la API de Google directa (image mode "native"), donde el
+      # modelo es `gemini-3-pro-image` (dirección v3.2, docs/identidad-visual.md §6;
+      # se verifica sin costo con el workflow "Comprobar modelos").
+      PIPELINE_IMAGE_MODEL: ${{ vars.PIPELINE_IMAGE_MODEL || 'gemini-3-pro-image' }}
+      # Radar de Identidad: modelo ligero (triage) y tope de gasto por corrida (USD).
+      PIPELINE_LIGHT_MODEL: ${{ vars.PIPELINE_LIGHT_MODEL || 'claude-haiku-5-5' }}
+      PIPELINE_MAX_COST_USD: ${{ inputs.max_cost_usd || vars.PIPELINE_MAX_COST_USD || '9' }}
+      LLM_TRUST_ENV_PROXY: ${{ vars.LLM_TRUST_ENV_PROXY || 'false' }}
+      # Radar: las notas de la edición (Opus, effort max) pasaron de 240 s en la primera corrida.
+      LLM_TIMEOUT_SECONDS: ${{ vars.LLM_TIMEOUT_SECONDS || '600' }}
+      # Paid-model defaults: 16 in flight, paced at 60 requests/minute.
+      # Keep pacing to prevent fast failures from producing retry bursts.
+      # Explicit route values in PIPELINE_PROVIDERS_YAML override these;
+      # keep the secret and repository variables aligned when tuning limits.
+      LLM_MAX_CONCURRENT_REQUESTS: ${{ vars.LLM_MAX_CONCURRENT_REQUESTS || '16' }}
+      LLM_MAX_REQUESTS_PER_MINUTE: ${{ vars.LLM_MAX_REQUESTS_PER_MINUTE || '60' }}
+      # Response output ceiling for adaptive calls. The client takes
+      # min(this, llm.max_output_tokens), so this -- not providers.yaml --
+      # is what actually bounds a normal call. z-ai/GLM-5.3-Flash is a
+      # reasoning model on chat/completions, where reasoning tokens count as
+      # completion tokens, so the budget is shared: at 65536 a DEEP call
+      # could reason most of it away and clip the answer mid-word. 131072 is
+      # the model's own completion limit. Cost-neutral -- it is a cap, not a
+      # target, and effort governs how much thinking actually happens.
+      LLM_ADAPTIVE_MAX_TOKENS: ${{ vars.LLM_ADAPTIVE_MAX_TOKENS || '131072' }}
+      # Note: only reaches the Anthropic SDK, so it does nothing on the
+      # openai-chat (OpenRouter) path. Transport retries are LLM_RETRY_* below.
+      LLM_MAX_RETRIES: ${{ vars.LLM_MAX_RETRIES || '2' }}
+      # Transport/server failures always consume the attempt budget. Only 429s
+      # while the provider serves other calls use the elapsed-time limit alone.
+      LLM_RETRY_MAX_ATTEMPTS: ${{ vars.LLM_RETRY_MAX_ATTEMPTS || '6' }}
+      LLM_RETRY_LIVENESS_WINDOW: ${{ vars.LLM_RETRY_LIVENESS_WINDOW || '180' }}
+      LLM_RETRY_MAX_ELAPSED_SECONDS: ${{ vars.LLM_RETRY_MAX_ELAPSED_SECONDS || '900' }}
+      LLM_RETRY_CONTENDED_DELAY: ${{ vars.LLM_RETRY_CONTENDED_DELAY || '10' }}
+      LLM_RETRY_BASE_DELAY: ${{ vars.LLM_RETRY_BASE_DELAY || '5' }}
+      LLM_RETRY_MAX_DELAY: ${{ vars.LLM_RETRY_MAX_DELAY || '90' }}
+      # strict = refuse to publish a report whose category summaries are
+      # missing/placeholder. Set to 'lenient' to ship a degraded day on purpose.
+      PUBLISH_GATE: ${{ vars.PUBLISH_GATE || 'strict' }}
+      LLM_LOG_REQUESTS: ${{ vars.LLM_LOG_REQUESTS || 'true' }}
+      LLM_HEARTBEAT_SECONDS: ${{ vars.LLM_HEARTBEAT_SECONDS || '60' }}
+      LLM_METRICS_PATH: ${{ vars.LLM_METRICS_PATH || 'data/llm_metrics.jsonl' }}
+      ANALYZER_BATCH_SIZE: ${{ vars.ANALYZER_BATCH_SIZE || '75' }}
+      ANALYZER_MAX_CONCURRENT_BATCHES: ${{ vars.ANALYZER_MAX_CONCURRENT_BATCHES || '8' }}
+      ANALYZER_RESULT_MAX_ATTEMPTS: ${{ vars.ANALYZER_RESULT_MAX_ATTEMPTS || '3' }}
+      PIPELINE_ALERT_URL: ${{ vars.PIPELINE_ALERT_URL || '' }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      # Sin claves de Cloudflare ni de Google: el replay no publica ni genera imagen.
+      TARGET_DATE_INPUT: ${{ inputs.target_date || '' }}
+      # Radar: en beta las ediciones NO se guardan en el repo público, ni en corridas
+
+      EDITION_FUSED: ${{ inputs.variante == 'fusionada' && '1' || '0' }}
+      LLM_EFFORT_DEEP: ${{ inputs.effort }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Write provider configuration
+        shell: bash
+        env:
+          PIPELINE_PROVIDERS_YAML: ${{ secrets.PIPELINE_PROVIDERS_YAML }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${PIPELINE_PROVIDERS_YAML:-}" ]]; then
+            printf '%s\n' "$PIPELINE_PROVIDERS_YAML" > config/providers.yaml
+            echo "Wrote config/providers.yaml from PIPELINE_PROVIDERS_YAML."
+          elif [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then
+            echo "ANTHROPIC_API_KEY is required unless PIPELINE_PROVIDERS_YAML is set." >&2
+            exit 1
+          elif [[ -n "${ANTHROPIC_API_BASE:-}" ]]; then
+            # Rama heredada del proxy del proyecto original (rutas aws/gcp); no aplica aquí.
+            cat > config/providers.yaml <<YAML
+          llm:
+            mode: "openai-compatible"
+            api_key: "\${ANTHROPIC_API_KEY}"
+            base_url: "\${ANTHROPIC_API_BASE}"
+            model: "\${ANTHROPIC_MODEL}"
+            timeout: 600
+            routes:
+              - id: "aws"
+                model: "claude-5-opus-aws"
+              - id: "gcp"
+                model: "claude-5-opus-gcp"
+              - id: "anthropic"
+                model: "claude-5-opus-anthropic"
+
+          image:
+            mode: "openai-compatible"
+            api_key: "\${ANTHROPIC_API_KEY}"
+            endpoint: "\${ANTHROPIC_API_BASE}/v1"
+            model: "gemini-3-pro-image"
+
+          pipeline:
+            base_url: "${PIPELINE_BASE_URL}"
+            lookback_hours: 24
+          YAML
+          elif [[ -n "${GOOGLE_API_KEY:-}" ]]; then
+            cat > config/providers.yaml <<YAML
+          llm:
+            mode: "anthropic"
+            api_key: "\${ANTHROPIC_API_KEY}"
+            model: "\${ANTHROPIC_MODEL}"
+            light_model: "${PIPELINE_LIGHT_MODEL}"
+            timeout: 600
+
+          image:
+            mode: "native"
+            api_key: "\${GOOGLE_API_KEY}"
+            model: "${PIPELINE_IMAGE_MODEL}"
+
+          pipeline:
+            base_url: "${PIPELINE_BASE_URL}"
+            lookback_hours: 24
+            max_cost_usd: ${PIPELINE_MAX_COST_USD:-9}
+          YAML
+          else
+            cat > config/providers.yaml <<YAML
+          llm:
+            mode: "anthropic"
+            api_key: "\${ANTHROPIC_API_KEY}"
+            model: "\${ANTHROPIC_MODEL}"
+            light_model: "${PIPELINE_LIGHT_MODEL}"
+            timeout: 600
+
+          pipeline:
+            base_url: "${PIPELINE_BASE_URL}"
+            lookback_hours: 24
+            max_cost_usd: ${PIPELINE_MAX_COST_USD:-9}
+          YAML
+          fi
+
+          python3 <<'PY'
+          import os
+          from pathlib import Path
+
+          import yaml
+
+          # Only an EXPLICIT dispatch override may rewrite the provider config.
+          # ANTHROPIC_MODEL is not used here: it always carries a value (the
+          # workflow default), so it cannot distinguish "operator asked for a
+          # different model" from "nobody asked for anything".
+          model = os.environ.get("LLM_MODEL_OVERRIDE", "").strip()
+          if not model:
+              print("No explicit model override; leaving provider config untouched.")
+              raise SystemExit(0)
+
+          # Human-facing names for models we run. run_pipeline.py derives the site
+          # header from llm.display_name, so the display name MUST move with the
+          # model -- otherwise the pipeline runs one model while the interface
+          # advertises another (the stale-meta-tag failure class).
+          DISPLAY_NAMES = {
+              "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
+              "z-ai/GLM-5.3-Flash": "GLM-5.3-Flash",
+              "z-ai/glm-5.3-flash": "GLM-5.3-Flash",
+              "z-ai/glm-5.3-flashx": "GLM 5.3 FlashX",
+              "google/gemini-3.8-flash": "Gemini 3.8 Flash",
+              "stealth/ox-alpha": "ox-alpha",
+          }
+
+          def display_name_for(model_id):
+              if model_id in DISPLAY_NAMES:
+                  return DISPLAY_NAMES[model_id]
+              # Fallback: drop the provider prefix ("z-ai/GLM-5.3-Flash").
+              return model_id.rsplit("/", 1)[-1]
+
+          path = Path("config/providers.yaml")
+          with path.open("r", encoding="utf-8") as handle:
+              config = yaml.safe_load(handle) or {}
+
+          llm_config = config.setdefault("llm", {})
+          routes = llm_config.get("routes") or []
+          previous_model = llm_config.get("model")
+          previous_display = llm_config.get("display_name")
+
+          llm_config["model"] = model
+          llm_config["display_name"] = display_name_for(model)
+          if os.environ.get("NEWS_RELEVANCE_PROVIDER", "").strip().lower() == "typesafe":
+              llm_config["display_name"] += " & Jev"
+
+          # llm.routes is what AsyncLLMRouter actually calls, and it wins over
+          # llm.model at runtime. This block previously bailed out whenever routes
+          # were present, which made the override silently inert on every run whose
+          # provider secret defines routes. An explicit override now PINS the run
+          # to one model: keep the primary route's endpoint, auth and mode, and
+          # swap in the override model. Multi-route failover is deliberately
+          # dropped for that run -- a fallback route serving a different model
+          # would publish under a display name describing a model the run may
+          # never have used.
+          if routes:
+              primary = routes[0] if isinstance(routes[0], dict) else {}
+              pinned = {"id": primary.get("id") or model, "model": model}
+              for key in ("mode", "api_key", "base_url"):
+                  if primary.get(key):
+                      pinned[key] = primary[key]
+              llm_config["routes"] = [pinned]
+              print(
+                  "Override pinned %d LLM route(s) to model=%s (route id=%s); "
+                  "multi-route failover disabled for this run."
+                  % (len(routes), model, pinned["id"])
+              )
+
+          with path.open("w", encoding="utf-8") as handle:
+              yaml.safe_dump(config, handle, sort_keys=False)
+
+          print(
+              "Configured llm.model=%s (was %s), llm.display_name=%s (was %s)"
+              % (model, previous_model, llm_config["display_name"], previous_display)
+          )
+          PY
+
+      - name: Traer las ediciones anteriores (solo lectura)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          tmp=$(mktemp -d)
+          if gh run download "${{ inputs.run_id }}" --repo "$GITHUB_REPOSITORY" -n generated-pipeline-output -D "$tmp"; then
+            cp -R "$tmp/web/data/." web/data/
+          fi
+          # La edición que se va a rehacer no debe quedar como «anterior».
+          rm -rf "web/data/${{ inputs.target_date }}"
+
+      - name: Traer los checkpoints de la corrida
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          gh run download "${{ inputs.run_id }}" --repo "$GITHUB_REPOSITORY" -n pipeline-diagnostics -D "$tmp"
+          mkdir -p data/checkpoints
+          cp -R "$tmp/checkpoints/." data/checkpoints/
+          # Las notas se rehacen: se quita su checkpoint para que 4.2 corra de nuevo.
+          rm -f "data/checkpoints/${{ inputs.target_date }}/edition"*
+          ls "data/checkpoints/${{ inputs.target_date }}"
+
+      - name: Replay de las fases 4.2-4.45
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Variante: ${{ inputs.variante }} · effort ${{ inputs.effort }} · tope US$${{ inputs.max_cost_usd }}"
+          python3 run_pipeline.py --config-dir ./config --data-dir ./data --web-dir ./web \
+            --date "${{ inputs.target_date }}" --resume-from 4.2 2>&1 | tee replay.log
+
+      - name: Revisión mecánica del resultado
+        if: always()
+        shell: bash
+        run: python3 scripts/lint_edicion.py --web-dir ./web --date "${{ inputs.target_date }}" | tee -a replay.log || true
+
+      - name: Subir el resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: replay-${{ inputs.target_date }}-${{ inputs.variante }}-${{ inputs.effort }}
+          retention-days: 30
+          path: |
+            replay.log
+            web/data/${{ inputs.target_date }}/
+            data/checkpoints/${{ inputs.target_date }}/edition*
+            data/processed/cost_report_*.json
+            data/llm_metrics.jsonl

@@ -43,3 +43,43 @@ class Calibracion9DicTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ModoFusionadoTest(unittest.TestCase):
+    def test_fusionado_lleva_correcciones_y_agrega_instrucciones(self):
+        import asyncio
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from agents import edition_notes as en
+        from tests.calibracion_4dic_test import _item
+
+        nota = en.EditionNote(item_id="n1", category="news", title="T", que_paso="Pasó algo.",
+                              por_que_importa="Importa.", senal="alta",
+                              url="https://x.example/a", source="X", published="2026-12-09")
+        nota.verificacion = "corregida"
+        nota.nota_verificacion = "la fuente no dice X"
+        ed = en.Edition(titular="T", notas=[nota])
+        linked = {"n1": ("news", _item("n1", 90, url="https://x.example/a", content="x" * 100))}
+        vistos = {}
+
+        class Cli:
+            async def call_with_thinking(self, messages, system, profile, caller, full_output_budget=False):
+                vistos["system"], vistos["user"] = system, messages[0]["content"]
+                return SimpleNamespace(content=json.dumps({"ajustes": []}))
+
+        acc = SimpleNamespace(get_orchestration_prompt=lambda n, v: "prompt")
+        with mock.patch.dict("os.environ", {"EDITION_FUSED": "1"}), \
+                mock.patch.object(en, "enrich_full_text", mock.AsyncMock(return_value=1)):
+            asyncio.run(en.final_edit(Cli(), acc, ed, {"executive_summary": "x"}, "2026-12-09",
+                                      linked=linked, by_id=linked))
+        self.assertIn("Modo fusionado", vistos["system"])
+        self.assertIn("la fuente no dice X", vistos["user"])
+
+    def test_descarte_por_enlace_se_registra(self):
+        from agents import edition_notes as en
+        texto = "Algo [a](/?date=2026-12-09&category=news#item-aaa)."
+        resp = json.dumps({"ajustes": [{"campo": "executive_summary", "antes": texto, "despues": "Algo."}]})
+        with self.assertLogs("agents.edition_notes", level="WARNING") as cm:
+            self.assertEqual(en.parse_coherence(resp, {"executive_summary": texto}), [])
+        self.assertIn("item-aaa", "\n".join(cm.output))
