@@ -118,6 +118,10 @@ jobs:
       # could reason most of it away and clip the answer mid-word. 131072 is
       # the model's own completion limit. Cost-neutral -- it is a cap, not a
       # target, and effort governs how much thinking actually happens.
+      # 9 dic (paso 4 del plan): coherencia y editor final en una sola pasada. El replay
+      # del 9 dic la midió más barata (US$2.33 contra 3.15) y con más correcciones.
+      # Para volver a las dos fases: variable EDITION_FUSED=0.
+      EDITION_FUSED: ${{ vars.EDITION_FUSED || '1' }}
       LLM_ADAPTIVE_MAX_TOKENS: ${{ vars.LLM_ADAPTIVE_MAX_TOKENS || '131072' }}
       # Note: only reaches the Anthropic SDK, so it does nothing on the
       # openai-chat (OpenRouter) path. Transport retries are LLM_RETRY_* below.
