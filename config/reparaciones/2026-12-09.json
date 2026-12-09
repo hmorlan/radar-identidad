@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-09",
+  "motivo": "Revisión editorial del 9 dic (Fable 5.2), verificada por Claude contra el texto completo de las 8 fuentes y el texto guardado por el pipeline: «Lo principal» trataba HashiCorp y no la historia del titular (Apereo CAS) y, por dos ajustes de la coherencia descartados, decía que HashiCorp pidió pausar las actualizaciones de Terraform y Vault (la fuente: evitar las automáticas y fijar Terraform) y daba el robo de las claves de firma sin el «parecen» de la fuente; la nota de Apereo omitía que algunos intentos fallaron y que no se sabe si se usaron los secretos; la nota de Mendix daba como aviso de CISA la republicación del aviso de Siemens del 27 nov; la nota de Mercado Libre mostraba el 8 dic (hora UTC) y no decía que Quinta Fuerza cita a Xataka; la viñeta de Mercado Libre era el título; la CURP biométrica se afirmaba con solo un titular; el borrador task_basis ya se había listado el 4 dic; Mike Jones es coautor del borrador que comenta; el hilo de HN sobre DoorDash afirmaba exposición de credenciales; Redes presentaba como análisis original el aviso de un artículo reseñado en Investigación y tenía una frase interna; cursivas sin convertir en notas; autores de arXiv con escapes de LaTeX; texto alternativo de la imagen.",
+  "fuentes": [
+    "Artefacto fuentes de la corrida 48256470931 (texto completo de las 8 notas)",
+    "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
+    "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/",
+    "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08 (historial: publicación de Siemens 2026-11-27, republicación de CISA 2026-12-08)",
+    "https://quintafuerza.mx/tecnologia/bloquea-mercado-libre-agentes-ia-realizan-compras-usuarios/ («7 de diciembre de 2026», «Vía: Xataka MX»)",
+    "https://self-issued.info/?p=2901 (texto recolectado; sin confirmar contra la página original)",
+    "Help Net Security sobre CVE-2026-145693 (texto recolectado, checkpoint analysis.json)",
+    "https://datatracker.ietf.org/doc/draft-cadena-oauth-task-basis/ (texto recolectado: versión -01) y research.json del 4 dic",
+    "news.json del 7 dic (Letra P, 47e6d98acbdc) y del 9 dic (INFO7 9dae05c53d2b, solo titular)",
+    "https://www.theregister.com/security/2026/12/07/doordash-data-haul-tops-273m-email-addresses/5314992 (texto recolectado)"
+  ],
+  "aviso": "Tras la revisión editorial abrimos el resumen con la historia del titular y precisamos fuentes, fechas y reservas en varias noticias.",
+  "cambios": [
+    "Resumen: «Lo principal» trata ahora la historia del titular, el ataque a Apereo CAS, con las reservas de CrowdStrike; HashiCorp pasa a «Lo que cambia».",
+    "Resumen (HashiCorp): la empresa recomendó evitar las actualizaciones automáticas y fijar Terraform, no solo pausar Terraform y Vault; el robo de las claves de firma no está confirmado.",
+    "Nota de Apereo CAS: algunos intentos posteriores fallaron, no se sabe si los secretos se usaron y se añaden las recomendaciones de los investigadores.",
+    "Nota, resumen y Noticias (Mendix): CISA republicó el 8 de diciembre un aviso que Siemens publicó el 27 de noviembre; la recomendación es de Siemens.",
+    "Nota de Mercado Libre: se publicó el 7 de diciembre y Quinta Fuerza cita a Xataka México; el resumen explica el hecho y señala que ya se listó el 7 de diciembre.",
+    "Resumen y temas: se retira la CURP biométrica, de la que solo había un titular.",
+    "Resumen, Investigación y temas: Mike Jones es coautor del borrador sobre algoritmos de JOSE y COSE que comenta.",
+    "Resumen y temas: el borrador task_basis ya se listó el 4 de diciembre; ahora sale su versión -01.",
+    "Redes: Heather Flanagan difundió su artículo, ya reseñado en Investigación; el hilo sobre DoorDash no aporta datos de credenciales expuestas.",
+    "Resumen y temas: la cita de Microsoft sobre Exchange la recoge Help Net Security; se quita del resumen el anuncio de un debate.",
+    "Notas, Investigación e imagen: cursivas sin formato, nombres de autores con acentos y texto alternativo de la imagen."
+  ],
+  "reemplazos": [
+    {
+      "antes": "#### Lo principal\nSegún SecurityWeek, atacantes abusaron de **dos cuentas de bot** de **HashiCorp** para ejecutar flujos de robo de credenciales en **12 repositorios**, entre ellas credenciales que podían usarse para firmar y publicar versiones; la empresa [restringió nuevas versiones](/?date=2026-12-09&category=news#item-a91e6b87abd8) y pidió pausar las actualizaciones automáticas de **Terraform** y **Vault**.\n\n#### Lo que cambia\n",
+      "despues": "#### Lo principal\nSegún **CrowdStrike**, citada por BleepingComputer, un actor que usó un framework de ataque asistido por IA [robó secretos de autenticación](/?date=2026-12-09&category=news#item-2c10938743b2) al comprometer en octubre servidores de **Apereo CAS**, una plataforma de SSO de código abierto, en **tres organizaciones** de logística y seguros; en una de ellas se llevó unas **9.000** *seeds* TOTP y claves de firma SAML y OAuth/JWT. El vector probable fue una inyección de SpEL sin CVE que Apereo corrigió en la versión **7.3.8.3** el 8 de septiembre. Según CrowdStrike, algunos intentos posteriores de ampliar el acceso fallaron y no se estableció si los atacantes llegaron a usar los secretos robados.\n\n#### Lo que cambia\n- **HashiCorp**: según SecurityWeek, [restringió la publicación de nuevas versiones](/?date=2026-12-09&category=news#item-a91e6b87abd8) e investiga un posible compromiso de las credenciales con las que firma y distribuye su software. Según Aikido Security y StepSecurity, los atacantes usaron **dos cuentas de bot** para insertar código que roba credenciales en **12 repositorios** y parecen haber obtenido las claves necesarias para firmar versiones; HashiCorp dice no haber hallado hasta ahora versiones publicadas comprometidas y recomendó evitar por ahora las actualizaciones automáticas y fijar las dependencias de **Terraform** a versiones concretas.\n",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **Apereo CAS y agentes de programación**: según **CrowdStrike**, citado por BleepingComputer, un actor que usó herramientas asistidas por IA [robó secretos de autenticación](/?date=2026-12-09&category=news#item-2c10938743b2) en **tres organizaciones** que ejecutan **Apereo CAS**. Por otra parte, según The Hacker News, una campaña",
+      "despues": "- **Agentes de programación**: según The Hacker News, que cita a **Unit 42**, una campaña",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "busca que agentes de programación con IA [entreguen repositorios Git completos](/?date=2026-12-09&category=news#item-c4e50f5c8314).\n",
+      "despues": "busca que agentes de programación con IA [entreguen repositorios Git completos](/?date=2026-12-09&category=news#item-c4e50f5c8314); no está claro si algún agente la ha seguido.\n",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Según Microsoft, citada por el medio, un atacante no autenticado",
+      "despues": "Según Microsoft, citada por Help Net Security, un atacante no autenticado",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "según Microsoft citada por SecurityWeek, podría permitir ejecutar",
+      "despues": "según Microsoft citada por Help Net Security, podría permitir ejecutar",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **CISA**: publicó un aviso sobre **Siemens Mendix OIDC Provider**, cuya [falla",
+      "despues": "- **CISA**: republicó el 8 de diciembre el aviso de **Siemens** del 27 de noviembre sobre **Mendix OIDC Provider**, cuya [falla",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **CISA** [publicó un aviso sobre](/?date=2026-12-09&category=news#item-f3018b9bd187) **Siemens Mendix OIDC Provider**.",
+      "despues": "- **CISA** [republicó el aviso de **Siemens**](/?date=2026-12-09&category=news#item-f3018b9bd187) del 27 de noviembre sobre **Mendix OIDC Provider**.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "CISA publicó un aviso ICS sobre Siemens Mendix OIDC Provider",
+      "despues": "CISA republicó el aviso ICS de Siemens del 27 de noviembre sobre Mendix OIDC Provider"
+    },
+    {
+      "antes": "- **México**: según INFO7, la **CURP biométrica** [incorporará datos de iris, firma y huellas](/?date=2026-12-09&category=news#item-9dae05c53d2b).\n",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": " Según INFO7, la CURP biométrica [incorporará datos de iris, firma y huellas](/?date=2026-12-09&category=news#item-9dae05c53d2b).",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- Según Quinta Fuerza: [Mercado Libre bloquea en su robots.txt a agentes de IA que compran por los usuarios](/?date=2026-12-09&category=news#item-958d9ddae0bc).",
+      "despues": "- **Mercado Libre**: según Quinta Fuerza, que cita a Xataka México, [restringió en su robots.txt](/?date=2026-12-09&category=news#item-958d9ddae0bc) el acceso de agentes de IA como ChatGPT, Claude y Perplexity para impedir que comparen precios y compren en nombre de los usuarios; el hecho ya se listó el 7 de diciembre, con información de Letra P.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": ", que entran en vigor el **1 de enero**, y [anuncia un debate](/?date=2026-12-09&category=social#item-d5db1b6d4f24) de **Jillian York** con **Open Rights Group** sobre alternativas a los controles de identidad obligatorios.\n",
+      "despues": ", que entran en vigor el **1 de enero**.\n",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Uno [define la claim JWT](/?date=2026-12-09&category=research#item-609b8009695d)",
+      "despues": "Uno, ya listado el 4 de diciembre y ahora en su versión -01, [define la claim JWT](/?date=2026-12-09&category=research#item-609b8009695d)",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "proponen [registrar la base de las tareas OAuth](/?date=2026-12-09&category=research#item-609b8009695d)",
+      "despues": "proponen —uno de ellos ya listado el 4 de diciembre y ahora en su versión -01— [registrar la base de las tareas OAuth](/?date=2026-12-09&category=research#item-609b8009695d)",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **JOSE y COSE**: según **Mike Jones**, en una entrada que expresa su opinión, el borrador que actualiza las recomendaciones de algoritmos de **JOSE** y **COSE** [depreciaría",
+      "despues": "- **JOSE y COSE**: **Mike Jones** anuncia en su blog un borrador del que es coautor con **John Bradley** y **Orie Steele**, «Updating JOSE and COSE Algorithm Recommendations», que [depreciaría",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- Según Mike Jones (opinión del autor), el borrador «Updating **JOSE** and **COSE** Algorithm Recommendations» [depreciaría",
+      "despues": "- **Mike Jones** anuncia en su blog el borrador «Updating **JOSE** and **COSE** Algorithm Recommendations», del que es coautor con John Bradley y Orie Steele, que [depreciaría",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Según Mike Jones, en su blog, en una entrada que expresa su opinión, el borrador que actualiza las recomendaciones de algoritmos de JOSE y COSE [depreciaría",
+      "despues": "Mike Jones anuncia en su blog un borrador del que es coautor con John Bradley y Orie Steele, que actualiza las recomendaciones de algoritmos de JOSE y COSE y [depreciaría",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Según el blog de Mike Jones (opinión del autor), el borrador “Updating JOSE and COSE Algorithm Recommendations” deprecia",
+      "despues": "Mike Jones anuncia en su blog el borrador “Updating JOSE and COSE Algorithm Recommendations”, del que es coautor con John Bradley y Orie Steele, que deprecia"
+    },
+    {
+      "antes": "la publicación más sustantiva [compara dos propuestas](/?date=2026-12-09&category=social#item-62199a4b4d27) **AAuth**, la arquitectura **AIMS de WIMSE** y varios borradores de **OAuth**. Es un análisis original sobre cómo un agente actúa bajo identidad delegada y con qué permisos, en un terreno de estándares todavía fragmentado.",
+      "despues": "**Heather Flanagan** [difundió en Bluesky su artículo](/?date=2026-12-09&category=social#item-62199a4b4d27), reseñado en Investigación, que compara dos propuestas **AAuth**, la arquitectura **AIMS de WIMSE** y varios borradores de **OAuth**.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": " Es más divulgativa que informativa y por eso queda al final.",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Hilo de Hacker News que pregunta a los usuarios si DoorDash les notificó de una brecha que afecta a 274 millones de cuentas. La discusión gira en torno a la exposición de credenciales y datos de cuenta.",
+      "despues": "Hilo de Hacker News que pregunta a los usuarios si DoorDash les notificó de la brecha que el título del hilo cifra en 274 millones de cuentas; según Have I Been Pwned, son 273,9 millones de direcciones de correo únicas, no necesariamente víctimas. El hilo reúne testimonios de usuarios."
+    },
+    {
+      "antes": "campaña de *indirect prompt injection* (instrucciones",
+      "despues": "campaña de indirect prompt injection (instrucciones",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Nedja{\\\"i}",
+      "despues": "Nedjaï"
+    },
+    {
+      "antes": "R\\\"obert",
+      "despues": "Röbert"
+    },
+    {
+      "antes": "So\\'oki-T\\'oth",
+      "despues": "Soóki-Tóth"
+    },
+    {
+      "antes": "\\'Abel",
+      "despues": "Ábel"
+    },
+    {
+      "antes": "Istv\\'an Andr\\'as",
+      "despues": "István András"
+    },
+    {
+      "antes": "Bicz\\'ok",
+      "despues": "Biczók"
+    },
+    {
+      "antes": "Guimar\\~aes",
+      "despues": "Guimarães"
+    },
+    {
+      "antes": "Val{\\'e}ria",
+      "despues": "Valéria"
+    },
+    {
+      "antes": "Pietik\\\"ainen",
+      "despues": "Pietikäinen"
+    },
+    {
+      "antes": "sostiene una luz de teselas mientras un hilo de fibra óptica conecta un sensor en la puerta con su mano, y los guardias de abajo le dan la espalda.",
+      "despues": "sostiene una antorcha de teselas; un haz de fibra óptica une un ojo en el muro con una mano gigante que sostiene un chip, y abajo tres guardias apoyados en sus escudos miran sin moverse.",
+      "archivos": [
+        "summary.json"
+      ]
+    }
+  ],
+  "notas": {
+    "2c10938743b2": {
+      "que_paso": "Según CrowdStrike, un actor que usó un framework de ataque asistido por un LLM comprometió entre el 4 y el 9 de octubre servidores de Apereo CAS, una plataforma de SSO de código abierto, en una empresa de logística de Estados Unidos, una aseguradora multinacional y una aseguradora estadounidense, con ataques de hasta tres horas que ejecutaban comandos con menos de un segundo de intervalo. El vector inicial probable fue una inyección de SpEL (el lenguaje de expresiones de Spring) que no requiere autenticación, permite ejecutar código y no tiene CVE asignado; Apereo la corrigió en la versión 7.3.8.3 el 8 de septiembre. En la empresa de logística volcaron el directorio LDAP, cambiaron las contraseñas de cuatro cuentas y generaron tickets de SSO para seis aplicaciones, y en la aseguradora multinacional se llevaron unas 9.000 seeds TOTP (las claves de las que salen los códigos de MFA). Según CrowdStrike, algunos intentos posteriores de ampliar el acceso fallaron y no se estableció si los atacantes llegaron a usar los secretos robados.",
+      "por_que_importa": "Una corrección sin CVE es más difícil de detectar y priorizar para los escáneres y los programas de gestión de parches, así que quien opere CAS tiene que comprobar a mano que usa la 7.3.8.3 o una posterior. Si el SSO cae, el atacante puede emitir tickets válidos. Con seeds TOTP y claves de firma en su poder, podría saltarse el MFA y suplantar usuarios en aplicaciones federadas, así que, si hubo intrusión, actualizar no basta: hay que rotar ese material. Además de actualizar, los investigadores recomiendan restringir el acceso saliente de los servidores CAS y vigilar procesos hijo anómalos del proceso Java de CAS."
+    },
+    "958d9ddae0bc": {
+      "que_paso": "Según Quinta Fuerza, que cita a Xataka México, Mercado Libre restringió en su archivo robots.txt —el que indica qué programas automatizados pueden consultar sus páginas— el acceso de agentes de IA como ChatGPT, Claude y Perplexity, además de Amazonbot, para impedir que recorran su catálogo, comparen precios y compren en nombre de los usuarios. De acuerdo con los reportes, la restricción abarca tanto a las herramientas que recopilan información de productos como a los asistentes que navegan siguiendo instrucciones de una persona. Según el medio, una de las principales razones estaría en el modelo de negocio, porque cuando un agente externo hace las búsquedas la plataforma pierde oportunidades de mostrar anuncios y productos patrocinados; su director ejecutivo, Ariel Szarfsztejn, explicó en la presentación de resultados del tercer trimestre que la compañía no tiene previsto compartir su inventario con plataformas externas y que su prioridad es desarrollar su propia experiencia de compras con IA.",
+      "published": "2026-12-07T22:48:30"
+    },
+    "f3018b9bd187": {
+      "que_paso": "CISA republicó el 8 de diciembre el aviso SSA-545865 que Siemens publicó el 27 de noviembre sobre su módulo Mendix OIDC Provider (CVE-2026-124981, CVSS 8,7). Su endpoint de token introspection (el servicio al que las aplicaciones preguntan si un token sigue vigente) no valida bien la integridad de los JWT y los asocia a registros legítimos solo por su valor jti, el identificador único del token. Según el aviso, un atacante remoto sin autenticar que obtenga el jti de un token activo podría secuestrar la cuenta o la sesión; Siemens publicó versiones corregidas, la 6.0.0 para las variantes compatibles con Mendix 10 y 11 y la 4.3.0 para la compatible con Mendix 9.",
+      "por_que_importa": "La falla rompe un supuesto común: que basta con preguntar al proveedor si un token es válido. Además de actualizar, Siemens recomienda que cada servidor de recursos verifique por su cuenta la firma criptográfica del JWT, una práctica que conviene revisar en cualquier arquitectura que delegue esa validación solo en la introspección."
+    }
+  }
+}
