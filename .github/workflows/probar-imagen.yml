@@ -1,0 +1,65 @@
+name: Probar modelo de imagen (sin publicar)
+
+# 11 dic: regenera la imagen de ediciones ya publicadas con otro modelo, con el mismo
+# prompt, las mismas referencias y la misma revisión visual, para compararlas lado a
+# lado. No publica ni toca R2. Costo: una imagen 2K por fecha (~US$0.05 con Nano
+# Banana 3) más centavos de Haiku.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Modelo de imagen a probar."
+        required: true
+        default: gemini-nano-banana-3
+      corridas:
+        description: "Pares fecha:run_id separados por espacios (corridas de Daily Pipeline)."
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dependencias
+        run: pip install -r requirements.txt
+      - name: Comprobar que el modelo existe (sin generar)
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: python3 scripts/check_image_model.py --model "${{ inputs.model }}" --also
+      - name: Traer los checkpoints de imagen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          fechas=""
+          for par in ${{ inputs.corridas }}; do
+            fecha="${par%%:*}"; run="${par##*:}"
+            tmp=$(mktemp -d)
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" -n pipeline-diagnostics -D "$tmp"
+            mkdir -p "diag/checkpoints/$fecha"
+            cp -R "$tmp/checkpoints/$fecha/hero.json" "$tmp/checkpoints/$fecha/hero" "diag/checkpoints/$fecha/"
+            fechas="$fechas $fecha"
+          done
+          echo "FECHAS=$fechas" >> "$GITHUB_ENV"
+      - name: Generar y revisar
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 scripts/probar_imagen.py --model "${{ inputs.model }}" --diag diag --dates $FECHAS --out prueba-imagen
+      - name: Subir el resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-imagen-${{ inputs.model }}
+          path: prueba-imagen/
+          retention-days: 30
