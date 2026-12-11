@@ -10,6 +10,7 @@ Focuses on FRONTIER AI news only:
 """
 
 import json
+import re
 import hashlib
 import logging
 import os
@@ -45,6 +46,34 @@ def _replay_integrity_error(message: str) -> Exception:
             pass
     return ReplayIntegrityError(message)
 
+
+
+# 11 dic: el informe de Patch Tuesday de CSO Online traía SyncJacking (Entra Connect,
+# CVE-2026-20961) y el filtro de relevancia lo descartó entero. Una entrada cuyo texto
+# nombra un sistema de identidad junto a un CVE pasa al ranking aunque el filtro no la
+# marque (máx. 10 por edición; el ranking decide después).
+_IDENTITY_SYSTEMS = re.compile(
+    r"\b(Entra( ID| Connect)?|Active Directory|Kerberos|SAML|OAuth|OpenID|passkeys?|FIDO2?|MFA|"
+    r"SSO|Okta|single sign-on|identity provider|LDAP|NTLM)\b", re.I)
+_CVE = re.compile(r"\bCVE-\d{4}-\d{4,}\b")
+RESCUE_MAX = 10
+
+
+def rescue_identity_cves(candidates, kept, limit: int = RESCUE_MAX):
+    kept_ids = {it.id for it in kept}
+    rescued = []
+    for it in candidates:
+        if it.id in kept_ids:
+            continue
+        text = f"{it.title or ''} {it.content or ''}"
+        if _CVE.search(text) and _IDENTITY_SYSTEMS.search(text):
+            rescued.append(it)
+            if len(rescued) >= limit:
+                break
+    if rescued:
+        logger.info("Rescate de identidad + CVE: %d entrada(s) vuelven al ranking: %s",
+                    len(rescued), "; ".join((it.title or "")[:70] for it in rescued))
+    return list(kept) + rescued
 
 class NewsAnalyzer(BaseAnalyzer):
     """Analyzes news articles with extended thinking and map-reduce batching."""
@@ -876,6 +905,7 @@ Snippet: {self._clip_context_text(item.content, 300)}...
         # Phase 0b: configured relevance filter (Jev or the legacy LLM route)
         self._filter_degradations = []
         filtered_items = await self._filter_with_llm(keyword_filtered)
+        filtered_items = rescue_identity_cves(keyword_filtered, filtered_items)
 
         if not filtered_items:
             logger.warning("No AI articles found after relevance filter")

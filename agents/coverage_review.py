@@ -150,9 +150,13 @@ async def revisar(items: List[Any], client, quick_profile: int, deep_profile: in
     agrupado = await _llamar(client, AGRUPAR, json.dumps(lista, ensure_ascii=False), quick_profile,
                              "coverage_review.group", "Agrupa las notas de la lista según tus instrucciones.")
     grupos = [g.get("ids") or [] for g in (agrupado or {}).get("grupos") or [] if isinstance(g, dict)]
+    # 11 dic (paso 5): todos los grupos del mismo hecho se pliegan, no solo los de
+    # puntaje bajo, y cada uno deja su número de medios distintos para elegir el
+    # titular. Las copias quedan marcadas para que la zona gris no las suba.
+    todos = marcar_grupos(elegibles, grupos)
     candidatos = grupos_candidatos(elegibles, grupos)
     if not candidatos:
-        return []
+        return todos
     contexto = []
     for n, g in enumerate(candidatos, 1):
         contexto.append({
@@ -166,7 +170,28 @@ async def revisar(items: List[Any], client, quick_profile: int, deep_profile: in
         })
     veredictos = await _llamar(client, REPUNTUAR, json.dumps(contexto, ensure_ascii=False), deep_profile,
                                "coverage_review.rescore", "Vuelve a puntuar los grupos según tus instrucciones.")
-    return aplicar(candidatos, veredictos or {})
+    plegar = aplicar(candidatos, veredictos or {})
+    vistos = {tuple(sorted(g)) for g in plegar}
+    return plegar + [g for g in todos if tuple(sorted(g)) not in vistos]
+
+
+def marcar_grupos(items: Sequence[Any], grupos: Sequence[Sequence[str]]) -> List[List[str]]:
+    por_id = {it.item.id: it for it in items}
+    salida: List[List[str]] = []
+    for ids in grupos:
+        miembros = [por_id[i] for i in dict.fromkeys(ids) if i in por_id]
+        if len(miembros) < 2:
+            continue
+        fuentes = {_fuente(m) for m in miembros if _fuente(m)}
+        mejor = max(miembros, key=lambda m: float(m.importance_score or 0))
+        for m in miembros:
+            if not isinstance(m.item.metadata, dict):
+                m.item.metadata = {}
+            m.item.metadata["medios_distintos"] = max(len(fuentes), int(m.item.metadata.get("medios_distintos") or 0))
+            if m is not mejor:
+                m.item.metadata["copia_de"] = mejor.item.id
+        salida.append([mejor.item.id] + [m.item.id for m in miembros if m is not mejor])
+    return salida
 
 
 # ---------------------------------------------------------------------------
@@ -195,7 +220,11 @@ Devuelve solo JSON:
 
 def candidatas_zona_gris(items: Sequence[Any], excluir=None) -> List[Any]:
     zona = [it for it in items
-            if ZONA_MIN <= float(it.importance_score or 0) < ZONA_MAX and not (excluir and excluir(it))]
+            if ZONA_MIN <= float(it.importance_score or 0) < ZONA_MAX and not (excluir and excluir(it))
+            # 11 dic: ni copias de un hecho ya agrupado (7 dic: 3 de 7 subidas eran copias)
+            # ni entradas de solo titular (9 dic: Punto Biz de 72 a 82).
+            and not (isinstance(it.item.metadata, dict) and it.item.metadata.get("copia_de"))
+            and len(" ".join((it.item.content or "").split())) > len(it.item.title or "") + 80]
     zona.sort(key=lambda it: float(it.importance_score or 0), reverse=True)
     return zona[:ZONA_LIMITE]
 

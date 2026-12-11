@@ -791,7 +791,9 @@ FUSED_ADDENDUM = (
     "puede seguir afirmando lo que la verificación quitó. La sección «Lo principal» del "
     "resumen ejecutivo debe tratar la historia del titular; si trata otra, corrígela. "
     "Al reescribir una frase, conserva todos sus enlaces internos (cada «](…)»): un ajuste "
-    "que pierde un enlace se descarta."
+    "que pierde un enlace se descarta. Si el texto de una fuente trae «[Publicación]» y "
+    "«[Página enlazada]», una afirmación que está en cualquiera de los dos no se borra por "
+    "«la fuente no lo dice»: se atribuye a quien la dijo."
 )
 
 
@@ -805,6 +807,17 @@ def editor_corrections(edition: "Edition", by_id: Dict[str, Tuple[str, AnalyzedI
         out.append({"id": d.get("id"), "veredicto": "descartada", "motivo": d.get("motivo", ""),
                     "titulo_descartado": d.get("titulo", "")})
     return out
+
+
+def _editor_text(cat: str, a: AnalyzedItem, full: Optional[str]) -> str:
+    """11 dic: en una entrada de Redes que enlaza un artículo, el texto completo es el del
+    artículo y se perdía el de la publicación (Cimpanu decía que HashiCorp suspendió
+    Terraform Cloud; el blog enlazado, no). El editor recibe los dos."""
+    content = a.item.content or ""
+    if full and _fetch_url(cat, a) != (a.item.url or "") and content.strip():
+        via = _clip(content, 1500)
+        return f"[Publicación] {via}\n\n[Página enlazada] " + _clip(full, max(1000, EDITOR_CLIP - len(via)))
+    return _clip(full or content, EDITOR_CLIP)
 
 
 def editor_context(texts: Dict[str, str], entries: List[Tuple[str, AnalyzedItem]],
@@ -823,7 +836,7 @@ def editor_context(texts: Dict[str, str], entries: List[Tuple[str, AnalyzedItem]
             "autor": clean_author(it.author, it.source or ""),
             "fecha": str(it.published)[:10],
             "texto_completo": bool(full),
-            "texto": _clip(full or it.content, EDITOR_CLIP),
+            "texto": _editor_text(cat, a, full),
             "solo_aviso": (not full) and _solo_aviso(it.content, it.title),
             "seguimiento": ({"tipo": getattr(cont, "continuation_type", ""),
                              "fecha_original": getattr(cont, "original_date", "")} if cont else
@@ -982,6 +995,7 @@ async def build_edition(
         return edition
     linked = {a.item.id: (cat, a) for cat, report in (category_reports or {}).items()
               for a in (getattr(report, "all_items", None) or [])}
+    choose_headline(edition, by_id)
     if edition_fused() and os.getenv("EDITION_EDITOR", "1") != "0":
         logger.info("Modo fusionado: coherencia y editor final en una sola pasada")
     else:
@@ -990,6 +1004,46 @@ async def build_edition(
     return await final_edit(async_client, prompt_accessor, edition, derived or {},
                             target_date, max_notes, linked=linked, by_id=by_id)
 
+
+
+def _medios(a: AnalyzedItem) -> int:
+    """Medios distintos que cuentan el hecho de una nota: ella más «También lo cubren»."""
+    meta = a.item.metadata if isinstance(a.item.metadata, dict) else {}
+    nombres = {display_source(a.item.source or "", a.item.url or "").lower()}
+    for otro in meta.get("tambien_en") or []:
+        if isinstance(otro, dict):
+            nombres.add(display_source(otro.get("source") or "", otro.get("url") or "").lower())
+    return max(len({n for n in nombres if n}), int(meta.get("medios_distintos") or 0))
+
+
+def choose_headline(edition: "Edition", by_id: Dict[str, Tuple[str, AnalyzedItem]]) -> None:
+    """Paso 5 del plan (decisión del 4 dic): el titular lo elige el código. Entre las
+    notas de señal alta, abre la que cubren más medios distintos; un seguimiento o un
+    paper solo abren si no hay otra nota de señal alta. Si gana otra nota, pasa al
+    primer lugar y el titular de la edición pasa a ser su título. ``TITULAR_CODIGO=0``
+    deja el orden del modelo."""
+    if os.getenv("TITULAR_CODIGO", "1") == "0" or not edition.notas:
+        return
+    def elegible(n: "EditionNote") -> bool:
+        return (n.senal == "alta" and n.category != "research"
+                and not (n.que_paso or "").startswith("Seguimiento del"))
+    altas = [n for n in edition.notas if elegible(n)] or [n for n in edition.notas if n.senal == "alta"]
+    if not altas:
+        return
+    medios = {n.item_id: _medios(by_id[n.item_id][1]) if n.item_id in by_id else 1 for n in altas}
+    orden = {n.item_id: i for i, n in enumerate(edition.notas)}
+    ganadora = max(altas, key=lambda n: (medios[n.item_id], -orden[n.item_id]))
+    actual = edition.notas[0]
+    logger.info("Titular por cobertura: %s", "; ".join(
+        f"{n.item_id} {medios[n.item_id]} medio(s)" for n in altas))
+    if ganadora is actual:
+        return
+    edition.notas.remove(ganadora)
+    edition.notas.insert(0, ganadora)
+    anterior = edition.titular
+    edition.titular = ganadora.title
+    logger.info("Titular por cobertura: %r (%d medios) pasa a abrir en lugar de %r",
+                ganadora.title[:90], medios[ganadora.item_id], anterior[:90])
 
 def _prompt(prompt_accessor: Any, name: str, target_date: str, max_notes: int) -> Optional[str]:
     if prompt_accessor is None:

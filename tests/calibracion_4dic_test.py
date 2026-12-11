@@ -11,7 +11,7 @@ from agents import coverage_review, edition_notes as en
 from agents.staleness_checker import split_sentences
 
 
-def _item(i, score, title="t", url="https://example.com/x", content="c"):
+def _item(i, score, title="t", url="https://example.com/x", content="c" * 200):
     return SimpleNamespace(
         item=SimpleNamespace(id=i, url=url, source="Medio", title=title, metadata={}, content=content,
                              published="2026-12-03T00:00:00", author=""),

@@ -26,6 +26,12 @@ on:
         default: xhigh
         type: choice
         options: [xhigh, high]
+      desde:
+        description: "Fase desde la que se rehace: 4.2 (solo notas) o 2 (análisis, ranking y notas)."
+        required: true
+        default: "4.2"
+        type: choice
+        options: ["4.2", "2"]
       max_cost_usd:
         description: "Tope de gasto de Claude para este replay (US$)."
         required: true
@@ -322,6 +328,12 @@ jobs:
           cp -R "$tmp/checkpoints/." data/checkpoints/
           # Las notas se rehacen: se quita su checkpoint para que 4.2 corra de nuevo.
           rm -f "data/checkpoints/${{ inputs.target_date }}/edition"*
+          if [[ "${{ inputs.desde }}" == "2" ]]; then
+            # Se rehacen análisis, temas y resumen: solo queda la recolección (y la imagen).
+            rm -rf "data/checkpoints/${{ inputs.target_date }}/analysis"* \
+                   "data/checkpoints/${{ inputs.target_date }}/topics.json" \
+                   "data/checkpoints/${{ inputs.target_date }}/summary.json"
+          fi
           ls "data/checkpoints/${{ inputs.target_date }}"
 
       - name: Replay de las fases 4.2-4.45
@@ -330,7 +342,7 @@ jobs:
           set -euo pipefail
           echo "Variante: ${{ inputs.variante }} · effort ${{ inputs.effort }} · tope ${{ inputs.max_cost_usd }} dólares"
           python3 run_pipeline.py --config-dir ./config --data-dir ./data --web-dir ./web \
-            --date "${{ inputs.target_date }}" --resume-from 4.2 2>&1 | tee replay.log
+            --date "${{ inputs.target_date }}" --resume-from "${{ inputs.desde }}" 2>&1 | tee replay.log
 
       - name: Revisión mecánica del resultado
         if: always()
@@ -341,11 +353,12 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: replay-${{ inputs.target_date }}-${{ inputs.variante }}-${{ inputs.effort }}
+          name: replay-${{ inputs.target_date }}-${{ inputs.variante }}-${{ inputs.effort }}-desde-${{ inputs.desde }}
           retention-days: 30
           path: |
             replay.log
             web/data/${{ inputs.target_date }}/
             data/checkpoints/${{ inputs.target_date }}/edition*
+            data/checkpoints/${{ inputs.target_date }}/analysis.json
             data/processed/cost_report_*.json
             data/llm_metrics.jsonl

@@ -226,6 +226,27 @@ MAX_SAFE_REDIRECTS = 5
 MAX_RESPONSE_BYTES = 5 * 1024 * 1024
 
 
+
+_ENTITY_STOP = {
+    "the", "a", "an", "new", "how", "why", "what", "when", "after", "over", "this", "data",
+    "breach", "security", "cyber", "ai", "el", "la", "los", "las", "un", "una", "nuevo",
+    "nueva", "según", "tras", "cómo", "por", "qué", "eeuu", "ee", "uu",
+}
+
+
+def _title_entities(title: str) -> set:
+    """Nombres propios, siglas y CVE de un título, en minúsculas."""
+    title = str(title or "")
+    out = {m.lower() for m in re.findall(r"CVE-\d{4}-\d+", title)}
+    for i, word in enumerate(re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñ0-9][\w\-\.]*", title)):
+        w = word.strip(".-")
+        if len(w) < 2:
+            continue
+        if w[0].isupper() or any(c.isupper() for c in w[1:]):
+            if w.lower() not in _ENTITY_STOP:
+                out.add(w.lower())
+    return out
+
 class SSRFBlockedError(requests.exceptions.RequestException):
     """Raised when an outbound fetch targets a disallowed scheme or private address.
 
@@ -897,6 +918,13 @@ class StalenessChecker:
 
             overlap = today_terms & history_terms
             if len(overlap) < 4:
+                continue
+
+            # 11 dic: «HashiCorp confirms Terraform cloud breach» se emparejó con la brecha de
+            # Woolworths por palabras genéricas (confirms, breach, data). Además de los 4
+            # términos, el título de hoy y el anterior deben compartir una entidad
+            # (nombre propio, sigla o CVE).
+            if not (_title_entities(item.item.title) & _title_entities(historical.get("title", ""))):
                 continue
 
             overlap_ratio = len(overlap) / max(1, min(len(today_terms), len(history_terms)))

@@ -115,3 +115,53 @@ class Calibracion11DicTest(unittest.TestCase):
         from generators.source_names import display_source
         self.assertEqual(display_source("safedep.io"), "SafeDep")
         self.assertEqual(display_source("www.ofcom.org.uk"), "Ofcom")
+
+
+class Paso5Test(unittest.TestCase):
+    def _nota(self, i, senal="alta", que="Hecho.", cat="news"):
+        from agents import edition_notes as en
+        return en.EditionNote(item_id=i, category=cat, title=f"Título {i}", que_paso=que,
+                              por_que_importa="x", senal=senal, url=f"https://x.example/{i}",
+                              source="X", published="2026-12-11")
+
+    def test_titular_por_cobertura(self):
+        from agents import edition_notes as en
+        from tests.calibracion_4dic_test import _item
+        a, b, c = _item("a", 90, url="https://uno.example/a"), _item("b", 85, url="https://dos.example/b"), \
+            _item("c", 95, url="https://tres.example/c")
+        b.item.metadata = {"medios_distintos": 7}
+        c.item.metadata = {"medios_distintos": 9}
+        ed = en.Edition(titular="Título a", notas=[self._nota("a"), self._nota("b"),
+                                                   self._nota("c", que="Seguimiento del 9 de diciembre: x")])
+        en.choose_headline(ed, {"a": ("news", a), "b": ("news", b), "c": ("news", c)})
+        self.assertEqual(ed.notas[0].item_id, "b")      # el seguimiento no abre
+        self.assertEqual(ed.titular, "Título b")
+
+    def test_zona_gris_sin_copias_ni_solo_titular(self):
+        from agents import coverage_review as cr
+        from tests.calibracion_4dic_test import _item
+        x, y, z = _item("x", 60), _item("y", 60), _item("z", 60, title="Solo titular", content="Solo titular")
+        y.item.metadata = {"copia_de": "x"}
+        self.assertEqual([c.item.id for c in cr.candidatas_zona_gris([x, y, z])], ["x"])
+
+    def test_marcar_grupos(self):
+        from agents import coverage_review as cr
+        from tests.calibracion_4dic_test import _item
+        its = [_item("p", 80, url="https://a.example/1"), _item("q", 60, url="https://b.example/2"),
+               _item("r", 50, url="https://c.example/3")]
+        grupos = cr.marcar_grupos(its, [["q", "p", "r"]])
+        self.assertEqual(grupos[0][0], "p")
+        self.assertEqual(its[1].item.metadata["copia_de"], "p")
+        self.assertEqual(its[0].item.metadata["medios_distintos"], 3)
+
+    def test_rescate_identidad_cve(self):
+        from types import SimpleNamespace
+        from agents.analyzers.news_analyzer import rescue_identity_cves
+        a = SimpleNamespace(id="a", title="December Patch Tuesday report", content="CVE-2026-20961 in Entra Connect lets ...")
+        b = SimpleNamespace(id="b", title="Malware", content="CVE-2026-1 in a router")
+        self.assertEqual([i.id for i in rescue_identity_cves([a, b], [])], ["a"])
+
+    def test_freshness_exige_entidad(self):
+        from agents.staleness_checker import _title_entities
+        self.assertFalse(_title_entities("HashiCorp confirms Terraform cloud breach")
+                         & _title_entities("Woolworths confirms data breach"))
