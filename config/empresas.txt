@@ -51,7 +51,7 @@ GLOBAL | Salesforce (identidad de agentes) | Salesforce ("Agent Identity" OR "ag
 GLOBAL | Nvidia (identidad de GPU) | Nvidia ("Fleet Intelligence" OR "GPU location verification" OR "GPU attestation" OR "chip location verification")
 # 11 dic: fallas de Entra con titular propio (SyncJacking, CVE-2026-20961, se perdió dentro de
 # un informe de Patch Tuesday). Microsoft Entra solo entra vía prensa: esta consulta es de prensa.
-GLOBAL | Fallas de Entra ID (prensa) | ("Entra ID" OR "Entra Connect") (vulnerability OR CVE OR flaw OR exploit)
+GLOBAL | Fallas de Entra ID (prensa) | "Entra Connect" OR "Entra ID" vulnerability OR SyncJacking
 GLOBAL | Laboratorios chinos de IA | (DeepSeek OR Qwen OR Kimi OR Moonshot OR Zhipu OR Doubao OR Manus) (agent OR "data leak" OR security OR identity)
 
 # ===== Plataformas de agentes =====
