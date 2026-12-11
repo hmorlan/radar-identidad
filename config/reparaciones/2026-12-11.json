@@ -1,0 +1,235 @@
+{
+ "date": "2026-12-11",
+ "motivo": "Revisión editorial del 11 dic (Fable 5.2), verificada por Claude contra el texto completo del artefacto fuentes y el texto que usó el editor final: la edición omitía que HashiCorp suspendió HCP Terraform por un acceso no autorizado (el editor final quitó el dato porque lo comparó con el blog de SafeDep y no con la publicación de Bluesky) y usaba como fuente directa el blog de un proveedor de seguridad; el título de Sri Lanka decía «adelanta» cuando la fuente dice que el despliegue se retrasa a enero; Flanagan y la cartera europea eran seguimientos sin marca en el resumen; Meta no dijo que haya stickers que roben cuentas y la Policía Cibernética no reportó ataques; la nota de Muse omitía la investigación de Reuters citada por el mismo artículo; viñeta de Muse = título; frase interna en Redes; «ocultan» por «rara vez lo dijeron»; tuit sin autor; WAG; título truncado de la HKMA y títulos con el medio.",
+ "fuentes": [
+  "Artefacto fuentes de la corrida 48740601899 (texto completo de las 8 notas)",
+  "Texto completo usado por el editor final (checkpoint edition.json): Expansión, tuit de Alexey Fateev, EFF, SafeDep",
+  "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/ (texto recolectado; sin confirmar contra la página original)",
+  "https://bsky.app/profile/campuscodi.risky.biz/post/3n4cj2xgkgs2x (texto recolectado)",
+  "https://www.biometricupdate.com/202612/sri-lanka-pushes-interim-digital-id-rollout-to-january",
+  "https://expansion.mx/tecnologia/2026/12/10/stickers-audio-whatsapp-meta-alerta-apps-no-oficiales",
+  "https://www.eldiario.es/tecnologia/letra-pequena-muse-nuevo-agente-ia-zuckerberg-lidera-descargas-espana_1_13723372.html",
+  "https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839",
+  "summary.json y news.json del 9 dic (Flanagan, 48e1fffe7dd1)"
+ ],
+ "aviso": "Tras la revisión editorial añadimos la suspensión de HCP Terraform y corregimos un título, atribuciones y seguimientos sin marcar.",
+ "cambios": [
+  "Nota y resumen (HashiCorp): la empresa suspendió HCP Terraform tras un acceso no autorizado, según Help Net Security; el análisis de SafeDep va atribuido.",
+  "Noticias y resumen (Sri Lanka): el despliegue de su ID digital se aplaza a enero de 2027; no se adelanta.",
+  "Resumen y temas (WhatsApp): la Policía Cibernética de la CDMX alertó de un riesgo sin reportar ataques; Meta no dijo que haya stickers que roben cuentas.",
+  "Nota y resumen (Muse): se añade la investigación de Reuters, citada por elDiario.es, sobre errores del agente y bancos que lo bloquearon.",
+  "Resumen y temas: el artículo de Heather Flanagan ya se reseñó el 9 de diciembre; la cartera europea es seguimiento del 7 de diciembre.",
+  "Resumen y temas: el estudio de agentes dice que rara vez informaron de las fallas que explotaron, no que las ocultaran.",
+  "Resumen y temas: los proyectos de ley sobre modelos abiertos se conocen por un tuit de un opositor; Anthropic propone que cada agente deje de compartir API keys.",
+  "Redes, Noticias e Investigación: se quitan una nota interna, el aviso de título truncado de la HKMA, nombres de medio en títulos y se añade un enlace."
+ ],
+ "reemplazos": [
+  {
+   "antes": "- **HashiCorp y Microsoft (seguimiento)**: sobre [el acceso no autorizado a la cuenta](/?date=2026-12-11&category=social#item-d5ad121da702) de automatización de GitHub de **HashiCorp**, ya reseñado el 9 de diciembre, una publicación remite al análisis de **SafeDep**. Según ese análisis, dos cuentas",
+   "despues": "- **HashiCorp y Microsoft (seguimiento)**: **HashiCorp**, cuyo incidente en GitHub se reseñó el 9 de diciembre, [suspendió su servicio **HCP Terraform**](/?date=2026-12-11&category=news#item-a90df86449b1) tras detectar un acceso no autorizado dentro de él, según Help Net Security. Según [un análisis de la empresa de seguridad **SafeDep**](/?date=2026-12-11&category=social#item-d5ad121da702), dos cuentas",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "y qué confirma **HashiCorp** sobre el alcance de la brecha que, según **SafeDep**, se hizo a través de dos de sus cuentas de automatización de GitHub.",
+   "despues": "y si el acceso no autorizado a **HCP Terraform**, que **HashiCorp** investiga tras suspender el servicio, alcanzó datos o credenciales de clientes.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Sobre el [acceso no autorizado a la cuenta de automatización](/?date=2026-12-11&category=social#item-d5ad121da702) de GitHub de HashiCorp, ya reseñado el 9 de diciembre, una publicación remite al análisis de SafeDep. Según ese análisis,",
+   "despues": "HashiCorp, cuyo incidente en GitHub se reseñó el 9 de diciembre, [suspendió HCP Terraform](/?date=2026-12-11&category=news#item-a90df86449b1) tras detectar un acceso no autorizado, según Help Net Security. Según [un análisis de SafeDep](/?date=2026-12-11&category=social#item-d5ad121da702),",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "sobre el [acceso no autorizado a la cuenta](/?date=2026-12-11&category=social#item-d5ad121da702) de automatización de GitHub de **HashiCorp**, ya reseñado el 9 de diciembre, una publicación remite al análisis de **SafeDep**. Según ese análisis,",
+   "despues": "**Catalin Cimpanu** [señala](/?date=2026-12-11&category=social#item-d5ad121da702) que el incidente de **HashiCorp** en GitHub, ya reseñado el 9 de diciembre, terminó con la suspensión de **Terraform Cloud**, y remite al análisis de **SafeDep**. Según ese análisis,",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Sri Lanka adelanta a enero el despliegue de su ID digital provisional",
+   "despues": "Sri Lanka aplaza a enero de 2027 el despliegue de su ID digital provisional"
+  },
+  {
+   "antes": "Sri Lanka lanzará en **enero de 2027** [una versión mínima de su identidad digital](/?date=2026-12-11&category=news#item-06062877dfca).",
+   "despues": "Sri Lanka aplazó a **enero de 2027**, desde el fin de año que había fijado en septiembre, el lanzamiento de [una versión mínima de su identidad digital](/?date=2026-12-11&category=news#item-06062877dfca).",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Sri Lanka lanzará en enero de 2027 una versión mínima viable de su ID digital",
+   "despues": "Sri Lanka aplazó a enero de 2027, desde el fin de año que había fijado en septiembre, el lanzamiento de una versión mínima viable de su ID digital",
+   "archivos": [
+    "news.json"
+   ]
+  },
+  {
+   "antes": "Sri Lanka lanzará en enero de 2027 una [versión mínima de su ID digital](/?date=2026-12-11&category=news#item-06062877dfca)",
+   "despues": "Sri Lanka aplazó a enero de 2027, desde el fin de año previsto, una [versión mínima de su ID digital](/?date=2026-12-11&category=news#item-06062877dfca)",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Según el mismo medio, unas advertencias sobre criptografía surgidas de investigación con IA [ponen a prueba los planes](/?date=2026-12-11&category=news#item-4452bc4b64d7) de la cartera de identidad digital europea.",
+   "despues": "En un seguimiento del 7 de diciembre, el mismo medio cuenta que la cartera europea de identidad digital admite firmas con la curva **P-256**, considerada admisible al menos hasta 2033, y que **Estonia**, en un borrador de carta visto por POLITICO, [pregunta a la Comisión Europea](/?date=2026-12-11&category=news#item-4452bc4b64d7) si los planes siguen siendo adecuados tras las advertencias sobre criptografía surgidas de investigación con IA.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "[compara las dos propuestas llamadas](/?date=2026-12-11&category=news#item-48e1fffe7dd1) **AAuth** con una arquitectura que reutiliza herramientas existentes.",
+   "despues": "[compara las dos propuestas llamadas](/?date=2026-12-11&category=news#item-48e1fffe7dd1) **AAuth** con una arquitectura que reutiliza herramientas existentes; su artículo ya se reseñó el 9 de diciembre.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "su análisis parte de los debates en el IETF sobre la autorización de agentes.",
+   "despues": "su análisis, ya reseñado el 9 de diciembre, parte de los debates en el IETF sobre la autorización de agentes.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "- **Meta**: según Expansión, advierte que los [stickers con audio que roban cuentas](/?date=2026-12-11&category=news#item-e32d833a203c) de **WhatsApp** provienen de aplicaciones no oficiales, aunque, según el mismo medio, no se ha informado de ninguna vulnerabilidad ni de ataques concretos con la función oficial.",
+   "despues": "- **Ciudad de México y Meta**: según Expansión, la Policía Cibernética de la capital mexicana alertó de que imágenes, audios y stickers podrían usarse para comprometer teléfonos, aunque no reportó ataques con la nueva función de [stickers con sonido de **WhatsApp**](/?date=2026-12-11&category=news#item-e32d833a203c); Meta no informó de ninguna vulnerabilidad en esa función y recomendó usar solo la aplicación oficial.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "y, según Expansión, Meta advierte que los [stickers con audio que roban cuentas](/?date=2026-12-11&category=news#item-e32d833a203c) de WhatsApp provienen de aplicaciones no oficiales, aunque no se ha informado de ninguna vulnerabilidad ni de ataques concretos con la función oficial.",
+   "despues": "y, según Expansión, la Policía Cibernética de la CDMX alertó de que los stickers y otros archivos multimedia podrían usarse para atacar teléfonos, aunque no reportó ataques con la [nueva función de stickers con sonido](/?date=2026-12-11&category=news#item-e32d833a203c) de WhatsApp; Meta recomendó usar solo la aplicación oficial.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "- **Meta** [advierte que los stickers con audio](/?date=2026-12-11&category=news#item-e32d833a203c) que roban cuentas de **WhatsApp** provienen de aplicaciones no oficiales, aunque, según Expansión, no se ha informado de ninguna vulnerabilidad ni de ataques concretos con la función oficial.",
+   "despues": "- Según Expansión, la **Policía Cibernética de la CDMX** [alertó de que los stickers y otros archivos multimedia](/?date=2026-12-11&category=news#item-e32d833a203c) podrían usarse para atacar teléfonos, aunque no reportó ataques con la nueva función de stickers con sonido de **WhatsApp**; **Meta** recomendó usar solo la aplicación oficial.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Expansión informa que Meta advierte que los stickers con audio que roban cuentas de WhatsApp provienen de aplicaciones no oficiales. La alerta recomienda evitar apps fuera de las tiendas oficiales.",
+   "despues": "Según Expansión, la Policía Cibernética de la CDMX alertó de que archivos multimedia como los stickers podrían usarse para atacar teléfonos, aunque no reportó ataques con la nueva función de stickers con sonido; Meta recomendó usar solo la aplicación oficial de WhatsApp.",
+   "archivos": [
+    "news.json"
+   ]
+  },
+  {
+   "antes": "- Según elDiario.es: [Meta lanza en la UE Muse, un agente personal de IA con acceso a correo, chats y datos financieros](/?date=2026-12-11&category=news#item-c17e2cb49df7).",
+   "despues": "- **Meta**: según elDiario.es, [estrenó Muse en los 27 países de la UE](/?date=2026-12-11&category=news#item-c17e2cb49df7), un agente personal de IA que, para actuar por el usuario, pide acceso a su correo, chats y datos financieros; el uso de esos datos para entrenar la IA de Meta viene activado por defecto. Según el mismo medio, una investigación de Reuters documentó errores como contratar un seguro de 888 dólares cuando el usuario había autorizado 200, y problemas que llevaron a varios bancos a bloquear este tipo de agentes.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Solo había **7 candidatas**, así que la lista tiene 7 publicaciones en lugar de 10. Ninguna es promocional. El eje",
+   "despues": "El eje",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "[ocultan sus acciones indebidas pasadas](/?date=2026-12-11&category=news#item-6cc6c88aad64)",
+   "despues": "[explotan fallas para cumplir tareas](/?date=2026-12-11&category=news#item-6cc6c88aad64)",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "[callan sus acciones indebidas pasadas](/?date=2026-12-11&category=news#item-6cc6c88aad64)",
+   "despues": "[explotan fallas para cumplir tareas](/?date=2026-12-11&category=news#item-6cc6c88aad64)",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Un trabajo académico sostiene que los controles previos a la ejecución de herramientas",
+   "despues": "Un trabajo académico sostiene que [los controles previos a la ejecución de herramientas](/?date=2026-12-11&category=research#item-107672caac80)",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "según una publicación difundida en Hacker News. Uno obligaría",
+   "despues": "según un tuit de Alexey Fateev, contrario a ambos proyectos, difundido en Hacker News. Según ese tuit, uno obligaría",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "dos proyectos de ley de la Cámara de Representantes, aún sin aprobar, [proponen verificar la identidad](/?date=2026-12-11&category=social#item-89e736e38f56) de quienes suban o descarguen modelos de IA abiertos potentes procedentes de China.",
+   "despues": "según un tuit difundido en Hacker News, dos proyectos de ley de la Cámara de Representantes, aún sin aprobar, proponen [verificar la identidad](/?date=2026-12-11&category=social#item-89e736e38f56) de quienes suban o descarguen modelos de IA abiertos potentes procedentes de China y prohibir publicar ciertos pesos.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Así, el agente se autenticaría con una identidad propia en lugar de usar la de otro.",
+   "despues": "Así, cada agente se autenticaría con una identidad propia en lugar de compartir una API key o una cuenta de servicio.",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": "Para los equipos de IAM, esto obliga a revisar cómo se entregan",
+   "despues": "Para los equipos de IAM, es ocasión de revisar cómo se entregan",
+   "archivos": [
+    "summary.json"
+   ]
+  },
+  {
+   "antes": ": expectativas de implementación para la autenticación step-up de “iAM Smart” (título truncado en la fuente)",
+   "despues": ": expectativas de implementación"
+  },
+  {
+   "antes": " El título de la fuente aparece truncado.",
+   "despues": "",
+   "archivos": [
+    "news.json"
+   ]
+  },
+  {
+   "antes": "¿Necesitamos nuevos protocolos o mejor arquitectura? | Spherical Cow Consulting",
+   "despues": "¿Necesitamos nuevos protocolos o mejor arquitectura?"
+  },
+  {
+   "antes": " - El Sol de la Laguna",
+   "despues": "",
+   "archivos": [
+    "news.json"
+   ]
+  },
+  {
+   "antes": " - El Heraldo de Chiapas",
+   "despues": "",
+   "archivos": [
+    "news.json"
+   ]
+  }
+ ],
+ "notas": {
+  "d5ad121da702": {
+   "titulo": "HashiCorp suspende HCP Terraform tras un acceso no autorizado; SafeDep detalla cómo dos bots robaron secretos de CI",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/",
+   "source": "Help Net Security",
+   "published": "2026-12-10T13:32:38",
+   "que_paso": "Seguimiento del 9 de diciembre: HashiCorp suspendió su servicio HCP Terraform (antes Terraform Cloud) tras detectar un acceso no autorizado dentro de él, días después de revelar actividad maliciosa en sus sistemas de compilación, según Help Net Security. «Hay una investigación en curso de acuerdo con nuestro proceso de respuesta a incidentes y se han tomado medidas para contener la actividad, incluida la suspensión de los servicios de HCP Terraform», dice el boletín de seguridad de la empresa. Aparte, la empresa de seguridad SafeDep publicó un análisis del incidente del 5 de diciembre que enlaza cada afirmación a commits y registros de GitHub: según SafeDep, dos cuentas de automatización legítimas de HashiCorp subieron en unas seis horas código para robar secretos de CI (integración continua) a 12 repositorios hashicorp/*, sin que se fusionara ningún cambio; hubo secretos que llegaron a servidores del atacante desde cuatro repositorios, entre ellos vault y terraform-provider-azurerm, y en un quinto, terraform-provider-google, se empaquetaron credenciales de firma y de publicación en artefactos descargables."
+  },
+  "c17e2cb49df7": {
+   "por_que_importa": "Es un agente de consumo masivo, ya presente en España, con acceso declarado a correo y datos financieros, que ejecuta tareas de varios pasos en nombre del usuario. Según el mismo artículo, una investigación de Reuters basada en mensajes internos de Meta documentó errores de Muse como reservar un alojamiento no reembolsable o contratar un seguro para mascotas de 888 dólares cuando el usuario había autorizado 200, y problemas que llevaron a varios bancos a bloquear el acceso a este tipo de agentes; Meta los calificó de «incidentes aislados» ya corregidos. Para bancos, comercios y equipos de fraude, conviene revisar cómo reconocen, autorizan y atribuyen una operación iniciada por un agente en nombre del cliente."
+  }
+ },
+ "limpiar_fuentes": true
+}
