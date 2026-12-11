@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import sys
 import time
 import urllib.request
@@ -140,6 +141,10 @@ def check_feed(url: str):
     if status != 200:
         return status, 0, None, err or "HTTP error"
     n, newest = newest_feed_date(body)
+    if not n and re.search(rb"<(feed|rss|rdf:RDF)\b", body[:2000] if isinstance(body, bytes) else body[:2000].encode()):
+        # 11 dic: el feed de SCIM del datatracker es un Atom válido, pero vacío cuando
+        # el grupo no tiene cambios de borradores. Eso es inactividad, no una caída.
+        return status, 0, None, ""
     return status, n, newest, "" if n else "no parece un feed RSS/Atom"
 
 
@@ -167,7 +172,7 @@ def verdict_for(status, n, newest, err, now, days) -> str:
     if err or status != 200:
         return FAIL
     if newest is None:
-        return NO_DATES
+        return INACTIVE if n == 0 else NO_DATES
     if (now - newest).days > days:
         return INACTIVE
     return OK

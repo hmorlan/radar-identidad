@@ -83,3 +83,35 @@ class ModoFusionadoTest(unittest.TestCase):
         with self.assertLogs("agents.edition_notes", level="WARNING") as cm:
             self.assertEqual(en.parse_coherence(resp, {"executive_summary": texto}), [])
         self.assertIn("item-aaa", "\n".join(cm.output))
+
+
+class Calibracion11DicTest(unittest.TestCase):
+    def test_titulo_invertido(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "summary.json").write_text(json.dumps({"executive_summary": "", "edition": {"notas": []}}), encoding="utf-8")
+        (d / "news.json").write_text(json.dumps({"items": [{
+            "id": "x1", "title": "Sri Lanka adelanta a enero el despliegue de su ID digital",
+            "title_original": "Sri Lanka pushes interim digital ID rollout to January",
+            "content": "moving back from the year-end target"}]}), encoding="utf-8")
+        self.assertIn("titulo_invertido", [h["tipo"] for h in lint(d)])
+
+    def test_frases_internas_11dic(self):
+        t = "Hilo de Flanagan. Solo había 7 candidatas y por eso hay seis."
+        self.assertNotIn("candidatas", _quitar_frases_internas(t))
+
+    def test_feed_vacio_no_es_falla(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cf", "scripts/check_feeds.py")
+        cf = importlib.util.module_from_spec(spec)
+        import sys; sys.modules["cf"] = cf
+        spec.loader.exec_module(cf)
+        from datetime import datetime, timezone
+        cf.fetch = lambda url, *a: (200, b'<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><title>x</title></feed>', "")
+        status, n, newest, err = cf.check_feed("https://example.org/feed")
+        self.assertEqual(err, "")
+        self.assertEqual(cf.verdict_for(status, n, newest, err, datetime.now(timezone.utc), 60), cf.INACTIVE)
+
+    def test_nombres_de_fuente(self):
+        from generators.source_names import display_source
+        self.assertEqual(display_source("safedep.io"), "SafeDep")
+        self.assertEqual(display_source("www.ofcom.org.uk"), "Ofcom")

@@ -46,7 +46,12 @@ GLOBAL | Google (agentes y pagos) | "Agent Payments Protocol" OR "Project Marine
 GLOBAL | Salesforce (identidad de agentes) | Salesforce ("Agent Identity" OR "agent registration" OR "external agents" OR Agentforce identity)
 # 7 dic: identidad y ubicación del hardware de IA y verificación de quien renta cómputo
 # (Fleet Intelligence, 30 nov). Nvidia entra como sujeto («según Nvidia»), no como fuente.
-GLOBAL | Nvidia (identidad de GPU y control de exportación) | Nvidia ("Fleet Intelligence" OR "location verification" OR attestation OR "know your customer" OR "export controls" OR Megaspeed)
+# 11 dic: se acota. Con «export controls» y «Megaspeed» traía el caso de contrabando (DOJ),
+# que no pasa la regla de entrada.
+GLOBAL | Nvidia (identidad de GPU) | Nvidia ("Fleet Intelligence" OR "GPU location verification" OR "GPU attestation" OR "chip location verification")
+# 11 dic: fallas de Entra con titular propio (SyncJacking, CVE-2026-20961, se perdió dentro de
+# un informe de Patch Tuesday). Microsoft Entra solo entra vía prensa: esta consulta es de prensa.
+GLOBAL | Fallas de Entra ID (prensa) | ("Entra ID" OR "Entra Connect") (vulnerability OR CVE OR flaw OR exploit)
 GLOBAL | Laboratorios chinos de IA | (DeepSeek OR Qwen OR Kimi OR Moonshot OR Zhipu OR Doubao OR Manus) (agent OR "data leak" OR security OR identity)
 
 # ===== Plataformas de agentes =====

@@ -69,7 +69,7 @@ def _apply_code(line: str) -> str:
 # disponible solo contiene el título.»), que el lector veía en Noticias.
 _FRASE_INTERNA_RE = re.compile(
     r"\s*[^.!?]*\b(?:el texto disponible|solo contiene el t[ií]tulo|el texto recolectado|"
-    r"no se dispone del texto|la entrada solo incluye|por eso queda al final|m[aá]s divulgativa que informativa)[^.!?]*[.!?]?", re.IGNORECASE)
+    r"no se dispone del texto|la entrada solo incluye|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \d+ candidatas|en lugar de 10\b|t[ií]tulo truncado en la fuente)[^.!?]*[.!?]?", re.IGNORECASE)
 
 
 def _quitar_frases_internas(texto: str) -> str:

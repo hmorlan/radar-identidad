@@ -34,7 +34,7 @@ INGLES = re.compile(r"\b(yesterday|as first reported|also flagged|following yest
 INTERNOS = re.compile(r"(la etiqueta (de la fuente|del origen)|conviene verificar la jurisdicci|este ciclo|"
                       r"solo tiene \*{0,2}\w+\*{0,2} candidatos|se descartaron|indicada en el t[ií]tulo|queda detr[aá]s de|"
                       r"el texto disponible solo contiene|empresa observada;|no guarda relaci[oó]n con el radar|"
-                      r"\bnota sobre [A-ZÁÉÍÓÚ][^:]{2,60} \(empresa|por eso queda al final|m[aá]s divulgativa que informativa)", re.I)
+                      r"\bnota sobre [A-ZÁÉÍÓÚ][^:]{2,60} \(empresa|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \d+ candidatas|t[ií]tulo truncado en la fuente)", re.I)
 TITULO_SUFIJO = re.compile(r"(\s[-–|•]\s[A-ZÁÉÍÓÚ][\w .-]{1,30}$|\(\d{1,2}:\d{2}\s*h\)\s*$)")
 ENLACE = re.compile(r"/\?date=([0-9-]{10})&(?:amp;)?category=(\w+)#item-([0-9a-fA-F]+)")
 FUENTE_CRUDA = re.compile(r"(^page \d+\s*[-–|]|\s-\s*articles$|^www\.|^[a-z0-9-]+(\.[a-z0-9-]+)+$|\.(mx|com|org|net)$|[.:;,]$|\brss\b|\bfeed\b|^stories by .+ on medium$)", re.I)
@@ -80,6 +80,12 @@ def _raices(texto: str) -> set:
     return {w[:5] for w in re.findall(r"[a-z0-9]{4,}", t) if w not in _VACIAS}
 
 
+_ATRAS_EN = re.compile(r"\b(pushes|pushed|delays?|delayed|postpones?|postponed|moves? back|moving back|pushed back)\b", re.I)
+_ADELANTE_EN = re.compile(r"\b(brings? forward|brought forward|accelerates?|accelerated|moves? up|ahead of schedule)\b", re.I)
+_ADELANTE_ES = re.compile(r"\b(adelanta|adelantó|acelera|aceleró|anticipa|anticipó)\b", re.I)
+_ATRAS_ES = re.compile(r"\b(aplaza|aplazó|retrasa|retrasó|pospone|pospuso|demora)\b", re.I)
+
+
 def lint(day_dir: Path) -> List[Dict[str, str]]:
     found: List[Dict[str, str]] = []
 
@@ -92,6 +98,19 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
         f = day_dir / f"{cat}.json"
         if f.exists():
             docs[f"{cat}.json"] = json.loads(f.read_text(encoding="utf-8"))
+
+    # 11 dic: el título traducido de Sri Lanka decía «adelanta» y la fuente «pushes …
+    # to January / moving back». Aviso (no bloquea) cuando el título en español y el
+    # original apuntan en direcciones opuestas.
+    for cat in CATEGORIAS:
+        for i, it in enumerate((docs.get(f"{cat}.json") or {}).get("items") or []):
+            es = str(it.get("title") or "")
+            en = f'{it.get("title_original") or ""} {str(it.get("content") or "")[:300]}'
+            atras = _ATRAS_EN.search(en) and _ADELANTE_ES.search(es)
+            adelante = _ADELANTE_EN.search(en) and _ATRAS_ES.search(es)
+            if atras or adelante:
+                add("titulo_invertido", f"{cat}.json:items[{i}].title",
+                    f"{es} · original: {it.get('title_original') or ''}")
 
     for name, doc in docs.items():
         for path, value in _texts(doc):

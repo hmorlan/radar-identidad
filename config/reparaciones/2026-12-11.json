@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "motivo": "Revisión editorial del 11 dic (Fable 5.2), verificada por Claude contra el texto completo del artefacto fuentes y el texto que usó el editor final: la edición omitía que HashiCorp suspendió HCP Terraform por un acceso no autorizado (el editor final quitó el dato porque lo comparó con el blog de SafeDep y no con la publicación de Bluesky) y usaba como fuente directa el blog de un proveedor de seguridad; el título de Sri Lanka decía «adelanta» cuando la fuente dice que el despliegue se retrasa a enero; Flanagan y la cartera europea eran seguimientos sin marca en el resumen; Meta no dijo que haya stickers que roben cuentas y la Policía Cibernética no reportó ataques; la nota de Muse omitía la investigación de Reuters citada por el mismo artículo; viñeta de Muse = título; frase interna en Redes; «ocultan» por «rara vez lo dijeron»; tuit sin autor; WAG; título truncado de la HKMA y títulos con el medio.",
+ "motivo": "Revisión editorial del 11 dic (Fable 5.2), verificada por Claude contra el texto completo del artefacto fuentes y el texto que usó el editor final: la edición omitía que HashiCorp suspendió HCP Terraform por un acceso no autorizado (el editor final quitó el dato porque lo comparó con el blog de SafeDep y no con la publicación de Bluesky) y usaba como fuente directa el blog de un proveedor de seguridad; el título de Sri Lanka decía «adelanta» cuando la fuente dice que el despliegue se retrasa a enero; Flanagan y la cartera europea eran seguimientos sin marca en el resumen; Meta no dijo que haya stickers que roben cuentas y la Policía Cibernética no reportó ataques; la nota de Muse omitía la investigación de Reuters citada por el mismo artículo; viñeta de Muse = título; frase interna en Redes; «ocultan» por «rara vez lo dijeron»; tuit sin autor; WAG; título truncado de la HKMA y títulos con el medio. Hiram pidió además la viñeta de seguimiento de Texas y Maryland (BleepingComputer, 10 dic; texto recolectado: confirmación de TWC, investigación penal del Departamento del Trabajo, al menos 17 estados).",
  "fuentes": [
   "Artefacto fuentes de la corrida 48740601899 (texto completo de las 8 notas)",
   "Texto completo usado por el editor final (checkpoint edition.json): Expansión, tuit de Alexey Fateev, EFF, SafeDep",
@@ -21,7 +21,8 @@
   "Resumen y temas: el artículo de Heather Flanagan ya se reseñó el 9 de diciembre; la cartera europea es seguimiento del 7 de diciembre.",
   "Resumen y temas: el estudio de agentes dice que rara vez informaron de las fallas que explotaron, no que las ocultaran.",
   "Resumen y temas: los proyectos de ley sobre modelos abiertos se conocen por un tuit de un opositor; Anthropic propone que cada agente deje de compartir API keys.",
-  "Redes, Noticias e Investigación: se quitan una nota interna, el aviso de título truncado de la HKMA, nombres de medio en títulos y se añade un enlace."
+  "Redes, Noticias e Investigación: se quitan una nota interna, el aviso de título truncado de la HKMA, nombres de medio en títulos y se añade un enlace.",
+  "Resumen: seguimiento de los portales de desempleo; Texas y Maryland confirmaron incidentes y hay una investigación penal federal."
  ],
  "reemplazos": [
   {
@@ -217,6 +218,10 @@
    "archivos": [
     "news.json"
    ]
+  },
+  {
+   "antes": "tras un ataque de ingeniería social.\n\n#### Regulación, Latinoamérica y España",
+   "despues": "tras un ataque de ingeniería social. **Seguimiento del 9 de diciembre:** según BleepingComputer, **Texas** y **Maryland** [confirmaron incidentes cibernéticos](/?date=2026-12-11&category=news#item-4a8bff61ee9a) mientras sus portales de desempleo siguen fuera de línea; el Departamento del Trabajo de EE. UU. abrió una investigación penal porque los ataques alcanzan al menos 17 estados.\n\n#### Regulación, Latinoamérica y España"
   }
  ],
  "notas": {

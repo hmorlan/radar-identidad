@@ -42,6 +42,9 @@ HOSTS = {
     "arstechnica.com": "Ars Technica", "theverge.com": "The Verge", "404media.co": "404 Media",
     "csoonline.com": "CSO Online", "securityweek.com": "SecurityWeek",
     "biometricupdate.com": "Biometric Update", "helpnetsecurity.com": "Help Net Security",
+    # 11 dic: nombres crudos que marcó el lint.
+    "safedep.io": "SafeDep", "vanguardia.com.mx": "Vanguardia", "ofcom.org.uk": "Ofcom",
+    "jetstream.blog": "Jetstream",
     "infosecurity-magazine.com": "Infosecurity Magazine", "reuters.com": "Reuters",
     "bloomberg.com": "Bloomberg", "nytimes.com": "The New York Times",
     "washingtonpost.com": "The Washington Post", "theguardian.com": "The Guardian",
