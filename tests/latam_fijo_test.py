@@ -62,6 +62,20 @@ class ReservaTest(unittest.TestCase):
         self.assertIn("mx", ids)
 
 
+class OpcionesTest(unittest.TestCase):
+    def test_hasta_tres_opciones_y_el_redactor_elige(self):
+        cands = [("news", _a(f"mx{i}", 90 - i, country="MX")) for i in range(5)]
+        self.assertEqual([a.item.id for a in en.latam_reserves(cands)], ["mx0", "mx1", "mx2"])
+        notas = [_nota("a1", "alta")]
+        by_id = {"a1": ("news", _a("a1", 80)), **{a.item.id: ("news", a) for _, a in cands}}
+        ed = en.Edition(notas=notas)
+        self.assertTrue(en.apply_latam_slot(ed, json.dumps({"notas": [], "nota_reserva": _raw("mx2")}),
+                                            ["mx0", "mx1", "mx2"], by_id, 8))
+        ed = en.Edition(notas=[_nota("a1", "alta")])
+        self.assertFalse(en.apply_latam_slot(ed, json.dumps({"notas": [], "nota_reserva": _raw("mx4")}),
+                                             ["mx0", "mx1", "mx2"], by_id, 8))
+
+
 class LugarFijoTest(unittest.TestCase):
     def _by_id(self, notas, extra=()):
         d = {n.item_id: ("news", _a(n.item_id, 80 if n.senal == "alta" else 60)) for n in notas}

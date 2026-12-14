@@ -149,12 +149,25 @@ def _es_latinoamerica(a: AnalyzedItem) -> bool:
                              "source": display_source(item.source or "", item.url or "")})
 
 
+LATAM_OPCIONES = 3
+
+
+def latam_reserves(candidates: Iterable[Tuple[str, AnalyzedItem]],
+                   min_score: float = LATAM_MIN_SCORE, n: int = LATAM_OPCIONES) -> List[AnalyzedItem]:
+    """Las mejores entradas de Latinoamérica (hasta ``n``) que llegan a ``min_score``.
+    El redactor elige entre ellas: en el replay del 11 dic el puntaje más alto era una
+    alerta de consumo (stickers de WhatsApp, 84) y la de más peso, las reglas de Open
+    Banking de la CNBV (74)."""
+    region = [a for cat, a in candidates
+              if cat != "research" and (a.importance_score or 0) >= min_score and _es_latinoamerica(a)]
+    return sorted(region, key=lambda a: -(a.importance_score or 0))[:n]
+
+
 def latam_reserve(candidates: Iterable[Tuple[str, AnalyzedItem]],
                   min_score: float = LATAM_MIN_SCORE) -> Optional[AnalyzedItem]:
     """La mejor entrada de Latinoamérica entre los candidatos, si llega a ``min_score``."""
-    region = [a for cat, a in candidates
-              if cat != "research" and (a.importance_score or 0) >= min_score and _es_latinoamerica(a)]
-    return max(region, key=lambda a: a.importance_score or 0) if region else None
+    opciones = latam_reserves(candidates, min_score, 1)
+    return opciones[0] if opciones else None
 
 
 def collect_candidates(
@@ -496,7 +509,7 @@ def _nota_es_latinoamerica(n: EditionNote, by_id: Dict[str, Tuple[str, AnalyzedI
     return is_latinoamerica({"url": n.url, "source": n.source, "title": n.title, "que_paso": n.que_paso})
 
 
-def apply_latam_slot(edition: Edition, content: str, reserva_id: str,
+def apply_latam_slot(edition: Edition, content: str, reserva_id: Any,
                      by_id: Dict[str, Tuple[str, AnalyzedItem]], max_notes: int) -> bool:
     """Mete la nota de reserva de Latinoamérica si ninguna nota es de la región.
     Devuelve True si cambió la edición."""
@@ -507,8 +520,9 @@ def apply_latam_slot(edition: Edition, content: str, reserva_id: str,
         raw = _parse(content, ("notas",)).get("nota_reserva")
     except Exception:  # noqa: BLE001
         raw = None
+    permitidos = {reserva_id} if isinstance(reserva_id, str) else set(reserva_id)
     nota = _build_note(raw, by_id)
-    if nota is None or nota.item_id != reserva_id:
+    if nota is None or nota.item_id not in permitidos:
         logger.warning("Lugar de Latinoamérica: el redactor no devolvió una nota_reserva válida para %s", reserva_id)
         return False
     if len(edition.notas) < max_notes:
@@ -1038,16 +1052,19 @@ async def build_edition(
     if not notes_prompt:
         return Edition(degradations=["notas: falta orchestration.edition_notes en prompts.yaml"])
 
-    reserva = latam_reserve(candidates) if latam_fijo() else None
+    reservas = latam_reserves(candidates) if latam_fijo() else []
     task_line = ("Escribe las notas de la edición a partir de los candidatos cercados, "
                  "según tus instrucciones de sistema.")
-    if reserva is not None:
-        logger.info("Lugar de Latinoamérica: reserva %s (%.0f) %r", reserva.item.id,
-                    reserva.importance_score or 0, (reserva.item.title or "")[:90])
+    if reservas:
+        ids = ", ".join(a.item.id for a in reservas)
+        logger.info("Lugar de Latinoamérica: opciones %s", "; ".join(
+            f"{a.item.id} ({a.importance_score or 0:.0f}) {(a.item.title or '')[:70]!r}" for a in reservas))
         task_line += (f" Además, en la clave \"nota_reserva\" del mismo JSON, escribe con el mismo formato "
                       f"(un objeto con id, titulo, que_paso, por_que_importa, pregunta_de_fondo y senal) la nota "
-                      f"del candidato {reserva.item.id}, de Latinoamérica, aunque no lo elijas entre tus notas; "
-                      f"no lo repitas en \"notas\" si ya lo elegiste. El código decide si entra.")
+                      f"de UNO de estos candidatos de Latinoamérica: {ids}. Elige el que mejor pase la regla de "
+                      f"entrada para un lector profesional (una regulación, un estándar, un incidente con "
+                      f"ángulo de identidad pesa más que una alerta de consumo), aunque no lo elijas entre tus "
+                      f"notas; no lo repitas en \"notas\". El código decide si entra.")
     nonce = new_fence_nonce()
     try:
         with attempt_timeout(_edition_timeout()):
@@ -1061,8 +1078,8 @@ async def build_edition(
                 full_output_budget=True,
             )
         edition = parse_notes(response.content, by_id, max_notes)
-        if reserva is not None and edition.notas:
-            apply_latam_slot(edition, response.content, reserva.item.id, by_id, max_notes)
+        if reservas and edition.notas:
+            apply_latam_slot(edition, response.content, [a.item.id for a in reservas], by_id, max_notes)
     except Exception as e:  # noqa: BLE001
         logger.error("Notas de la edición fallaron: %s", e)
         return Edition(degradations=[f"notas: falló la redacción ({type(e).__name__})"])
