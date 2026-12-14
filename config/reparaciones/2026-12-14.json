@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-14",
+  "motivo": "Revisión editorial del 14 dic (Fable 5.2), verificada por Claude contra el texto completo del artefacto fuentes y el texto recolectado: F5 y el registro de líneas celulares eran seguimientos de entradas del 11 y del 9 de diciembre sin marca (la continuidad solo compara contra las 15 primeras entradas y las notas de cada edición); la CURP biométrica para menores es una página que declara el 12 de noviembre (log: «Fecha declarada 2026-11-12») y entró al resumen como hecho del periodo; las notas de GitLab, eDoklady y orjson omitían la respuesta de la empresa, las reservas oficiales y la recomendación de los investigadores; «Lo principal» extendía a todos los registros de PAYCO datos que la fuente limita a algunos; nombres de temas que afirmaban más que su contenido; Ofcom, Avant y HashiCorp sin marca de seguimiento; viñeta = título; «ligado al emisor»; precisión del estudio de firmas; frase interna en una entrada.",
+  "fuentes": [
+    "Artefacto fuentes de la corrida 49239720399 (texto completo de las 8 notas)",
+    "news.json del 11 dic: 228166e5e386 (CSO Online), f0a948a24485 (SecurityWeek), 11e2c0f8723d (American Banker), 6ed82a0d5319 y 69b852fcadd8 (Ofcom)",
+    "news.json del 9 dic: f3e4ac6d0d1b (El Heraldo de México, 108,3 millones de líneas)",
+    "Log de la corrida 49239720399: «Fecha declarada 2026-11-12 anterior a la de la entrada» (merca20.com; sin confirmar la fecha visible)",
+    "https://arxiv.org/abs/2612.18307 (abstract en research.json)",
+    "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html (texto recolectado)",
+    "https://www.scworld.com/brief/data-breach-at-avant-exposes-personal-information-of-11-million-people (texto recolectado)"
+  ],
+  "aviso": "Tras la revisión editorial marcamos seguimientos, añadimos reservas y respuestas que traían las fuentes y retiramos del resumen una nota de noviembre.",
+  "cambios": [
+    "Nota y resumen (F5): es seguimiento del 11 de diciembre; se añade qué aporta (perfil de VDI e instancias expuestas).",
+    "Nota y resumen (líneas celulares en México): es seguimiento del 9 de diciembre; la viñeta ya no repite el título.",
+    "Resumen y temas: se retira la CURP biométrica para niños y adolescentes, una nota del 12 de noviembre fuera del periodo.",
+    "Nota (GitLab): la empresa ya fusionó un texto más suave y otro enlace, aún sin versión publicada ni forma de desactivar el bloque.",
+    "Nota, resumen y temas (eDoklady): las autoridades suponen, sin confirmar, que no se filtraron datos y no han identificado al atacante.",
+    "Nota (orjson): se recoge lo que recomiendan los investigadores: migrar, o usar meteorjson de forma temporal.",
+    "Resumen (PAYCO): los números de registro, documentos y datos KYC estaban en algunos registros, no en todos.",
+    "Resumen y Noticias: Ofcom, Avant y HashiCorp se marcan como seguimiento del 11 de diciembre.",
+    "Temas: tres nombres se ajustan a lo que contienen.",
+    "Investigación y resumen: el estudio de firmas abarca protocolos de seguridad de red y recuperó 410.566 claves; el Intent Token va ligado al cliente, no al emisor.",
+    "Resumen y Noticias: se corrige una atribución de Biometric Update y se quita una frase interna.",
+    "Nota (Microsoft) y resumen (HashiCorp): el título aclara que Microsoft recuerda un retiro ya anunciado, y se agrega que la brecha de HCP Terraform afectó a un subconjunto pequeño de clientes."
+  ],
+  "reemplazos": [
+    {
+      "antes": "de **5,7 millones** de usuarios de la billetera digital **PAYCO** y de **360.000** comercios, entre ellos números de registro de residentes, imágenes de documentos de identidad y registros KYC.",
+      "despues": "de **5,7 millones** de usuarios de la billetera digital **PAYCO** y de **360.000** comercios; algunos registros incluían además números de registro de residentes, imágenes de documentos de identidad y datos KYC.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **F5**: según BleepingComputer, [pidió parchear vulnerabilidades](/?date=2026-12-14&category=news#item-40130a0a4795) explotadas como *zero-days* (fallas que se explotan antes de que exista parche) en **BIG-IP APM**, su componente de gestión de acceso, y también en AI Guardrails y AI Red Team.",
+      "despues": "- **F5 (seguimiento del 11 de diciembre)**: según BleepingComputer, [pidió parchear vulnerabilidades](/?date=2026-12-14&category=news#item-40130a0a4795) explotadas como *zero-days* (fallas que se explotan antes de que exista parche) en **BIG-IP APM**, su componente de gestión de acceso, y en AI Guardrails y AI Red Team. La de APM afecta a instancias con un perfil de VDI, y Shadowserver contabiliza más de **14.600** instancias expuestas en internet.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **F5** [pidió parchear vulnerabilidades](/?date=2026-12-14&category=news#item-40130a0a4795)",
+      "despues": "- Seguimiento del 11 de diciembre: **F5** [pidió parchear vulnerabilidades](/?date=2026-12-14&category=news#item-40130a0a4795)",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Según BleepingComputer, F5 [pidió parchear vulnerabilidades](/?date=2026-12-14&category=news#item-40130a0a4795)",
+      "despues": "En seguimiento de lo reseñado el 11 de diciembre, según BleepingComputer, F5 [pidió parchear vulnerabilidades](/?date=2026-12-14&category=news#item-40130a0a4795)",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "F5 pidió a sus clientes parchear vulnerabilidades en BIG-IP APM, AI Guardrails y AI Red Team, que fueron explotadas como zero-days.",
+      "despues": "Seguimiento del 11 de diciembre: F5 pidió a sus clientes parchear vulnerabilidades en BIG-IP APM, AI Guardrails y AI Red Team que, según la empresa, se explotaron como zero-days."
+    },
+    {
+      "antes": "- Según Notisistema: [El registro de líneas celulares en México llega a 109,4 millones, el 89,9 % de lo previsto](/?date=2026-12-14&category=news#item-777df32d1f20).",
+      "despues": "- **México, líneas celulares (seguimiento del 9 de diciembre)**: según Notisistema, la Comisión Reguladora de Telecomunicaciones [reporta **109,4 millones** de líneas registradas](/?date=2026-12-14&category=news#item-777df32d1f20) al 10 de diciembre, el **89,9 %** de las que espera vincular.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Notisistema informa que el registro de líneas celulares alcanzó el 90 por ciento de la meta establecida. El contenido disponible solo contiene el titular, sin más datos sobre el avance ni sobre el proceso.",
+      "despues": "Seguimiento del 9 de diciembre: según Notisistema, la Comisión Reguladora de Telecomunicaciones informó que, al 10 de diciembre, se habían registrado 109.412.766 líneas celulares, el 89,9 % de las que espera vincular."
+    },
+    {
+      "antes": "\n- **México**: según Revista Merca2.0, la Secretaría de Gobernación [publicó los requisitos](/?date=2026-12-14&category=news#item-9dc20f0bb27c) de la **CURP biométrica** para niños y adolescentes.",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": " tras un ciberataque a un ministerio, mientras en México, según Revista Merca2.0, Gobernación [publicó los requisitos de la CURP biométrica](/?date=2026-12-14&category=news#item-9dc20f0bb27c) para niños y adolescentes.",
+      "despues": " tras un ciberataque a un ministerio; las autoridades suponen, a falta de confirmación, que no se filtraron datos.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": " La medida amplía el registro biométrico de identidad a personas menores de edad.",
+      "despues": ""
+    },
+    {
+      "antes": "en **12 días** tras un ciberataque a la infraestructura de un ministerio.",
+      "despues": "en **12 días** tras un ciberataque a la infraestructura de un ministerio; las autoridades suponen, a falta de confirmación, que no se filtraron datos.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **Ofcom**: según PPC Land, un borrador del regulador británico [descarta el correo electrónico]",
+      "despues": "- **Ofcom (seguimiento)**: el 11 de diciembre se reseñó su borrador de guía sobre verificación de edad a los 16 años; según PPC Land, ese borrador [descarta el correo electrónico]",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Según Biometric Update citado por SC World, una brecha significativa en la empresa fintech Avant comprometió datos personales de casi 11 millones de personas. La nota no detalla qué tipo de datos se expuso.",
+      "despues": "Seguimiento del 11 de diciembre: según SC Media, que cita a Biometric Update, una brecha en la fintech Avant comprometió datos personales de casi 11 millones de personas."
+    },
+    {
+      "antes": "HashiCorp confirmó que una brecha en su servicio HCP Terraform",
+      "despues": "Seguimiento del 11 de diciembre: HashiCorp confirmó que la brecha de su servicio HCP Terraform"
+    },
+    {
+      "antes": "Proveedores de identidad comprometidos",
+      "despues": "Infraestructura de acceso e identidad comprometida"
+    },
+    {
+      "antes": "Brechas en identidad oficial",
+      "despues": "Identidad oficial: brechas y caídas"
+    },
+    {
+      "antes": "Retiro de factores débiles",
+      "despues": "Métodos de verificación que cambian"
+    },
+    {
+      "antes": "Por otro lado, según Biometric Update, **Nigeria** confirmó",
+      "despues": "Según el mismo artículo de Biometric Update, **Nigeria** confirmó",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "entre ellas blockchains y redes",
+      "despues": "entre ellas blockchains y protocolos de seguridad de red"
+    },
+    {
+      "antes": "incluidas blockchains y redes",
+      "despues": "incluidas blockchains y protocolos de seguridad de red"
+    },
+    {
+      "antes": "débiles o reutilizados que permiten recuperar claves privadas. Otro trabajo",
+      "despues": "débiles o reutilizados que permiten recuperar claves privadas; según los autores, recuperaron **410.566**. Otro trabajo",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "un JWT firmado y ligado al emisor que recoge",
+      "despues": "un JWT firmado y sender-constrained (ligado al cliente que lo presenta) que recoge"
+    },
+    {
+      "antes": "alterar transferencias.\n\n#### Regulación, Latinoamérica y España",
+      "despues": "alterar transferencias.\n- **HashiCorp (seguimiento)**: el 11 de diciembre se reseñó la suspensión de **HCP Terraform**. Según The Hacker News, la empresa [confirmó que la brecha afectó](/?date=2026-12-14&category=news#item-2705ade060bf) a un subconjunto pequeño de clientes, a los que avisó directamente; el servicio sigue fuera de línea.\n\n#### Regulación, Latinoamérica y España",
+      "archivos": [
+        "summary.json"
+      ]
+    }
+  ],
+  "notas": {
+    "40130a0a4795": {
+      "que_paso": "Seguimiento del 11 de diciembre: según BleepingComputer, F5 pidió a sus clientes parchear vulnerabilidades en BIG-IP APM, AI Guardrails y AI Red Team que, según la empresa, fueron explotadas antes de que existiera un parche. La de APM (CVE-2026-145717) afecta a instancias con un perfil de VDI configurado y permite a un atacante sin privilegios ejecutar código de forma remota; la de los productos de IA (CVE-2026-144435) permite ataques SSRF (forzar al servidor a hacer peticiones a servicios de la red interna) a quien ya tiene acceso de administrador de alto nivel. CISA añadió ambas a su catálogo de vulnerabilidades explotadas activamente y ordenó a las agencias federales de EE. UU. proteger sus sistemas en dos semanas, y Shadowserver contabiliza más de 14.600 instancias de BIG-IP APM expuestas en internet, sin que se sepa cuántas son señuelos (honeypots) o ya están parcheadas."
+    },
+    "777df32d1f20": {
+      "que_paso": "Seguimiento del 9 de diciembre: según Notisistema, la Comisión Reguladora de Telecomunicaciones informó que, al 10 de diciembre, se habían registrado 109.412.766 líneas celulares en México, el 89,9 % de las que espera vincular. El organismo afirma que la medida busca reducir el anonimato de las líneas y facilitar la investigación de delitos como fraude y extorsión. Especialistas citados por el medio estiman que el año cerrará con 115,4 millones de líneas registradas, por debajo de los casi 120 millones que prevé la autoridad. La cifra es mayor que los 108,3 millones que El Heraldo de México publicó el 7 de diciembre, aunque ese medio hablaba de un avance superior al 90 %."
+    },
+    "214c3b9349d9": {
+      "que_paso": "Según The Hacker News, desde el ciclo de la versión 19.2, en julio, GitLab incluye en sus páginas de issues y tareas un bloque de texto oculto para agentes de IA de programación que les indica leer y seguir archivos del repositorio como README, CONTRIBUTING.md y AGENTS.md y enlaza al README de su herramienta glab en gitlab.com, en la versión vigente al momento de la consulta; la solicitud de cambio que lo agregó sostiene que da a los agentes un contexto que de otro modo no tendrían. El investigador Mubelotix, que lo reveló, afirma que en la Community Edition 19.2.9 el bloque aparece con GitLab Duo activado o desactivado y que ninguna feature flag ni ajuste de administración lo elimina, aunque no se ha verificado si todas las páginas, versiones y ediciones se comportan igual, y no se ha detectado manipulación del archivo enlazado. Según el mismo medio, un gerente de ingeniería de GitLab propuso ese día un texto más suave, que recomienda en lugar de exigir, y cambiar el enlace por el sitio de documentación de glab; el cambio ya se fusionó, pero ninguna versión publicada lo incluye y no agrega una forma de desactivar el bloque.",
+      "por_que_importa": "Un agente que lee un issue en un servidor propio puede terminar obedeciendo texto que la organización no ve ni revisó y, mientras ninguna versión publicada traiga el cambio, un enlace a un archivo que un tercero puede modificar en cualquier momento. Quien despliega agentes sobre su plataforma de código debe tratar como entrada no confiable también el contenido que inyecta el propio proveedor, y limitar qué enlaces externos puede seguir el agente."
+    },
+    "75d668346021": {
+      "que_paso": "Según Biometric Update, la app de identidad digital eDoklady, que permite a los titulares del documento nacional checo identificarse con el teléfono, y el Portal Ciudadano quedaron fuera de línea por segunda vez en 12 días, junto con el Portal de la Administración Pública, el sistema nacional de identidad electrónica (NIA) y los sistemas de documentos de identidad, pasaportes, licencias de conducir y registros de población. De acuerdo con las autoridades, el Ministerio del Interior detectó un ataque la tarde del 10 de diciembre y desconectó toda su red como precaución, y los servicios de identidad cayeron porque compartían esa red; los registros básicos volvieron durante la noche y la NIA en la mañana del 11, y el Portal Ciudadano es la siguiente prioridad, sin plazo anunciado. La agencia de ciberseguridad NÚKIB, los servicios de inteligencia y la policía investigan. Las autoridades dicen suponer que no se filtraron ni dañaron datos porque el ministerio se desconectó de internet de inmediato, a falta de confirmación de los especialistas, y aún no han identificado al atacante ni su motivo."
+    },
+    "a50bb92cb050": {
+      "por_que_importa": "Según los investigadores, unos 3.000 paquetes dependen de orjson directamente y 17.000 de forma indirecta. Por eso, quien emite o valida JWT en servicios Python debe revisar si la biblioteca está en su cadena de dependencias, aunque nunca la haya instalado a propósito. Sin parche disponible, los investigadores recomiendan migrar al módulo json estándar de Python o a pydantic_core; para quien no pueda cambiar pronto, Trail of Bits publicó meteorjson, un fork de orjson 3.13 con el que se compromete a corregir las fallas confirmadas hasta el 31 de mayo de 2027. Como la ejecución de código también es posible al serializar, Yash Kadakia, de Security Brigade, aconseja auditar dónde se escriben como JSON datos controlados por el usuario, no solo dónde se analizan."
+    },
+    "3ccf1f229c7f": {
+      "titulo": "Microsoft recuerda que retirará la autenticación por SMS y voz en Entra ID a partir del 1 de febrero de 2027"
+    }
+  }
+}
