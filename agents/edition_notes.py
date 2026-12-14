@@ -121,6 +121,42 @@ def _is_regional_or_watched(a: AnalyzedItem) -> bool:
     return len(_ES_WORDS.findall(item.title or "")) >= 2  # título original en español
 
 
+# Lugar fijo para Latinoamérica (decisión del 13 dic). El 11 dic ninguna de las 8
+# notas era de la región aunque las reglas de Open Banking de la CNBV tenían 74
+# puntos; la regla del prompt se daba por cumplida con una nota de España. Ahora el
+# código pide al redactor, en la misma llamada, la nota de la mejor entrada de
+# Latinoamérica con 70 puntos o más ("nota_reserva") y, si ninguna nota de la
+# edición es de la región, la cambia por la nota que no es de señal alta con menor
+# puntaje (nunca la principal). ``LATAM_FIJO=0`` lo apaga.
+LATAM_MIN_SCORE = 70
+_LATAM_COUNTRIES = {"MX", "CO", "AR", "CL", "PE", "CR", "GT", "LATAM", "BR", "UY", "EC", "DO",
+                    "PA", "PY", "BO", "VE", "HN", "SV", "NI"}
+
+
+def latam_fijo() -> bool:
+    return os.getenv("LATAM_FIJO", "1") != "0"
+
+
+def _es_latinoamerica(a: AnalyzedItem) -> bool:
+    """Entrada de Latinoamérica (sin España). Si el recolector trae país, decide él."""
+    from generators.region import is_latinoamerica
+    item = a.item
+    meta = item.metadata if isinstance(item.metadata, dict) else {}
+    country = str(meta.get("country") or "").upper()
+    if country:
+        return country in _LATAM_COUNTRIES
+    return is_latinoamerica({"url": item.url, "title": f"{item.title or ''} {getattr(a, 'titulo', '') or ''}",
+                             "source": display_source(item.source or "", item.url or "")})
+
+
+def latam_reserve(candidates: Iterable[Tuple[str, AnalyzedItem]],
+                  min_score: float = LATAM_MIN_SCORE) -> Optional[AnalyzedItem]:
+    """La mejor entrada de Latinoamérica entre los candidatos, si llega a ``min_score``."""
+    region = [a for cat, a in candidates
+              if cat != "research" and (a.importance_score or 0) >= min_score and _es_latinoamerica(a)]
+    return max(region, key=lambda a: a.importance_score or 0) if region else None
+
+
 def collect_candidates(
     category_reports: Dict[str, CategoryReport],
     limits: Optional[Dict[str, int]] = None,
@@ -147,6 +183,13 @@ def collect_candidates(
         for a in extras:
             seen.add(a.item.id)
             out.append(("news", a))
+    # El lugar fijo necesita que la mejor entrada de Latinoamérica llegue al
+    # redactor aunque los extras regionales se los lleven otras regiones.
+    if news and latam_fijo() and latam_reserve(out) is None:
+        mejor = latam_reserve([("news", a) for a in (news.all_items or []) if a.item.id not in seen])
+        if mejor is not None:
+            seen.add(mejor.item.id)
+            out.append(("news", mejor))
     return out
 
 
@@ -415,29 +458,76 @@ def parse_notes(content: str, by_id: Dict[str, Tuple[str, AnalyzedItem]], max_no
     data = _parse(content, ("notas",))
     edition = Edition(titular=_clip(str(data.get("titular") or ""), 160))
     for raw in data.get("notas") or []:
-        if not isinstance(raw, dict):
+        nota = _build_note(raw, by_id)
+        if nota is None or any(n.item_id == nota.item_id for n in edition.notas):
             continue
-        item_id = str(raw.get("id") or "")
-        if item_id not in by_id or any(n.item_id == item_id for n in edition.notas):
-            continue
-        senal = str(raw.get("senal") or "").strip().lower()
-        que_paso = _clip_sentence(raw.get("que_paso"), 900)
-        por_que = _clip_sentence(raw.get("por_que_importa"), 900)
-        titulo = _clip(raw.get("titulo"), 180)
-        if senal not in SIGNALS or not (que_paso and por_que and titulo):
-            logger.warning("Nota descartada por formato inválido: %s", item_id)
-            continue
-        pregunta = _clip(raw.get("pregunta_de_fondo"), 300) or None
-        category, analyzed = by_id[item_id]
-        it = analyzed.item
-        origin = note_origin(it)
-        edition.notas.append(EditionNote(
-            item_id=item_id, category=category, title=titulo, que_paso=que_paso,
-            por_que_importa=por_que, senal=senal, pregunta_de_fondo=pregunta, **origin,
-        ))
+        edition.notas.append(nota)
         if len(edition.notas) >= max_notes:
             break
     return edition
+
+
+def _build_note(raw: Any, by_id: Dict[str, Tuple[str, AnalyzedItem]]) -> Optional[EditionNote]:
+    if not isinstance(raw, dict):
+        return None
+    item_id = str(raw.get("id") or "")
+    if item_id not in by_id:
+        return None
+    senal = str(raw.get("senal") or "").strip().lower()
+    que_paso = _clip_sentence(raw.get("que_paso"), 900)
+    por_que = _clip_sentence(raw.get("por_que_importa"), 900)
+    titulo = _clip(raw.get("titulo"), 180)
+    if senal not in SIGNALS or not (que_paso and por_que and titulo):
+        logger.warning("Nota descartada por formato inválido: %s", item_id)
+        return None
+    pregunta = _clip(raw.get("pregunta_de_fondo"), 300) or None
+    category, analyzed = by_id[item_id]
+    origin = note_origin(analyzed.item)
+    return EditionNote(
+        item_id=item_id, category=category, title=titulo, que_paso=que_paso,
+        por_que_importa=por_que, senal=senal, pregunta_de_fondo=pregunta, **origin,
+    )
+
+
+def _nota_es_latinoamerica(n: EditionNote, by_id: Dict[str, Tuple[str, AnalyzedItem]]) -> bool:
+    from generators.region import is_latinoamerica
+    if n.item_id in by_id and _es_latinoamerica(by_id[n.item_id][1]):
+        return True
+    return is_latinoamerica({"url": n.url, "source": n.source, "title": n.title, "que_paso": n.que_paso})
+
+
+def apply_latam_slot(edition: Edition, content: str, reserva_id: str,
+                     by_id: Dict[str, Tuple[str, AnalyzedItem]], max_notes: int) -> bool:
+    """Mete la nota de reserva de Latinoamérica si ninguna nota es de la región.
+    Devuelve True si cambió la edición."""
+    if any(_nota_es_latinoamerica(n, by_id) for n in edition.notas):
+        logger.info("Lugar de Latinoamérica: ya hay nota de la región; la reserva no entra")
+        return False
+    try:
+        raw = _parse(content, ("notas",)).get("nota_reserva")
+    except Exception:  # noqa: BLE001
+        raw = None
+    nota = _build_note(raw, by_id)
+    if nota is None or nota.item_id != reserva_id:
+        logger.warning("Lugar de Latinoamérica: el redactor no devolvió una nota_reserva válida para %s", reserva_id)
+        return False
+    if len(edition.notas) < max_notes:
+        edition.notas.append(nota)
+        logger.info("Lugar de Latinoamérica: %r entra como nota %d", nota.title[:90], len(edition.notas))
+        return True
+    rango = {"baja": 0, "media": 1}
+    cambiables = [n for n in edition.notas[1:] if n.senal in rango]
+    if not cambiables:
+        logger.info("Lugar de Latinoamérica: todas las notas son de señal alta; la reserva no entra")
+        return False
+    def puntaje(n: EditionNote) -> float:
+        return float(by_id[n.item_id][1].importance_score or 0) if n.item_id in by_id else 0.0
+    sale = min(cambiables, key=lambda n: (rango[n.senal], puntaje(n)))
+    i = edition.notas.index(sale)
+    edition.notas[i] = nota
+    logger.info("Lugar de Latinoamérica: %r (%.0f) reemplaza a %r (%s, %.0f)", nota.title[:90],
+                puntaje(nota), sale.title[:90], sale.senal, puntaje(sale))
+    return True
 
 
 def note_origin(it: Any) -> Dict[str, Any]:
@@ -948,20 +1038,31 @@ async def build_edition(
     if not notes_prompt:
         return Edition(degradations=["notas: falta orchestration.edition_notes en prompts.yaml"])
 
+    reserva = latam_reserve(candidates) if latam_fijo() else None
+    task_line = ("Escribe las notas de la edición a partir de los candidatos cercados, "
+                 "según tus instrucciones de sistema.")
+    if reserva is not None:
+        logger.info("Lugar de Latinoamérica: reserva %s (%.0f) %r", reserva.item.id,
+                    reserva.importance_score or 0, (reserva.item.title or "")[:90])
+        task_line += (f" Además, en la clave \"nota_reserva\" del mismo JSON, escribe con el mismo formato "
+                      f"(un objeto con id, titulo, que_paso, por_que_importa, pregunta_de_fondo y senal) la nota "
+                      f"del candidato {reserva.item.id}, de Latinoamérica, aunque no lo elijas entre tus notas; "
+                      f"no lo repitas en \"notas\" si ya lo elegiste. El código decide si entra.")
     nonce = new_fence_nonce()
     try:
         with attempt_timeout(_edition_timeout()):
             response = await async_client.call_with_thinking(
                 messages=[{"role": "user", "content": build_fenced_user_message(
                     candidates_context(candidates), nonce,
-                    task_line="Escribe las notas de la edición a partir de los candidatos cercados, "
-                              "según tus instrucciones de sistema.")}],
+                    task_line=task_line)}],
                 system=build_hardened_system(notes_prompt, nonce, grounding=grounding),
                 profile=ThinkingLevel.DEEP,
                 caller="orchestrator.edition_notes",
                 full_output_budget=True,
             )
         edition = parse_notes(response.content, by_id, max_notes)
+        if reserva is not None and edition.notas:
+            apply_latam_slot(edition, response.content, reserva.item.id, by_id, max_notes)
     except Exception as e:  # noqa: BLE001
         logger.error("Notas de la edición fallaron: %s", e)
         return Edition(degradations=[f"notas: falló la redacción ({type(e).__name__})"])

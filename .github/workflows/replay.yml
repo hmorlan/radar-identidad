@@ -131,10 +131,12 @@ jobs:
       EDITION_FUSED: ${{ inputs.variante == 'fusionada' && '1' || '0' }}
       LLM_EFFORT_DEEP: ${{ inputs.effort }}
     steps:
-      - name: Check out main
+      # 13 dic: el código de la rama desde la que se lanza (main por defecto), para
+      # probar un cambio con replay antes de llevarlo a main.
+      - name: Check out
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v5

@@ -29,6 +29,25 @@ def is_latam(nota: Dict[str, Any]) -> bool:
             or bool(LATAM_PAISES.search(text)))
 
 
+# 13 dic (lugar fijo): Latinoamérica sin España. La regla de arriba incluye a España
+# porque es audiencia del radar; el hueco que se repetía (11 dic) era la región.
+_ES_MARCAS = re.compile(r"\b(españa|aepd|incibe|cnmv)\b", re.I)
+_ES_MEDIOS = {"el país", "eldiario.es"}
+
+
+def is_latinoamerica(nota: Dict[str, Any]) -> bool:
+    """Como ``is_latam`` pero sin España (dominio .es, medios y marcas españolas)."""
+    host = (urlparse(str(nota.get("url") or "")).hostname or "").lower()
+    tld = host.rsplit(".", 1)[-1] if "." in host else ""
+    source = str(nota.get("source") or "").lower()
+    if tld == "es" or source in _ES_MEDIOS:
+        return False
+    text = " ".join(str(nota.get(k) or "") for k in ("title", "que_paso"))
+    sin_espana = _ES_MARCAS.sub(" ", text)
+    return (tld in LATAM_TLD or source in LATAM_MEDIOS
+            or bool(LATAM_PAISES.search(sin_espana)))
+
+
 _SECCION = re.compile(r"^#{2,4}\s*[^\n]*latinoam[^\n]*$", re.I | re.M)
 
 
