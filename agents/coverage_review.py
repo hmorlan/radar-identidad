@@ -218,14 +218,33 @@ Devuelve solo JSON:
 {"subir": [{"id": "id de la nota", "importance_score": 80, "reasoning": "una frase en español"}]}"""
 
 
+# 14 dic: una regla de regulador o de una empresa observada que entra en vigor en la
+# edición (Banxico, pantallas antifraude en SPEI móvil desde el 14 dic) quedó en 55 y
+# no llegó al resumen. Esas entradas pasan por la zona gris desde 40 y van primero.
+ZONA_VIGENCIA_MIN = float(os.getenv("ZONA_GRIS_VIGENCIA_MIN", "40"))
+_VIGENCIA_RE = re.compile(
+    r"entr(?:a|ar[aá]|an|ar[aá]n|[oó]) en vigor|a partir del? (?:pr[oó]ximo )?\d{1,2} de [a-z]+|"
+    r"desde (?:el )?\d{1,2} de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|"
+    r"takes? effect|comes? into force|effective (?:on|from|as of)", re.I)
+
+
+def con_vigencia(it: Any) -> bool:
+    """Regla de un regulador o empresa observada que dice cuándo entra en vigor."""
+    if getattr(it.item, "source_type", "") not in ("regulator", "empresa"):
+        return False
+    return bool(_VIGENCIA_RE.search(f"{it.item.title or ''} {it.item.content or ''}"))
+
+
 def candidatas_zona_gris(items: Sequence[Any], excluir=None) -> List[Any]:
+    def piso(it: Any) -> float:
+        return ZONA_VIGENCIA_MIN if con_vigencia(it) else ZONA_MIN
     zona = [it for it in items
-            if ZONA_MIN <= float(it.importance_score or 0) < ZONA_MAX and not (excluir and excluir(it))
+            if piso(it) <= float(it.importance_score or 0) < ZONA_MAX and not (excluir and excluir(it))
             # 11 dic: ni copias de un hecho ya agrupado (7 dic: 3 de 7 subidas eran copias)
             # ni entradas de solo titular (9 dic: Punto Biz de 72 a 82).
             and not (isinstance(it.item.metadata, dict) and it.item.metadata.get("copia_de"))
             and len(" ".join((it.item.content or "").split())) > len(it.item.title or "") + 80]
-    zona.sort(key=lambda it: float(it.importance_score or 0), reverse=True)
+    zona.sort(key=lambda it: (con_vigencia(it), float(it.importance_score or 0)), reverse=True)
     return zona[:ZONA_LIMITE]
 
 
@@ -252,6 +271,11 @@ def aplicar_zona_gris(candidatas: Sequence[Any], veredictos: Dict[str, Any]) -> 
         meta["zona_gris"] = {"puntaje_previo": viejo}
         logger.info(f"ZONA GRIS: \"{it.item.title}\" {viejo:.0f} -> {nuevo:.0f}")
         subidas += 1
+    # 14 dic: también lo que se revisó y no subió, para saber por qué quedó abajo.
+    sin_subir = [it for it in candidatas if not (isinstance(it.item.metadata, dict) and it.item.metadata.get("zona_gris"))]
+    logger.info("ZONA GRIS: %d revisadas, %d subidas; sin subir: %s", len(candidatas), subidas,
+                "; ".join(f"{(it.item.title or '')[:70]} ({float(it.importance_score or 0):.0f}"
+                          f"{', vigencia' if con_vigencia(it) else ''})" for it in sin_subir) or "ninguna")
     return subidas
 
 

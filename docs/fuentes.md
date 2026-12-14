@@ -8,7 +8,7 @@ Verificado con `scripts/check_feeds.py`: cada fuente respondió 200 y publicó e
 |---|---|---|
 | Prensa de seguridad | **Desde 2026-11-13 (huecos del Daily Brief), filtradas:** Help Net Security, The Hacker News, SC Media. The Record, Krebs on Security, Dark Reading, SecurityWeek, BleepingComputer; **desde 2026-11-11:** TechCrunch Security, 404 Media, CyberScoop, The Register (seguridad), Wired (seguridad), CSO Online, Infosecurity Magazine, Cybersecurity Dive | ~42 |
 | CERTs nacionales (nuevo) | CERT-FR e INCIBE-CERT, con `filtro=titulo` desde 2026-11-13 (con el filtro normal pasaban 14 boletines de CERT-FR al día) | ~1 tras el filtro |
-| Identidad | Biometric Update, ID Tech (filtrada, desde 2026-11-12), FIDO Alliance | ~11 |
+| Identidad | Biometric Update, ID Tech (filtrada, desde 2026-11-12; respaldo por Google News en empresas.txt desde el 14 dic porque su feed llega roto a GitHub Actions), FIDO Alliance | ~11 |
 | Español (LATAM y España) | Ciberseguridad LATAM, DPL News, Expansión Tecnología, iupana; **desde 2026-11-11, filtradas:** EL PAÍS, elDiario.es y ABC (Tecnología), EL TIEMPO (Colombia), LA NACION (Argentina), Bloomberg Línea | ~20 + ~1 tras el filtro |
 | Banca, pagos y agentes en EE. UU. (2026-11-11) | American Banker, Banking Dive, Payments Dive, The Verge (IA); PYMNTS y Axios filtradas | ~25 |
 | Gobierno de EE. UU. (2026-11-11) | CISA avisos y noticias (filtradas), FBI IC3 (avisos al público) | ~1 |

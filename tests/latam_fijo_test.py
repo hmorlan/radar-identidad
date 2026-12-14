@@ -160,3 +160,32 @@ class BuildEditionPideReservaTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Arreglos14DicTest(unittest.TestCase):
+    def test_vigencia_entra_desde_40_y_va_primero(self):
+        from agents import coverage_review as cr
+        def it(i, score, st="rss", title="t", content="x" * 300):
+            a = _a(i, score, title=title)
+            a.item.source_type = st
+            a.item.content = content
+            return a
+        banxico = it("bx", 45, "empresa", "Nuevas reglas de Banxico contra fraudes",
+                     "Las pantallas antifraude entran en vigor a partir del 14 de diciembre. " + "x" * 200)
+        otra = it("o", 45, "empresa", "Otra nota de empresa", "Sin fechas. " + "x" * 200)
+        alta = it("a", 70)
+        ids = [c.item.id for c in cr.candidatas_zona_gris([alta, otra, banxico])]
+        self.assertEqual(ids, ["bx", "a"])
+
+    def test_frase_interna_nueva(self):
+        from generators.json_generator import _quitar_frases_internas
+        t = "Hubo una brecha. El contenido disponible solo contiene el titular de la nota."
+        self.assertEqual(_quitar_frases_internas(t), "Hubo una brecha.")
+
+    def test_consulta_de_respaldo_por_sitio(self):
+        from agents.gatherers.regulator_sources import RegulatorSpec, names_subject
+        spec = RegulatorSpec("GLOBAL", "ID Tech Wire", "", None, "site:idtechwire.com")
+        self.assertTrue(names_subject("EU Council and Parliament Reach Provisional Deal", spec))
+        cartera = RegulatorSpec("EU", "Cartera europea para empresas", "", None,
+                                '"European Business Wallet" OR "EU Business Wallet" OR "Business Wallets"')
+        self.assertTrue(names_subject("EU Reach Provisional Deal on European Business Wallets", cartera))

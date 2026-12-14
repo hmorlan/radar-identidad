@@ -20,7 +20,11 @@
 # por nombre. Los comunicados que llegan por agencias (GlobeNewswire, PR Newswire...)
 # se descartan siempre: son comunicados de empresas tal cual.
 GLOBAL | Protocolos e identidad de agentes | "Agent Name Service" OR "Agentic AI Foundation" OR "Agent2Agent" OR "A2A protocol" OR AGNTCY OR "Model Context Protocol"
-EU | Cartera europea de identidad digital | "EUDI Wallet" OR "European Digital Identity Wallet" OR eIDAS
+EU | Cartera europea de identidad digital | "EUDI Wallet" OR "European Digital Identity Wallet" OR "EU Digital Identity Wallet" OR eIDAS
+# 14 dic: la cartera para empresas (acuerdo provisional del 11 dic) solo llegó por ID Tech Wire.
+EU | Cartera europea para empresas | "European Business Wallet" OR "EU Business Wallet" OR "Business Wallets"
+# 14 dic: respaldo de ID Tech Wire, cuyo feed llega roto a GitHub Actions (XML mal formado el 11 y el 14 dic).
+GLOBAL | ID Tech Wire | site:idtechwire.com
 
 # ===== Autoridades mexicanas contra el fraude, en prensa (agregado 2026-11-13) =====
 # Sus sitios casi no aparecen en Google News; sus alertas sí, citadas por la prensa.

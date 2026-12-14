@@ -295,7 +295,10 @@ def _fold(text: str) -> str:
 def names_subject(title: str, spec: "RegulatorSpec") -> bool:
     """El título nombra a la empresa o iniciativa buscada (alguno de sus términos)."""
     t = _fold(title)
-    terms = query_terms(spec.query or "") or [spec.name]
+    terms = query_terms(spec.query or "")
+    if not terms and "site:" in (spec.query or ""):
+        return True  # 14 dic: consulta de respaldo de un medio (site:...); el sitio ya acota
+    terms = terms or [spec.name]
     return any(re.search(r"(?<![\w])" + re.escape(_fold(term)) + r"(?![\w])", t) for term in terms)
 
 

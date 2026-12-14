@@ -33,7 +33,7 @@ INGLES = re.compile(r"\b(yesterday|as first reported|also flagged|following yest
                     r"continuing our coverage|according to)\b", re.I)
 INTERNOS = re.compile(r"(la etiqueta (de la fuente|del origen)|conviene verificar la jurisdicci|este ciclo|"
                       r"solo tiene \*{0,2}\w+\*{0,2} candidatos|se descartaron|indicada en el t[ií]tulo|queda detr[aá]s de|"
-                      r"el texto disponible solo contiene|empresa observada;|no guarda relaci[oó]n con el radar|"
+                      r"el texto disponible solo contiene|el contenido disponible solo contiene|solo contiene el t[ií]tulo|empresa observada;|no guarda relaci[oó]n con el radar|"
                       r"\bnota sobre [A-ZÁÉÍÓÚ][^:]{2,60} \(empresa|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \d+ candidatas|t[ií]tulo truncado en la fuente)", re.I)
 TITULO_SUFIJO = re.compile(r"(\s[-–|•]\s[A-ZÁÉÍÓÚ][\w .-]{1,30}$|\(\d{1,2}:\d{2}\s*h\)\s*$)")
 ENLACE = re.compile(r"/\?date=([0-9-]{10})&(?:amp;)?category=(\w+)#item-([0-9a-fA-F]+)")
