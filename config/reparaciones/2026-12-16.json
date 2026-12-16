@@ -10,7 +10,7 @@
   "aviso": "Tras la revisión editorial marcamos seguimientos, ajustamos atribuciones y añadimos datos y reservas que traían las fuentes.",
   "cambios": [
     "Resumen: «Lo principal» pasa a ser Redsys, el titular; vCenter se atribuye a Hive Pro y pasa a «Lo que cambia».",
-    "Nota (La Paz): es seguimiento del 14 de diciembre, la fuente es El Sudcaliforniano y queda como no verificada contra la fuente.",
+    "Nota (La Paz): se retira; entró solo con el título de la fuente. La entrada sigue en Noticias, atribuida a El Sudcaliforniano.",
     "Resumen y temas: International Bancshares y AU10TIX se marcan como seguimiento; el banco no dice cuántos clientes están afectados ni si pagó.",
     "Resumen, temas y Redes (Athene): la brecha asistida por IA se atribuye al post de Risky Business; el documento de la SEC no se ha revisado.",
     "Resumen, temas e Investigación: Token Status List ya pasó a revisión final en el RFC Editor.",
@@ -18,7 +18,8 @@
     "Nota (Vite): se añade el plazo de CISA y se separa nuestra recomendación de la de la fuente.",
     "Notas (pasaportes y Per-Call Proof): qué sustituye la comparecencia y quién firma el borrador.",
     "Investigación: OAuth 2.1 ya no muestra como autor a quien solo revisó el borrador; se ajusta una traducción.",
-    "Noticias y portada: títulos sin el nombre del medio, «en estos dos días» y texto alternativo de la imagen."
+    "Noticias y portada: títulos sin el nombre del medio, «en estos dos días» y texto alternativo de la imagen.",
+    "Resumen, temas y Redes: se quita la mención de la publicación de la EFF sobre OPM y DOGE, parte de una campaña de donaciones y sobre un fallo anterior al periodo."
   ],
   "reemplazos": [
     {
@@ -86,8 +87,8 @@
       "despues": "el boletín Risky Bulletin [vuelve a mencionar la intrusión](/?date=2026-12-16&category=social#item-0c6ea72a49da) en **AU10TIX**, proveedor de verificación de identidad, ya reseñada el 14 de diciembre y aún sin detalles, junto a otros incidentes"
     },
     {
-      "antes": "- Según El Sol de México: [Convocan en La Paz a un amparo colectivo contra el registro de líneas celulares](/?date=2026-12-16&category=news#item-071c2e4ad3b0).",
-      "despues": "- **México, líneas celulares (seguimiento del 14 de diciembre)**: según El Sudcaliforniano, en La Paz se [convocó a un amparo colectivo](/?date=2026-12-16&category=news#item-071c2e4ad3b0) contra el registro de líneas celulares.",
+      "antes": "- Según El Sol de México: [Convocan en La Paz a un amparo colectivo contra el registro de líneas celulares](/?date=2026-12-16&category=news#item-071c2e4ad3b0).\n",
+      "despues": "",
       "archivos": [
         "summary.json"
       ]
@@ -169,6 +170,28 @@
       "archivos": [
         "research.json"
       ]
+    },
+    {
+      "antes": "- **OPM y DOGE**: la **EFF** [destacó un fallo judicial](/?date=2026-12-16&category=social#item-facb78d3fec8) que, según la organización, declaró ilegal la entrega de registros de empleados federales de la **OPM** a **DOGE**. La publicación forma parte de una campaña de donaciones.\n",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": " La EFF destacó además un fallo judicial que, según la organización, [declaró ilegal la entrega de registros](/?date=2026-12-16&category=social#item-facb78d3fec8) de empleados federales de la OPM a DOGE, aunque la publicación forma parte de una campaña de donaciones.",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": " La EFF también destaca un fallo judicial que, según la organización, [declaró ilegal la entrega de registros](/?date=2026-12-16&category=social#item-facb78d3fec8) de la **OPM** a **DOGE**, aunque la publicación es en parte una campaña de recaudación.",
+      "despues": "",
+      "archivos": [
+        "social.json",
+        "summary.json"
+      ]
     }
   ],
   "notas": {
@@ -187,17 +210,14 @@
     },
     "8852eb0aab0d": {
       "que_paso": "El Departamento de Estado de EE. UU. anunció el 11 de diciembre un piloto, en vigor desde el 16 de noviembre por un aviso en el Federal Register y hasta el 20 de noviembre de 2027 salvo prórroga, que permite a ciertos solicitantes de primer pasaporte, como ciudadanos naturalizados, y a adultos cuyo pasaporte no puede renovarse por la vía habitual hacer todo el trámite en línea; inicialmente podrían calificar más de tres millones de personas. Según Biometric Update, el solicitante empieza en America.gov con preguntas preliminares de elegibilidad y pasa a Login.gov, que verifica su identidad con un documento aceptable (el piloto excluye las licencias de conducir móviles), su número de Seguro Social, su domicilio, una prueba de vida (liveness detection) y una comparación facial con la foto del documento. La comparecencia presencial se sustituye por esa verificación biométrica, comprobaciones electrónicas de los registros de ciudadanía y un video grabado."
-    },
-    "071c2e4ad3b0": {
-      "que_paso": "Seguimiento del 14 de diciembre: según El Sudcaliforniano, en La Paz se convocó a un amparo colectivo contra el registro de líneas celulares. El amparo es el recurso judicial con el que, en México, se pide a un tribunal que frene un acto de autoridad que se considera contrario a derechos.",
-      "source": "El Sudcaliforniano",
-      "verificacion": "sin_verificar",
-      "url": "https://oem.com.mx/elsudcaliforniano/local/convocan-a-amparo-colectivo-contra-registro-de-lineas-celulares-en-la-paz-31543905"
     }
   },
   "items": {
     "071c2e4ad3b0": {
       "url": "https://oem.com.mx/elsudcaliforniano/local/convocan-a-amparo-colectivo-contra-registro-de-lineas-celulares-en-la-paz-31543905"
     }
-  }
+  },
+  "notas_retiradas": [
+    "071c2e4ad3b0"
+  ]
 }

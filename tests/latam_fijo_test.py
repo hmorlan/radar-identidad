@@ -189,3 +189,22 @@ class Arreglos14DicTest(unittest.TestCase):
         cartera = RegulatorSpec("EU", "Cartera europea para empresas", "", None,
                                 '"European Business Wallet" OR "EU Business Wallet" OR "Business Wallets"')
         self.assertTrue(names_subject("EU Reach Provisional Deal on European Business Wallets", cartera))
+
+
+class RetirarNotaTest(unittest.TestCase):
+    def test_retira_y_es_idempotente(self):
+        import tempfile
+        from pathlib import Path
+        from scripts import repair_edition as re_
+        with tempfile.TemporaryDirectory() as t:
+            day = Path(t) / "2026-12-16"
+            day.mkdir()
+            s = {"executive_summary": "x", "edition": {"titular": "T", "notas": [
+                {"item_id": "a", "title": "A"}, {"item_id": "b", "title": "B"}]}}
+            (day / "summary.json").write_text(json.dumps(s))
+            patch = {"notas_retiradas": ["b"], "aviso": "a", "cambios": ["c"]}
+            re_.apply_patch(patch, day)
+            out = json.loads((day / "summary.json").read_text())
+            self.assertEqual([n["item_id"] for n in out["edition"]["notas"]], ["a"])
+            self.assertEqual(out["reparaciones"][-1]["notas_retiradas"], ["b"])
+            self.assertTrue(re_.apply_patch(patch, day).get("sin_cambios"))

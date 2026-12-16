@@ -201,6 +201,17 @@ def apply_patch(patch: Dict[str, Any], day_dir: Path, dry_run: bool = False) -> 
         report["reemplazos"].append({"antes": antes[:60], "veces": total})
 
     notas = ((files["summary.json"].get("edition") or {}).get("notas")) or []
+    # 16 dic: retirar una nota entera (La Paz: entró sin texto por el lugar de
+    # Latinoamérica). La entrada sigue en su categoría; solo sale de las notas.
+    for item_id in patch.get("notas_retiradas") or []:
+        nota = next((n for n in notas if isinstance(n, dict) and n.get("item_id") == item_id), None)
+        if nota is not None:
+            notas.remove(nota)
+            report["notas"].append(f"{item_id} retirada")
+        elif not already:
+            raise RepairError(f"la edición no tiene la nota a retirar {item_id}")
+        if (patch.get("notas") or {}).get(item_id):
+            raise RepairError(f"la nota {item_id} se retira y también se edita")
     by_id = {n.get("item_id"): n for n in notas if isinstance(n, dict)}
     for item_id, fields in (patch.get("notas") or {}).items():
         note = by_id.get(item_id)
@@ -277,6 +288,7 @@ def apply_patch(patch: Dict[str, Any], day_dir: Path, dry_run: bool = False) -> 
         "motivo": patch.get("motivo_ronda") if previos and patch.get("motivo_ronda") else patch.get("motivo", ""),
         "aviso": _aviso_ronda(previos, patch) or aviso_publico(len(corregidas), resumen)[:400],
         "notas_corregidas": corregidas,
+        "notas_retiradas": [i for i in patch.get("notas_retiradas") or [] if i in _notes0],
         "resumen_corregido": resumen,
         "cambios": _cambios_ronda(previos, patch),
     })
