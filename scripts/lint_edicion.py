@@ -197,7 +197,7 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
     # un nombre distintivo en los dos títulos, contra las notas y las entradas de las 3
     # ediciones anteriores), para las notas y las viñetas del resumen.
     for donde, texto, item_id in _seguimientos_a_revisar(summary, notas):
-        if "seguimiento" in texto.lower():
+        if re.search(r"seguimiento|ya rese[nñ]ad|rese[nñ]ad[oa] el \d", texto, re.I):
             continue
         item = next((it for cat in CATEGORIAS for it in (docs.get(f"{cat}.json") or {}).get("items") or []
                      if str(it.get("id")) == str(item_id)), None)
