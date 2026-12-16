@@ -83,8 +83,21 @@ def _safe_url(url):
     if not url or not isinstance(url, str):
         return ""
     if url.strip().lower().startswith(_SAFE_URL_SCHEMES):
-        return url.strip()
+        return _sin_rastreadores(url.strip())
     return ""
+
+
+_RASTREADORES = re.compile(r"^(?:utm_\w+|fbclid|gclid|dclid|msclkid|mc_cid|mc_eid|igshid|_hsenc|_hsmi)$", re.I)
+
+
+def _sin_rastreadores(url: str) -> str:
+    """16 dic: quita fbclid, utm_* y similares (La Paz llegó con fbclid)."""
+    from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+    partes = urlsplit(url)
+    if not partes.query:
+        return url
+    query = [(k, v) for k, v in parse_qsl(partes.query, keep_blank_values=True) if not _RASTREADORES.match(k)]
+    return urlunsplit(partes._replace(query=urlencode(query)))
 
 
 def get_arxiv_notice(report_date: str) -> Optional[Dict[str, str]]:

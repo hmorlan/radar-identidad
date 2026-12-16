@@ -239,13 +239,20 @@ class NewsGatherer(BaseGatherer):
             logger.debug(f"Fetching feed: {feed_url} (proxy={'direct' if use_proxy is False else 'default'})")
             # Reintento: algunos sitios (INCIBE) rechazan una de cada dos visitas con
             # una redirección de seguridad.
+            # 16 dic: INCIBE colgó la recolección 20 min con «Exceeded 30 redirects» en
+            # cada intento. Tope de 5 redirecciones, sin reintento si se excede, y un
+            # plazo total de 90 s por feed.
+            session.max_redirects = 5
+            inicio = time.monotonic()
             for attempt in range(3):
                 try:
                     response = session.get(feed_url, timeout=30)
                     response.raise_for_status()
                     break
+                except requests.TooManyRedirects:
+                    raise
                 except requests.RequestException:
-                    if attempt == 2:
+                    if attempt == 2 or time.monotonic() - inicio > 90:
                         raise
                     time.sleep(2)
             parsed = feedparser.parse(

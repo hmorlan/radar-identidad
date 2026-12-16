@@ -30,7 +30,7 @@ import urllib.parse
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Callable, Iterable, List, Optional
+from typing import Callable, Dict, Iterable, List, Optional
 
 import feedparser
 import requests
@@ -308,8 +308,18 @@ def _on_topic(title: str, spec: "RegulatorSpec") -> bool:
     bastaba "IA" para que entrara una oferta de bocinas en Mercado Libre."""
     if spec.query:
         from .identity_filter import matches
-        return matches(clean_title(title))
+        t = clean_title(title)
+        # 16 dic: los reguladores mexicanos en prensa (Banxico, CNBV, Condusef) usan el
+        # filtro amplio de reguladores más pagos y transferencias: el filtro estricto tiró
+        # las 37 notas de la Circular 9/2026 (SPEI con verificación del destinatario).
+        if spec.name.endswith("en prensa"):
+            return matches(t) or bool(TOPIC_RE.search(t) or _PAGOS_RE.search(t))
+        return matches(t)
     return bool(TOPIC_RE.search(clean_title(title)))
+
+
+_PAGOS_RE = re.compile(r"\bSPEI\b|transferencias?|\bCoDi\b|\bDiMo\b|c[oó]digo QR|banca (?:abierta|digital|m[oó]vil)|"
+                       r"open banking", re.I)
 
 
 def clean_title(title: str) -> str:
@@ -527,17 +537,30 @@ def collect(
                 on_spec(spec, 0)
             continue
 
+        # 16 dic: «Banxico en prensa» y «CNBV en prensa» dieron 0 sin decir por qué.
+        motivos: Dict[str, int] = {}
+
+        def _omite(motivo: str) -> None:
+            motivos[motivo] = motivos.get(motivo, 0) + 1
+
         for entry in feed.entries:
             if max_per_spec is not None and found >= max_per_spec:
-                break
+                _omite("tope")
+                continue
             when = entry.get("published_parsed") or entry.get("updated_parsed")
             if not when:
+                _omite("sin fecha")
                 continue
             published = datetime(*when[:6])
             if not (start <= published <= end):
+                _omite("fuera de ventana")
                 continue
             title = entry.get("title", "")
-            if is_evergreen(title, spec) or is_press_wire(title) or not _on_topic(title, spec):
+            if is_evergreen(title, spec) or is_press_wire(title):
+                _omite("fija o agencia")
+                continue
+            if not _on_topic(title, spec):
+                _omite("título sin tema")
                 continue
             url = decode_google_news_url(entry.get("link", ""), session)
             time.sleep(pause)
@@ -566,6 +589,7 @@ def collect(
                 continue
             canon = canonical_url(url)
             if url in seen_urls or canon in seen_urls or (seen and seen.seen_before(url, today)):
+                _omite("ya vista")
                 continue
             seen_urls.add(url)
             seen_urls.add(canon)
@@ -577,6 +601,9 @@ def collect(
                                        outlet.strip()[:120]))
             found += 1
 
+        if spec.query:
+            logger.info(f"Empresas: {spec.label}: {len(feed.entries)} resultado(s), {found} entran"
+                        + (f"; omitidas: " + ", ".join(f"{k} {v}" for k, v in sorted(motivos.items())) if motivos else ""))
         if on_spec:
             on_spec(spec, found)
         time.sleep(pause)

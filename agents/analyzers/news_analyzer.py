@@ -59,21 +59,59 @@ _CVE = re.compile(r"\bCVE-\d{4}-\d{4,}\b")
 RESCUE_MAX = 10
 
 
+# 16 dic: el rescate trajo ruido (spyware y un decodificador de Schneider) porque el
+# sistema de identidad estaba lejos del CVE. Ahora debe estar en el título o a menos de
+# 200 caracteres de un CVE.
+_CERCA = 200
+# 16 dic: Hostile Harbor (2.800 account takeovers de Microsoft 365 pese a MFA) llegó con
+# una frase y el filtro lo tiró; no trae CVE. Por título.
+_ATO_TITULO = re.compile(
+    r"account takeover|\bATO\b|toma de cuentas?|secuestr\w* (?:de )?cuentas|hijack\w* .{0,40}accounts?|"
+    r"phishing kit|kit de phishing|\bAiTM\b|adversary-in-the-middle|session hijack|robo de sesi[oó]n|"
+    r"MFA (?:bypass|fatigue)|bypass\w* (?:the )?MFA|evad\w* (?:la |el )?(?:MFA|doble factor)|"
+    r"credential (?:theft|harvest\w*)|robo de credenciales", re.I)
+RESCUE_ATO_MAX = 5
+# 16 dic: la Circular 9/2026 de Banxico (SPEI) llegó por El Financiero con poco texto y
+# el filtro la tiró. Regla de un regulador de Latinoamérica con fecha de entrada en vigor.
+_REGULADOR_LATAM = re.compile(
+    r"\b(Banxico|Banco de M[eé]xico|CNBV|Condusef|SAT|IFT|CRT|INAI|SFC|Superfinanciera|BCRA|CNV|CMF|"
+    r"SBS|Bacen|Banco Central do Brasil|ANPD|Sudeban|SUGEF|SIB|Circular \d+/\d{4})\b")
+RESCUE_REG_MAX = 5
+
+
+def _cerca(text: str) -> bool:
+    for m in _CVE.finditer(text):
+        if _IDENTITY_SYSTEMS.search(text[max(0, m.start() - _CERCA): m.end() + _CERCA]):
+            return True
+    return False
+
+
 def rescue_identity_cves(candidates, kept, limit: int = RESCUE_MAX):
+    from agents.coverage_review import _VIGENCIA_RE
     kept_ids = {it.id for it in kept}
-    rescued = []
+    rescued = {"cve": [], "ato": [], "reg": []}
+    topes = {"cve": limit, "ato": RESCUE_ATO_MAX, "reg": RESCUE_REG_MAX}
     for it in candidates:
         if it.id in kept_ids:
             continue
-        text = f"{it.title or ''} {it.content or ''}"
-        if _CVE.search(text) and _IDENTITY_SYSTEMS.search(text):
-            rescued.append(it)
-            if len(rescued) >= limit:
-                break
-    if rescued:
-        logger.info("Rescate de identidad + CVE: %d entrada(s) vuelven al ranking: %s",
-                    len(rescued), "; ".join((it.title or "")[:70] for it in rescued))
-    return list(kept) + rescued
+        title = it.title or ""
+        text = f"{title} {it.content or ''}"
+        if _CVE.search(text) and (_IDENTITY_SYSTEMS.search(title) or _cerca(text)):
+            regla = "cve"
+        elif _ATO_TITULO.search(title):
+            regla = "ato"
+        elif _REGULADOR_LATAM.search(text) and _VIGENCIA_RE.search(text):
+            regla = "reg"
+        else:
+            continue
+        if len(rescued[regla]) < topes[regla]:
+            rescued[regla].append(it)
+    nombres = {"cve": "identidad + CVE", "ato": "toma de cuentas", "reg": "regulador de LatAm con vigencia"}
+    for regla, items in rescued.items():
+        if items:
+            logger.info("Rescate de %s: %d entrada(s) vuelven al ranking: %s", nombres[regla], len(items),
+                        "; ".join((it.title or "")[:70] for it in items))
+    return list(kept) + [it for items in rescued.values() for it in items]
 
 class NewsAnalyzer(BaseAnalyzer):
     """Analyzes news articles with extended thinking and map-reduce batching."""

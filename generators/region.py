@@ -17,7 +17,7 @@ LATAM_MEDIOS = {"ciberseguridad latam", "el economista", "diario gestión", "la 
                 "el país", "r3d", "derechos digitales", "teletica", "diario financiero", "iupana",
                 "bloomberg línea"}
 LATAM_PAISES = re.compile(r"\b(méxico|mexic|latinoam|españa|colombia|argentina|chile|perú|peru|costa rica|"
-                          r"guatemala|ecuador|uruguay|paraguay|bolivia|venezuela|panamá|reniec|banxico|"
+                          r"guatemala|ecuador|uruguay|paraguay|bolivia|venezuela|panamá|brasil|brazil|reniec|banxico|"
                           r"condusef|cnbv|inai|aepd|incibe|indecopi)\w*", re.I)
 
 

@@ -158,9 +158,16 @@ def latam_reserves(candidates: Iterable[Tuple[str, AnalyzedItem]],
     El redactor elige entre ellas: en el replay del 11 dic el puntaje más alto era una
     alerta de consumo (stickers de WhatsApp, 84) y la de más peso, las reglas de Open
     Banking de la CNBV (74)."""
+    # 16 dic: nunca una entrada de solo titular (La Paz llegó sin texto y salió ambigua).
     region = [a for cat, a in candidates
-              if cat != "research" and (a.importance_score or 0) >= min_score and _es_latinoamerica(a)]
+              if cat != "research" and (a.importance_score or 0) >= min_score and _es_latinoamerica(a)
+              and _con_texto(a)]
     return sorted(region, key=lambda a: -(a.importance_score or 0))[:n]
+
+
+def _con_texto(a: AnalyzedItem) -> bool:
+    """Más texto que el título (mismo criterio que la zona gris)."""
+    return len(" ".join((a.item.content or "").split())) > len(a.item.title or "") + 80
 
 
 def latam_reserve(candidates: Iterable[Tuple[str, AnalyzedItem]],
@@ -536,6 +543,12 @@ def apply_latam_slot(edition: Edition, content: str, reserva_id: Any,
         return False
     def puntaje(n: EditionNote) -> float:
         return float(by_id[n.item_id][1].importance_score or 0) if n.item_id in by_id else 0.0
+    # 16 dic: no sale una nota con más puntaje que la reserva (Emirates NBD, 80, salió por La Paz, 74).
+    cambiables = [n for n in cambiables if puntaje(n) <= puntaje(nota)]
+    if not cambiables:
+        logger.info("Lugar de Latinoamérica: la reserva (%.0f) tiene menos puntaje que las notas cambiables; no entra",
+                    puntaje(nota))
+        return False
     sale = min(cambiables, key=lambda n: (rango[n.senal], puntaje(n)))
     i = edition.notas.index(sale)
     edition.notas[i] = nota
@@ -775,7 +788,8 @@ def parse_coherence(content: str, texts: Dict[str, str]) -> List[Dict[str, str]]
                            campo, ", ".join(sorted(perdidos)), antes[:300], despues[:300])
             continue
         if len(despues) > max(2 * len(antes), len(antes) + 300):
-            logger.warning("Coherencia: ajuste ignorado en %s (reescribía de más)", campo)
+            logger.warning("Coherencia: ajuste ignorado en %s (reescribía de más) · antes=%r · despues=%r",
+                           campo, antes[:300], despues[:300])
             continue
         edits.append({"campo": campo, "antes": antes, "despues": despues,
                       "motivo": _clip(raw.get("motivo"), 200)})
@@ -1119,8 +1133,47 @@ async def build_edition(
     else:
         edition = await reconcile_derived(async_client, prompt_accessor, edition, by_id,
                                           derived or {}, target_date, max_notes, linked=linked)
-    return await final_edit(async_client, prompt_accessor, edition, derived or {},
-                            target_date, max_notes, linked=linked, by_id=by_id)
+    edition = await final_edit(async_client, prompt_accessor, edition, derived or {},
+                               target_date, max_notes, linked=linked, by_id=by_id)
+    align_principal(edition, derived or {}, target_date)
+    return edition
+
+
+_PRINCIPAL = "#### Lo principal\n"
+_CAMBIA = "\n\n#### Lo que cambia\n"
+
+
+def align_principal(edition: "Edition", derived: Dict[str, str], target_date: str) -> bool:
+    """«Lo principal» trata la nota del titular, en código (16 dic: el titular por
+    cobertura pasó a Redsys y «Lo principal» siguió con vCenter; el ajuste del editor se
+    descartó por largo). El texto anterior pasa, entero y con sus enlaces, a la primera
+    viñeta de «Lo que cambia». Devuelve True si agregó el ajuste."""
+    if not edition.notas or "executive_summary" not in (derived or {}):
+        return False
+    texto = apply_edits(dict(derived), edition.ajustes).get("executive_summary", "")
+    i = texto.find(_PRINCIPAL)
+    j = texto.find(_CAMBIA, i + 1) if i >= 0 else -1
+    if i < 0 or j < 0:
+        logger.warning("Lo principal: el resumen no tiene las secciones esperadas; no se alinea")
+        return False
+    cuerpo = texto[i + len(_PRINCIPAL):j].strip()
+    nota = edition.notas[0]
+    if f"#item-{nota.item_id}" in cuerpo or not cuerpo:
+        return False
+    enlace = f"/?date={target_date}&category={nota.category}#item-{nota.item_id}"
+    nuevo = f"[{nota.title}]({enlace}). {_first_sentences(nota.que_paso, 2)}".strip()
+    antes = texto[i:j + len(_CAMBIA)]
+    despues = f"{_PRINCIPAL}{nuevo}{_CAMBIA}- {cuerpo}\n"
+    edition.ajustes = list(edition.ajustes or []) + [{
+        "campo": "executive_summary", "antes": antes, "despues": despues,
+        "motivo": "«Lo principal» = titular (código)"}]
+    logger.info("Lo principal: pasa a la nota del titular %s; el anterior va a «Lo que cambia»", nota.item_id)
+    return True
+
+
+def _first_sentences(texto: str, n: int) -> str:
+    partes = re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ«\"(])", (texto or "").strip())
+    return " ".join(partes[:n]).strip()
 
 
 

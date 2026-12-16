@@ -646,6 +646,11 @@ class ResearchGatherer(BaseGatherer):
                     # Enlaces relativos (datatracker del IETF: "/doc/draft-…/"; 20 nov).
                     url = urljoin(feed_url, entry.get('link', '') or '')
                     author = entry.get('author', entry.get('dc_creator', 'Unknown'))
+                    # 16 dic (S1): en el datatracker del IETF el autor del evento puede ser
+                    # quien revisó el borrador («Reviewer: Mark Nottingham» en OAuth 2.1),
+                    # no quien lo escribió. Para el datatracker no se pone autor.
+                    if 'datatracker.ietf.org' in (feed_url or '') or 'datatracker.ietf.org' in url:
+                        author = ''
                     tags = [tag.term for tag in entry.get('tags', []) if getattr(tag, 'term', None)]
 
                     # 30 nov: correos automáticos del datatracker del IETF sin novedad

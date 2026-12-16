@@ -208,3 +208,115 @@ class RetirarNotaTest(unittest.TestCase):
             self.assertEqual([n["item_id"] for n in out["edition"]["notas"]], ["a"])
             self.assertEqual(out["reparaciones"][-1]["notas_retiradas"], ["b"])
             self.assertTrue(re_.apply_patch(patch, day).get("sin_cambios"))
+
+
+class Regresion16DicTest(unittest.TestCase):
+    def test_brasil_cuenta(self):
+        nota = _nota("bb", "media", title="19 extensiones de Firefox buscan robar credenciales de clientes corporativos de Banco do Brasil")
+        nota.url = "https://thehackernews.com/x"
+        self.assertTrue(en._nota_es_latinoamerica(nota, {}))
+
+    def test_solo_titular_no_es_reserva(self):
+        t = "Convocan en La Paz a un amparo colectivo contra el registro de líneas celulares"
+        a = _a("lp", 74, title=t, country="MX")
+        a.item.content = t
+        self.assertEqual(en.latam_reserves([("news", a)]), [])
+
+    def test_no_saca_una_nota_con_mas_puntaje(self):
+        notas = [_nota("p", "alta"), _nota("en", "media", title="Emirates NBD")]
+        by_id = {"p": ("news", _a("p", 90)), "en": ("news", _a("en", 80)),
+                 "mx": ("news", _a("mx", 74, country="MX"))}
+        ed = en.Edition(notas=notas)
+        self.assertFalse(en.apply_latam_slot(ed, json.dumps({"notas": [], "nota_reserva": _raw("mx")}),
+                                             ["mx"], by_id, 2))
+        self.assertEqual([n.item_id for n in ed.notas], ["p", "en"])
+
+
+class LoPrincipalTest(unittest.TestCase):
+    def test_alinea_con_el_titular_y_conserva_el_anterior(self):
+        from agents.edition_notes import apply_edits, align_principal
+        es = ("#### Lo principal\nSegún The Register, [vCenter](/?date=2026-12-16&category=news#item-v) cayó.\n\n"
+              "#### Lo que cambia\n- **Citrix**: algo.\n")
+        nota = _nota("r", "alta", title="Redsys reconoce una intrusión")
+        nota.que_paso = "Redsys confirmó una intrusión. Pudo robar datos de 500.000 tarjetas. Más detalle."
+        ed = en.Edition(titular="Redsys", notas=[nota, _nota("v", "alta")])
+        self.assertTrue(align_principal(ed, {"executive_summary": es}, "2026-12-16"))
+        out = apply_edits({"executive_summary": es}, ed.ajustes)["executive_summary"]
+        self.assertIn("#### Lo principal\n[Redsys reconoce una intrusión](/?date=2026-12-16&category=news#item-r). "
+                      "Redsys confirmó una intrusión. Pudo robar datos de 500.000 tarjetas.\n\n#### Lo que cambia\n"
+                      "- Según The Register, [vCenter]", out)
+        self.assertIn("- **Citrix**", out)
+        self.assertFalse(align_principal(ed, {"executive_summary": out}, "2026-12-16"))
+
+
+class Arreglos16DicTest(unittest.TestCase):
+    def test_rastreadores(self):
+        from generators.json_generator import _safe_url
+        self.assertEqual(_safe_url("https://oem.com.mx/x?fbclid=AbC&utm_source=fb&id=3"), "https://oem.com.mx/x?id=3")
+        self.assertEqual(_safe_url("https://a.com/x"), "https://a.com/x")
+
+    def test_oem(self):
+        from generators.source_names import display_source
+        self.assertEqual(display_source("El Sol de México", "https://oem.com.mx/elsudcaliforniano/local/x"),
+                         "El Sudcaliforniano")
+        self.assertEqual(display_source("El Sol de México", "https://oem.com.mx/elsoldetlaxcala/x"), "El Sol de Tlaxcala")
+        self.assertEqual(display_source("El Sol de México", "https://oem.com.mx/elsoldemexico/x"), "El Sol de México")
+
+
+class Rescates16DicTest(unittest.TestCase):
+    def _it(self, i, title, content=""):
+        return SimpleNamespace(id=i, title=title, content=content)
+
+    def test_reglas_de_rescate(self):
+        from agents.analyzers.news_analyzer import rescue_identity_cves
+        hh = self._it("hh", "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks", "x")
+        spei = self._it("sp", "¿Acepta transferencia?", "A partir de este martes 15 de diciembre, según el Banco de México (Banxico).")
+        ruido = self._it("sw", "New China-linked spyware can outlast reboots",
+                         "CVE-2026-1111 " + "y" * 400 + " the malware also steals OAuth tokens")
+        cve = self._it("vc", "vCenter auth bypass", "CVE-2026-123903 lets attackers take the SSO directory")
+        ids = [it.id for it in rescue_identity_cves([hh, spei, ruido, cve], [])]
+        self.assertEqual(sorted(ids), ["hh", "sp", "vc"])
+
+    def test_banxico_en_prensa_acepta_transferencias(self):
+        from agents.gatherers.regulator_sources import RegulatorSpec, _on_topic
+        spec = RegulatorSpec("MX", "Banxico en prensa", "", None, "Banxico")
+        self.assertTrue(_on_topic("Banxico cambia las transferencias bancarias desde este 14 de diciembre", spec))
+        self.assertFalse(_on_topic("Banxico recorta la tasa de interés", spec))
+        otra = RegulatorSpec("MX", "Coppel", "", None, "Coppel")
+        self.assertFalse(_on_topic("Coppel cambia las transferencias", otra))
+
+
+class SeguimientosDeEntradasTest(unittest.TestCase):
+    def _web(self, t):
+        from pathlib import Path
+        d = Path(t) / "data" / "2026-12-11"
+        d.mkdir(parents=True)
+        (d / "summary.json").write_text(json.dumps({
+            "executive_summary": "- **IBC**: [reporta brecha](/?date=2026-12-11&category=news#item-ab1c).",
+            "edition": {"notas": []}}))
+        (d / "news.json").write_text(json.dumps({"items": [
+            {"id": "ab1c", "title": "International Bancshares Corporation reporta brecha de datos", "url": "https://a/1",
+             "summary": ""},
+            {"id": "f5", "title": "Avisos de F5", "url": "https://a/2", "summary": "CVE-2026-1234 en BIG-IP"},
+            {"id": "ml", "title": "Mercado Libre bloquea agentes", "url": "https://a/3", "summary": ""}]}))
+        return t
+
+    def test_entradas_visibles_por_nombre_y_todas_por_cve(self):
+        import tempfile
+        from agents.continuity.entities import previous_entries, posible_seguimiento
+        with tempfile.TemporaryDirectory() as t:
+            pool = previous_entries(self._web(t), "2026-12-16")
+            self.assertEqual(len(pool), 3)
+            ibc = posible_seguimiento("Atacante roba datos de un banco de Texas International Bancshares learned",
+                                      "https://b/1", pool, {}, titulo="Atacante roba datos de un banco de Texas")
+            self.assertEqual(ibc["item_id"], "ab1c")
+            f5 = posible_seguimiento("Zero-day en F5: CVE-2026-1234", "https://b/2", pool, {}, titulo="Zero-day en F5")
+            self.assertEqual(f5["item_id"], "f5")
+            # «Mercado Libre» solo estaba en la lista, no en el resumen: no basta el nombre.
+            self.assertIsNone(posible_seguimiento("Mercado Libre deberá explicar una deuda", "https://b/3", pool, {},
+                                                  titulo="Mercado Libre deberá explicar una deuda"))
+
+    def test_distintivos(self):
+        from agents.continuity.entities import distintivos
+        self.assertEqual(distintivos("Texas y Ofcom multan; FTC investiga"), set())
+        self.assertEqual(distintivos("AU10TIX y HashiCorp, EVE Online"), {"au10tix", "hashicorp", "eve online"})

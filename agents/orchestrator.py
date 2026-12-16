@@ -2042,8 +2042,13 @@ class MainOrchestrator:
     def _mark_possible_followups(self, category_reports) -> None:
         """2 dic: pista sin IA de seguimiento (mismo hecho con otro nombre o medio)."""
         try:
-            from .continuity.entities import frecuencias, posible_seguimiento, previous_notes
+            from .continuity.entities import (frecuencias, posible_seguimiento, previous_entries,
+                                              previous_notes)
             notas = previous_notes(self.web_dir, self.target_date or "")
+            # 18 dic (paso 5e): también lo que salió en el resumen y los temas.
+            ya = {str(n.get("item_id")) for n in notas}
+            notas += [e for e in previous_entries(self.web_dir, self.target_date or "")
+                      if str(e.get("item_id")) not in ya]
             if not notas:
                 return
             pares = []
@@ -2056,7 +2061,7 @@ class MainOrchestrator:
             for a, texto in pares:
                 if getattr(a, "continuation", None) is not None:
                     continue
-                pista = posible_seguimiento(texto, a.item.url, notas, df)
+                pista = posible_seguimiento(texto, a.item.url, notas, df, titulo=a.item.title or "")
                 if pista:
                     if a.item.metadata is None:
                         a.item.metadata = {}

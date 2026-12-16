@@ -86,6 +86,37 @@ _ADELANTE_ES = re.compile(r"\b(adelanta|adelantó|acelera|aceleró|anticipa|anti
 _ATRAS_ES = re.compile(r"\b(aplaza|aplazó|retrasa|retrasó|pospone|pospuso|demora)\b", re.I)
 
 
+_POOL: Dict[str, Any] = {}
+
+
+def _seguimientos_a_revisar(summary: Dict[str, Any], notas: List[Dict[str, Any]]):
+    for i, n in enumerate(notas):
+        yield f"summary.json:edition.notas[{i}]", str(n.get("que_paso") or ""), n.get("item_id")
+    for linea in str(summary.get("executive_summary") or "").splitlines():
+        if linea.lstrip().startswith("- "):
+            for m in ENLACE.finditer(linea):
+                yield "summary.json:executive_summary", linea, m.group(3)
+
+
+def _pista_seguimiento(day_dir: Path, item: Dict[str, Any]):
+    try:
+        from agents.continuity.entities import posible_seguimiento, previous_entries, previous_notes
+    except Exception:  # noqa: BLE001 - el lint corre también sin el paquete
+        return None
+    clave = str(day_dir)
+    if clave not in _POOL:
+        web_dir, fecha = str(day_dir.parent.parent), day_dir.name
+        notas = previous_notes(web_dir, fecha)
+        ya = {str(n.get("item_id")) for n in notas}
+        _POOL[clave] = notas + [e for e in previous_entries(web_dir, fecha) if str(e.get("item_id")) not in ya]
+    titulo = str(item.get("title") or "")
+    texto = f"{titulo} {str(item.get('content') or '')[:2500]}"
+    pista = posible_seguimiento(texto, str(item.get("url") or ""), _POOL[clave], {}, titulo=titulo)
+    if pista and str(pista.get("motivo", "")).startswith(("misma URL", "mismo CVE", "en los dos títulos")):
+        return pista
+    return None
+
+
 def lint(day_dir: Path) -> List[Dict[str, str]]:
     found: List[Dict[str, str]] = []
 
@@ -162,6 +193,17 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
         if item and item.get("continuation") and not str(n.get("que_paso") or "").lower().startswith("seguimiento"):
             add("seguimiento_sin_marca", f"summary.json:edition.notas[{i}]",
                 str((item.get("continuation") or {}).get("original_date") or ""))
+    # 18 dic (paso 5e): el mismo cruce sin IA que la continuidad (misma URL, mismo CVE o
+    # un nombre distintivo en los dos títulos, contra las notas y las entradas de las 3
+    # ediciones anteriores), para las notas y las viñetas del resumen.
+    for donde, texto, item_id in _seguimientos_a_revisar(summary, notas):
+        if "seguimiento" in texto.lower():
+            continue
+        item = next((it for cat in CATEGORIAS for it in (docs.get(f"{cat}.json") or {}).get("items") or []
+                     if str(it.get("id")) == str(item_id)), None)
+        pista = _pista_seguimiento(day_dir, item) if item else None
+        if pista:
+            add("seguimiento_sin_marca", donde, f"{pista['fecha']} · {pista['motivo']}"[:160])
     # 30 nov: un «Qué pasó» terminó a media palabra («…solo ll…»).
     for i, n in enumerate(notas):
         for campo in ("que_paso", "por_que_importa", "pregunta_de_fondo"):

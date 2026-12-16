@@ -92,6 +92,10 @@ def display_source(name: str, url: str = "") -> str:
 
     cleaned = clean_source(_PAGE_PREFIX.sub("", (name or "").strip())).rstrip(" .,;:")
     host = (urlparse(url or "").hostname or "").lower().removeprefix("www.")
+    if host == "oem.com.mx":  # 16 dic: Google News da «El Sol de México» para todo OEM
+        cabecera = _oem(url)
+        if cabecera:
+            return cabecera
     m = _MEDIUM.match(cleaned)
     if m:  # "Stories by X on Medium": blog de autor, se cita por su nombre
         return f"{m.group(1).strip()} (Medium)"
@@ -105,6 +109,30 @@ def display_source(name: str, url: str = "") -> str:
         if cleaned.lower() in GENERIC or _FEED_WORD.search(cleaned):
             return host
     return cleaned
+
+
+_OEM = {"elsoldemexico": "El Sol de México", "elsudcaliforniano": "El Sudcaliforniano",
+        "laprensa": "La Prensa", "esto": "Esto", "elheraldodechihuahua": "El Heraldo de Chihuahua",
+        "elheraldodetabasco": "El Heraldo de Tabasco", "eloccidental": "El Occidental",
+        "diariodechihuahua": "Diario de Chihuahua", "noticiasdelsoldelalaguna": "Noticias de El Sol de la Laguna"}
+_OEM_SOL = {"tlaxcala": "Tlaxcala", "puebla": "Puebla", "hidalgo": "Hidalgo", "toluca": "Toluca",
+            "cuernavaca": "Cuernavaca", "tampico": "Tampico", "sanluis": "San Luis", "zacatecas": "Zacatecas",
+            "durango": "Durango", "irapuato": "Irapuato", "leon": "León", "salamanca": "Salamanca",
+            "sinaloa": "Sinaloa", "acapulco": "Acapulco", "orizaba": "Orizaba", "cordoba": "Córdoba",
+            "tulancingo": "Tulancingo", "lalaguna": "La Laguna", "sanjuandelrio": "San Juan del Río",
+            "queretaro": "Querétaro", "morelia": "Morelia", "parral": "Parral", "cuautla": "Cuautla",
+            "mazatlan": "Mazatlán"}
+
+
+def _oem(url: str) -> str:
+    """Cabecera de OEM por la primera parte de la ruta (oem.com.mx/elsudcaliforniano/…)."""
+    from urllib.parse import urlparse
+    seg = (urlparse(url or "").path.strip("/").split("/") or [""])[0].lower()
+    if seg in _OEM:
+        return _OEM[seg]
+    if seg.startswith("elsolde") and seg[7:] in _OEM_SOL:
+        return f"El Sol de {_OEM_SOL[seg[7:]]}"
+    return ""
 
 
 def clean_source(name: str) -> str:

@@ -223,7 +223,8 @@ Devuelve solo JSON:
 # no llegó al resumen. Esas entradas pasan por la zona gris desde 40 y van primero.
 ZONA_VIGENCIA_MIN = float(os.getenv("ZONA_GRIS_VIGENCIA_MIN", "40"))
 _VIGENCIA_RE = re.compile(
-    r"entr(?:a|ar[aá]|an|ar[aá]n|[oó]) en vigor|a partir del? (?:pr[oó]ximo )?\d{1,2} de [a-z]+|"
+    r"entr(?:a|ar[aá]|an|ar[aá]n|[oó]) en vigor|a partir (?:de )?(?:hoy|ma[nñ]ana)|"
+    r"a partir del? (?:este |el )?(?:pr[oó]ximo )?(?:(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo) )?\d{1,2} de [a-z]+|"
     r"desde (?:el )?\d{1,2} de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|"
     r"takes? effect|comes? into force|effective (?:on|from|as of)", re.I)
 
