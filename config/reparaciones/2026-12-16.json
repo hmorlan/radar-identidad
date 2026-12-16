@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-16",
+  "motivo": "Revisión editorial del 16 dic (Fable 5.2), verificada por Claude contra el texto completo del artefacto fuentes y el texto recolectado: «Lo principal» no era el titular y la viñeta de Redsys remitía a él; la nota de La Paz (lugar fijo de Latinoamérica) solo tenía el título, salía como verificada, sin marca de seguimiento, con rastreador en la URL y con el medio equivocado; International Bancshares y AU10TIX eran seguimientos sin marca; Athene se describía con un documento que nadie leyó; la nueva fase de Token Status List no estaba en los resúmenes; detalles omitidos de vCenter, Vite, pasaportes y el borrador Per-Call Proof; autor de OAuth 2.1 (era el revisor); traducción, títulos con medio, «esta semana» y texto alternativo.",
+  "fuentes": [
+    "Artefacto fuentes de la corrida 49748543033 (texto completo de las notas 1, 3, 4, 5, 6 y 7)",
+    "Texto recolectado de The Register (439d4ff17821) y American Banker (3168468b5d3f)",
+    "news.json del 11 dic (69ad3a4813fc) y del 14 dic (777df32d1f20, nota; social 5d42fcadb583)",
+    "Log de la corrida 49748543033: «Lugar de Latinoamérica: … reemplaza a 'Emirates NBD …' (media, 80)»"
+  ],
+  "aviso": "Tras la revisión editorial marcamos seguimientos, ajustamos atribuciones y añadimos datos y reservas que traían las fuentes.",
+  "cambios": [
+    "Resumen: «Lo principal» pasa a ser Redsys, el titular; vCenter se atribuye a Hive Pro y pasa a «Lo que cambia».",
+    "Nota (La Paz): es seguimiento del 14 de diciembre, la fuente es El Sudcaliforniano y queda como no verificada contra la fuente.",
+    "Resumen y temas: International Bancshares y AU10TIX se marcan como seguimiento; el banco no dice cuántos clientes están afectados ni si pagó.",
+    "Resumen, temas y Redes (Athene): la brecha asistida por IA se atribuye al post de Risky Business; el documento de la SEC no se ha revisado.",
+    "Resumen, temas e Investigación: Token Status List ya pasó a revisión final en el RFC Editor.",
+    "Nota (vCenter): se añade que el atacante robó la clave de firma SAML y la maestra de Kerberos, el caso en Japón y la fecha del plazo de CISA.",
+    "Nota (Vite): se añade el plazo de CISA y se separa nuestra recomendación de la de la fuente.",
+    "Notas (pasaportes y Per-Call Proof): qué sustituye la comparecencia y quién firma el borrador.",
+    "Investigación: OAuth 2.1 ya no muestra como autor a quien solo revisó el borrador; se ajusta una traducción.",
+    "Noticias y portada: títulos sin el nombre del medio, «en estos dos días» y texto alternativo de la imagen."
+  ],
+  "reemplazos": [
+    {
+      "antes": "#### Lo principal\nSegún **The Register**, un atacante no identificado y asistido por IA explotó en **VMware vCenter** un [fallo que permite eludir la autenticación](/?date=2026-12-16&category=news#item-439d4ff17821) (**CVE-2026-123903**), tomó el directorio SSO y robó la clave de firma **SAML** (la que firma las aserciones de identidad que aceptan los servicios conectados), lo que permitiría falsificar identidades.",
+      "despues": "#### Lo principal\n**Redsys**, la plataforma de pagos con la que trabaja la mayoría de los bancos españoles, [reconoció una intrusión](/?date=2026-12-16&category=news#item-885e85c9bf09) en su servicio de pagos por internet durante el Black Friday que pudo robar el número, la caducidad y el CVV de unas **500.000** tarjetas; según elDiario.es, la empresa lo detectó el 30 de noviembre y no lo hizo público hasta la noche del lunes 14.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "#### Lo que cambia\n- **Citrix NetScaler**:",
+      "despues": "#### Lo que cambia\n- **VMware vCenter**: según **Hive Pro**, citada por The Register, un atacante no identificado y asistido por IA explotó un [fallo que permite eludir la autenticación](/?date=2026-12-16&category=news#item-439d4ff17821) (**CVE-2026-123903**), tomó el directorio SSO y robó la clave de firma **SAML** (la que firma las aserciones de identidad que aceptan los servicios conectados), lo que permitiría falsificar identidades.\n- **Citrix NetScaler**:",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **Redsys (España)**: [informó que un ciberataque](/?date=2026-12-16&category=news#item-885e85c9bf09) pudo robar el número, la caducidad y el CVV de unas **500.000** tarjetas (detalles en «Lo principal»).\n",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Además, **Athene** comunicó a la **SEC** una [brecha que describe como asistida por IA](/?date=2026-12-16&category=social#item-e38cff343b10), en un documento escueto que no aclara si hubo abuso de credenciales o de identidades.",
+      "despues": "Además, según Catalin Cimpanu (Risky Business) en Bluesky, **Athene** comunicó a la **SEC** una [brecha asistida por IA](/?date=2026-12-16&category=social#item-e38cff343b10); el radar aún no ha revisado el documento.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Athene [comunicó a la SEC una brecha](/?date=2026-12-16&category=social#item-e38cff343b10) que describe como asistida por IA, sin aclarar si hubo abuso de credenciales, y un trabajo",
+      "despues": "Según Catalin Cimpanu (Risky Business), Athene [comunicó a la SEC una brecha](/?date=2026-12-16&category=social#item-e38cff343b10) asistida por IA, y un trabajo",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Aparte, se cita un aviso de **Athene** a la **SEC** [sobre una brecha](/?date=2026-12-16&category=social#item-e38cff343b10) que la empresa describe como asistida por IA. El documento es escueto y no aclara si hubo abuso de credenciales o identidades.",
+      "despues": "Aparte, Catalin Cimpanu (Risky Business) señala un aviso de **Athene** a la **SEC** [sobre una brecha](/?date=2026-12-16&category=social#item-e38cff343b10) asistida por IA; el radar aún no ha revisado el documento."
+    },
+    {
+      "antes": "- **International Bancshares**: según **American Banker**, un atacante que se hizo pasar por empleado [robó datos de clientes](/?date=2026-12-16&category=news#item-3168468b5d3f) de este banco de Texas. Después, el atacante exigió dinero para mantenerlos en privado.",
+      "despues": "- **International Bancshares (seguimiento del 11 de diciembre)**: según **American Banker**, un atacante que se hizo pasar por empleado [robó datos de clientes](/?date=2026-12-16&category=news#item-3168468b5d3f) de este banco de Texas; el banco supo del robo por el propio atacante, que le exigió dinero, y no dice cuántos clientes están afectados ni si pagó.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Según American Banker, un atacante que se hizo pasar por empleado [robó datos de clientes](/?date=2026-12-16&category=news#item-3168468b5d3f) de International Bancshares en Texas, y después exigió dinero para mantenerlos en privado.",
+      "despues": "En seguimiento de lo reseñado el 11 de diciembre, según American Banker, un atacante que se hizo pasar por empleado [robó datos de clientes](/?date=2026-12-16&category=news#item-3168468b5d3f) de International Bancshares en Texas y luego le exigió dinero; el banco no dice cuántos clientes están afectados ni si pagó.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Un boletín difundido en Bluesky recoge además la intrusión en AU10TIX, proveedor de verificación de identidad, lo que afecta directamente a la confianza en los servicios de verificación.",
+      "despues": "Según el boletín Risky Bulletin, que la vuelve a mencionar tras lo reseñado el 14 de diciembre, AU10TIX, proveedor de verificación de identidad, [sufrió una intrusión](/?date=2026-12-16&category=social#item-0c6ea72a49da); el boletín no da más detalles.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "un boletín [recoge la intrusión](/?date=2026-12-16&category=social#item-0c6ea72a49da) en **AU10TIX**, proveedor de verificación de identidad. Es el elemento más directamente ligado a la confianza digital, junto a otros incidentes",
+      "despues": "el boletín Risky Bulletin [vuelve a mencionar la intrusión](/?date=2026-12-16&category=social#item-0c6ea72a49da) en **AU10TIX**, proveedor de verificación de identidad, ya reseñada el 14 de diciembre y aún sin detalles, junto a otros incidentes"
+    },
+    {
+      "antes": "- Según El Sol de México: [Convocan en La Paz a un amparo colectivo contra el registro de líneas celulares](/?date=2026-12-16&category=news#item-071c2e4ad3b0).",
+      "despues": "- **México, líneas celulares (seguimiento del 14 de diciembre)**: según El Sudcaliforniano, en La Paz se [convocó a un amparo colectivo](/?date=2026-12-16&category=news#item-071c2e4ad3b0) contra el registro de líneas celulares.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Según El Sol de México, se convocó a un amparo colectivo en La Paz",
+      "despues": "Según El Sudcaliforniano, se convocó a un amparo colectivo en La Paz",
+      "archivos": [
+        "news.json"
+      ]
+    },
+    {
+      "antes": "el grupo **OAuth** trabaja en el borrador **Token Status List (TSL)**, que [define",
+      "despues": "el borrador **Token Status List (TSL)**, del grupo **OAuth**, ya está en la cola del RFC Editor y pasó a revisión final antes de publicarse como RFC; [define",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "; ninguno es todavía un estándar cerrado.",
+      "despues": "; ninguno de los tres es todavía un RFC publicado.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "y [Token Status List](/?date=2026-12-16&category=research#item-d9e472906af5), y un trabajo",
+      "despues": "y [Token Status List](/?date=2026-12-16&category=research#item-d9e472906af5), este ya en revisión final en el RFC Editor, y un trabajo",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "CWT e ISO mdoc. Todos son borradores, no estándares cerrados.",
+      "despues": "CWT e ISO mdoc, y ya pasó a revisión final en el RFC Editor. Todos son borradores, aún no RFC publicados."
+    },
+    {
+      "antes": "Esta semana se explotaron componentes de autenticación",
+      "despues": "En estos dos días se explotaron componentes de autenticación"
+    },
+    {
+      "antes": "verificación de conocimiento negligible",
+      "despues": "verificación de conocimiento despreciable (negligible-knowledge)",
+      "archivos": [
+        "research.json"
+      ]
+    },
+    {
+      "antes": "el plazo para terminación ocho - El Sol de Tlaxcala",
+      "despues": "el plazo para terminación ocho",
+      "archivos": [
+        "news.json"
+      ]
+    },
+    {
+      "antes": "EUDI Wallet - Interfax-Ukraine",
+      "despues": "EUDI Wallet",
+      "archivos": [
+        "news.json"
+      ]
+    },
+    {
+      "antes": "se gira hacia un ladrón encapuchado que saca un fajo de tarjetas con chip de un saco, mientras una hebra de fibra óptica une uno de sus ojos con una caja sellada de tarjetas de reemplazo.",
+      "despues": "se gira hacia dos figuras encapuchadas: una sostiene tarjetas con chip junto a un saco abierto y otra abre una caja de tarjetas de reemplazo, mientras unas hebras doradas salen de uno de sus ojos hacia ellas.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Reviewer: Mark Nottingham",
+      "despues": "Reviewer: Mark Nottingham",
+      "archivos": [
+        "research.json"
+      ]
+    },
+    {
+      "antes": "Mark Nottingham",
+      "despues": "",
+      "archivos": [
+        "research.json"
+      ]
+    }
+  ],
+  "notas": {
+    "439d4ff17821": {
+      "que_paso": "Un atacante asistido por IA aún sin identificar, y posiblemente otros, explotaron la vulnerabilidad crítica CVE-2026-123903 (CVSS 9.8) del VMware Directory Service, para la que Broadcom pide actualizar a una versión corregida de vCenter; CISA la añadió a su catálogo de vulnerabilidades explotadas conocidas con el viernes 18 de diciembre como plazo de parche para las agencias federales de EE. UU. Según una alerta de Hive Pro del 10 de diciembre recogida por The Register, cinco días después del parche de Broadcom y a partir de una prueba de concepto publicada en GitHub, el atacante obtuvo sin autenticarse, en menos de un segundo, privilegios de administrador sobre el directorio SSO de un vCenter expuesto a internet y sin parchear, y creó una cuenta de administrador («Service Monitor») que le permite seguir entrando aunque luego se aplique el parche. Después volcó el directorio SSO (más de 1.500 entradas) y robó la clave privada de firma SAML del servicio de tokens (STS) y la clave maestra de Kerberos. Según Hive Pro, al parecer ya le ocurrió al menos a una organización en Japón; Broadcom no respondió de inmediato a The Register."
+    },
+    "e3593f5ba020": {
+      "que_paso": "Según la firma de inteligencia de amenazas Lupovis, unos atacantes explotan la vulnerabilidad CVE-2026-140097 (CVSS 9.1) del servidor de desarrollo de Vite para instalar un implante que roba credenciales de inicio de sesión de Claude Code, tokens de autenticación de Codex y tokens OAuth de Google usados por Antigravity y Gemini CLI, además de buscar credenciales de servicios en la nube y configuraciones de Kubernetes. El implante intenta llegar a root mediante sudo sin contraseña o el socket de Docker, planta una clave SSH pública para mantener el acceso y roba la clave SSH privada; Lupovis identificó tres versiones en siete horas del 12 de diciembre, con 48 direcciones de relevo en 39 redes de 20 países, y dice que esta actividad es distinta de otra campaña contra Vite que sigue desde noviembre. CISA la incluyó el 11 de diciembre en su catálogo de vulnerabilidades explotadas conocidas y dio a las agencias federales de EE. UU. hasta el 14 de diciembre para corregirla.",
+      "por_que_importa": "Las credenciales de los asistentes de programación con IA dan acceso a todo lo que el desarrollador autorizó, y en cuentas con privilegios elevados el implante busca llegar a root y dejar persistencia por SSH. Conviene tratarlas como credenciales privilegiadas: actualizar a una versión corregida de Vite, no exponer servidores de desarrollo en redes no confiables, investigar los equipos que pudieron quedar comprometidos y, si lo estuvieron, revocar y reemitir sus tokens."
+    },
+    "d9e472906af5": {
+      "titulo": "Token Status List, del grupo OAuth del IETF, entra en la revisión final del RFC Editor"
+    },
+    "ac80f7427e1a": {
+      "que_paso": "Un borrador individual presentado al IETF (draft-lee-wimse-local-tool-call-proof, versión 02), firmado por cuatro autores de la empresa surcoreana SSenStone y no adoptado por ningún grupo de trabajo, define una prueba por llamada para cuando un agente de IA invoca herramientas locales en el mismo equipo, por ejemplo mediante el transporte stdio de MCP. El texto parte de que esos canales quedan fuera de la autorización basada en HTTP y de que las credenciales reutilizables suelen estar en la memoria del agente. En su propuesta, una «autoridad de llamadas» que corre fuera del proceso del agente evalúa la política y emite una prueba de un solo uso y vida corta, ligada al servidor de herramientas, al nombre exacto de la herramienta y a sus argumentos; el servidor rechaza las invocaciones sin una prueba válida."
+    },
+    "8852eb0aab0d": {
+      "que_paso": "El Departamento de Estado de EE. UU. anunció el 11 de diciembre un piloto, en vigor desde el 16 de noviembre por un aviso en el Federal Register y hasta el 20 de noviembre de 2027 salvo prórroga, que permite a ciertos solicitantes de primer pasaporte, como ciudadanos naturalizados, y a adultos cuyo pasaporte no puede renovarse por la vía habitual hacer todo el trámite en línea; inicialmente podrían calificar más de tres millones de personas. Según Biometric Update, el solicitante empieza en America.gov con preguntas preliminares de elegibilidad y pasa a Login.gov, que verifica su identidad con un documento aceptable (el piloto excluye las licencias de conducir móviles), su número de Seguro Social, su domicilio, una prueba de vida (liveness detection) y una comparación facial con la foto del documento. La comparecencia presencial se sustituye por esa verificación biométrica, comprobaciones electrónicas de los registros de ciudadanía y un video grabado."
+    },
+    "071c2e4ad3b0": {
+      "que_paso": "Seguimiento del 14 de diciembre: según El Sudcaliforniano, en La Paz se convocó a un amparo colectivo contra el registro de líneas celulares. El amparo es el recurso judicial con el que, en México, se pide a un tribunal que frene un acto de autoridad que se considera contrario a derechos.",
+      "source": "El Sudcaliforniano",
+      "verificacion": "sin_verificar",
+      "url": "https://oem.com.mx/elsudcaliforniano/local/convocan-a-amparo-colectivo-contra-registro-de-lineas-celulares-en-la-paz-31543905"
+    }
+  },
+  "items": {
+    "071c2e4ad3b0": {
+      "url": "https://oem.com.mx/elsudcaliforniano/local/convocan-a-amparo-colectivo-contra-registro-de-lineas-celulares-en-la-paz-31543905"
+    }
+  }
+}
