@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-18",
+  "motivo": "Revisión editorial del 18 dic (Fable 5.2), verificada por Claude contra el texto completo del artefacto fuentes y el texto recolectado: la nota de Chile omitía que la indicación ya fue aprobada en comisión y que la doble autenticación ya es obligatoria por norma de la CMF, y su viñeta era el título con el nombre de fuente crudo; la pregunta de fondo de PSD3 repetía la tesis de un proveedor de fraude citado en la fuente; fechas en UTC o de recolección (DEUTZ, Spherical Cow); Banco do Brasil, ya nota del 16 dic, aparecía como novedad; FTC y Redis decían más de lo que respaldan las fuentes recolectadas; Booking.com exageraba lo expuesto; frases de proceso sobre el RFC 10092; viñeta de Workload Identity Practices sin hecho nuevo; título de Redes con URL cortada y matiz de fechas en SAP.",
+  "fuentes": [
+    "Artefacto fuentes de la corrida 50252491916 (texto completo de las 8 notas)",
+    "Texto recolectado de BleepingComputer (6cc26e4bc132, con el título del comunicado de la FTC en «También lo cubren») y SecurityWeek (5484cb58c7a1, con los títulos de BleepingComputer e Infosecurity Magazine)",
+    "news.json del 16 dic (nota 37d3fe05bb3d, Banco do Brasil) y research.json del 16 dic (160ff17503a4, Spherical Cow, publicado el 15 dic según el feed)"
+  ],
+  "aviso": "Tras la revisión editorial precisamos la nota de Chile, fechas, atribuciones y el alcance de algunos datos.",
+  "cambios": [
+    "Nota y resumen (Chile): la indicación ya fue aprobada en la comisión de Hacienda del Senado, y la doble autenticación ya es obligatoria por una norma de la CMF.",
+    "Nota (PSD3): nueva pregunta de fondo sobre lo que el cliente debe demostrar para recuperar su dinero.",
+    "Nota (DEUTZ): la fuente es del 15 de diciembre.",
+    "Resumen (FTC y Google): según la FTC, Google pagará 1.000 millones de dólares para cerrar los cargos; se quitan detalles que no pudimos confirmar.",
+    "Resumen y temas (Redis): el cambio de la clave de firma se relaciona con el ataque a sus sistemas de compilación, no con los respaldos.",
+    "Resumen y temas (Booking.com): lo expuesto son datos de documentos, imágenes de la verificación y sus resultados.",
+    "Noticias y temas: se quita la mención de las extensiones de Firefox contra Banco do Brasil, ya reseñadas el 16 de diciembre.",
+    "Resumen e Investigación: qué define el RFC 10092; se quita la viñeta de Workload Identity Practices, sin novedades desde el 11 de diciembre.",
+    "Redes: se quita la mención del blog de Spherical Cow, que no es una entrada de Redes; título sin enlace cortado.",
+    "Noticias: el blog de Spherical Cow es del 15 de diciembre; título sin el nombre del sitio.",
+    "Nota (SAP NetWeaver): la explotación empezó alrededor de un mes después del parche."
+  ],
+  "reemplazos": [
+    {
+      "antes": "- Según Diario Financiero Online: [CMF y Banco Central de Chile advierten sobre fijar en ley la doble autenticación para compras en internet](/?date=2026-12-18&category=news#item-1232bab7a811).",
+      "despues": "- **Chile**: según **Diario Financiero**, la **CMF** y el **Banco Central** [objetaron por oficio](/?date=2026-12-18&category=news#item-1232bab7a811) una indicación de la reforma **MK4**, aprobada el lunes 14 por la comisión de Hacienda del Senado, que fijaría en la ley la doble autenticación para compras en internet con tarjeta; hoy la exige una norma de la CMF (NCG 538) y piden que siga ahí para poder ajustarla.",
+      "archivos": ["summary.json"]
+    },
+    {
+      "antes": "Diario Financiero Online",
+      "despues": "Diario Financiero",
+      "archivos": ["news.json"]
+    },
+    {
+      "antes": "2026-12-16T00:39:46",
+      "despues": "2026-12-15T18:39:46"
+    },
+    {
+      "antes": "2026-12-18T02:05:51.921057",
+      "despues": "2026-12-15T04:00:00"
+    },
+    {
+      "antes": "\n- Investigadores identificaron **19** complementos maliciosos de **Firefox** dirigidos a credenciales de clientes corporativos de **Banco do Brasil**.",
+      "despues": ""
+    },
+    {
+      "antes": " Además, investigadores hallaron 19 complementos maliciosos de Firefox dirigidos a credenciales de clientes corporativos de Banco do Brasil.",
+      "despues": ""
+    },
+    {
+      "antes": "según **BleepingComputer**, la **FTC** busca un acuerdo con **Google** que incluye una multa de 1.000 millones de dólares y la acusa de [haber activado por defecto](/?date=2026-12-18&category=news#item-6cc26e4bc132) **Gemini** para menores de 13 años sin avisar a sus padres ni pedir su consentimiento, incumpliendo **COPPA** (la ley estadounidense de privacidad infantil en línea).",
+      "despues": "según la **FTC**, **Google** pagará una multa récord de 1.000 millones de dólares para [cerrar los cargos](/?date=2026-12-18&category=news#item-6cc26e4bc132) de haber incumplido **COPPA** (la ley estadounidense de privacidad infantil en línea) al activar **Gemini** por defecto para niños.",
+      "archivos": ["summary.json"]
+    },
+    {
+      "antes": "y obtuvo respaldos de clientes, por lo que la empresa cambió su clave de firma.",
+      "despues": "y obtuvo respaldos de bases de datos de clientes; según **Infosecurity Magazine**, la empresa cambió además su clave de firma tras el ataque a sus sistemas de compilación.",
+      "archivos": ["summary.json"]
+    },
+    {
+      "antes": "y obtener respaldos de clientes, lo que llevó a la empresa a cambiar su clave de firma.",
+      "despues": "y obtener respaldos de clientes; la empresa cambió además su clave de firma tras el ataque a sus sistemas de compilación.",
+      "archivos": ["summary.json"]
+    },
+    {
+      "antes": "documentos oficiales y fotografías de usuarios",
+      "despues": "datos de documentos de identidad, imágenes enviadas en la verificación y sus resultados"
+    },
+    {
+      "antes": " El aviso solo indica la publicación, sin detalles nuevos sobre el contenido.",
+      "despues": " Define cómo conservar la identidad y la autorización al cruzar dominios de confianza que usan OAuth 2.0, con un JWT authorization grant obtenido mediante Token Exchange.",
+      "archivos": ["summary.json"]
+    },
+    {
+      "antes": " El aviso recibido solo indica la publicación, así que aquí no se detalla su contenido.",
+      "despues": " Define cómo conservar la identidad y la autorización al cruzar dominios de confianza que usan OAuth 2.0, con un JWT authorization grant obtenido mediante Token Exchange."
+    },
+    {
+      "antes": "El texto recibido solo dice 'RFC published' y enlaza al documento del IETF. Por el título, la publicación trata de cómo propagar identidad y autorización OAuth a través de varios dominios. El extracto no incluye detalles técnicos adicionales.",
+      "despues": "el IETF publicó el RFC 10092, que define cómo conservar la identidad y la autorización al cruzar dominios de confianza que usan OAuth 2.0, con un JWT authorization grant obtenido mediante Token Exchange."
+    },
+    {
+      "antes": "\n  - El borrador *Workload Identity Practices*, que [recoge prácticas de la industria](/?date=2026-12-18&category=research#item-89d6f320dae1) para dar identidad a *workloads* (servicios y procesos que se ejecutan en contenedores y en la nube), ya se reseñó el 11 de diciembre.",
+      "despues": "",
+      "archivos": ["summary.json"]
+    },
+    {
+      "antes": ", mientras el borrador del IETF Workload Identity Practices, que [recoge prácticas para dar identidad](/?date=2026-12-18&category=research#item-89d6f320dae1) a cargas de trabajo, ya se reseñó el 11 de diciembre.",
+      "despues": ".",
+      "archivos": ["summary.json"]
+    },
+    {
+      "antes": "La conversación gira en torno a la **identidad de agentes de IA**, la seguridad de la infraestructura de autenticación y el uso de IA por parte de los atacantes.\n\n- **Agentes de IA e identidad:** **Heather Flanagan**, en **Spherical Cow**, propone siete preguntas que las empresas deberían plantear a sus proveedores de IA sobre la identidad, la autorización y la interoperabilidad de los agentes; ya se reseñó el 16 de diciembre.\n",
+      "despues": "La conversación gira en torno a la seguridad de la infraestructura de autenticación, el uso de IA por parte de los atacantes y la protección de menores.\n\n"
+    },
+    {
+      "antes": " | Spherical Cow Consulting",
+      "despues": "",
+      "archivos": ["news.json"]
+    },
+    {
+      "antes": " El contenido recibido aparece truncado.",
+      "despues": "",
+      "archivos": ["news.json"]
+    },
+    {
+      "antes": " https://krebsonsecurity.com/2026/...",
+      "despues": ""
+    },
+    {
+      "antes": "casi un mes después de que SAP publicara el parche",
+      "despues": "alrededor de un mes después de que SAP publicara el parche",
+      "archivos": ["summary.json"]
+    }
+  ],
+  "notas": {
+    "1232bab7a811": {
+      "que_paso": "Según Diario Financiero, una indicación aprobada el lunes 14 de diciembre por la comisión de Hacienda del Senado de Chile, en la discusión de la reforma al mercado de capitales (MK4), generó reparos de la Comisión para el Mercado Financiero (CMF) y del Banco Central, que los enviaron por oficio al presidente de la comisión. La indicación obliga al emisor a confirmar las compras por internet con tarjeta mediante autenticación reforzada (una clave de un solo uso o una validación biométrica, combinada con otro factor distinto e independiente) y, en caso de reclamo, a probar que la obtuvo antes de autorizar la operación. La doble autenticación ya es obligatoria en Chile por una norma de la CMF (NCG 538), exigible en casos clave desde julio de 2026; las autoridades advierten que fijarla en la ley podría rigidizar la regulación y dificultar su adaptación ante la evolución tecnológica y de los fraudes.",
+      "source": "Diario Financiero",
+      "url": "https://www.df.cl/mercados/bolsa-monedas/mk4-indicacion-sobre-doble-autenticacion-para-compras-en-internet-levanta"
+    },
+    "6dd9b3b2d712": {
+      "pregunta_de_fondo": "¿Qué tendrá que demostrar el cliente para recuperar su dinero cuando el estafador se hizo pasar por su banco?"
+    }
+  },
+  "items": {
+    "1232bab7a811": {
+      "url": "https://www.df.cl/mercados/bolsa-monedas/mk4-indicacion-sobre-doble-autenticacion-para-compras-en-internet-levanta"
+    }
+  }
+}
