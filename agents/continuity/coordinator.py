@@ -355,6 +355,15 @@ class ContinuityCoordinator:
                     continue
                 seen_ids.add(item.item.id)
                 if item.continuation and item.continuation.should_demote:
+                    # 18 dic: una repetición que el curador baja (Banco do Brasil, nota
+                    # del 16 dic) tampoco va a los temas ni al resumen ejecutivo como si
+                    # fuera nueva.
+                    if str(getattr(item.continuation, "continuation_type", "")) == "rehash":
+                        meta = item.item.metadata if isinstance(item.item.metadata, dict) else {}
+                        fresh = dict(meta.get("freshness") or {}) if isinstance(meta.get("freshness"), dict) else {}
+                        fresh["exclude_from_summaries"] = True
+                        meta["freshness"] = fresh
+                        item.item.metadata = meta
                     original = item.importance_score
                     if original > self.DEMOTED_SCORE_CAP:
                         item.importance_score = min(

@@ -331,3 +331,41 @@ class Frescura18DicTest(unittest.TestCase):
         c = _title_entities("HashiCorp confirma que la brecha afectó a clientes")
         d = _title_entities("HashiCorp suspende HCP Terraform")
         self.assertEqual((c & d) - _ENTITY_GENERIC, {"hashicorp"})
+
+
+class ElContextoTest(unittest.TestCase):
+    def _ctx(self):
+        a = _a("c1", 60, title="Nvidia y Megaspeed")
+        a.item.metadata = {"medios_distintos": 5}
+        b = _a("c2", 55, title="Otra historia")
+        b.item.metadata = {"medios_distintos": 4}
+        return [a, b]
+
+    def test_candidatas_por_medios(self):
+        ctx = self._ctx()
+        copia = _a("c3", 90); copia.item.metadata = {"medios_distintos": 6, "copia_de": "c1"}
+        pocos = _a("c4", 90); pocos.item.metadata = {"medios_distintos": 2}
+        news = SimpleNamespace(all_items=ctx + [copia, pocos], top_items=[])
+        self.assertEqual([a.item.id for a in en.contexto_candidates({"news": news})], ["c1", "c2"])
+
+    def test_seccion_antes_de_que_vigilar_y_valida(self):
+        from agents.edition_notes import apply_edits
+        es = "#### Lo principal\nX.\n\n#### Qué vigilar\n- Y."
+        ed = en.Edition(notas=[_nota("c2", "media")])
+        content = json.dumps({"notas": [], "contexto": [
+            {"id": "c1", "que_paso": "Según Reuters, Megaspeed habría desviado GPU a clientes sin verificar su identidad.",
+             "pregunta": "¿Quién verifica a quién renta el cómputo?"},
+            {"id": "c2", "que_paso": "Según X, es nota y no debe entrar aquí.", "pregunta": "¿Por qué no?"},
+            {"id": "zz", "que_paso": "Según Y, no es candidata y no debe entrar aquí.", "pregunta": "¿Por qué no?"}]})
+        n = en.apply_contexto(ed, content, self._ctx(), {"executive_summary": es}, "2026-12-21")
+        self.assertEqual(n, 1)
+        out = apply_edits({"executive_summary": es}, ed.ajustes)["executive_summary"]
+        self.assertIn("#### El contexto\n- [Según Reuters, Megaspeed habría desviado GPU a clientes sin verificar su identidad]"
+                      "(/?date=2026-12-21&category=news#item-c1). *¿Quién verifica a quién renta el cómputo?*\n\n"
+                      "#### Qué vigilar", out)
+
+    def test_contexto_vacio(self):
+        ed = en.Edition(notas=[_nota("a", "alta")])
+        self.assertEqual(en.apply_contexto(ed, json.dumps({"notas": [], "contexto": []}), self._ctx(),
+                                           {"executive_summary": "x"}, "2026-12-21"), 0)
+        self.assertEqual(ed.ajustes, [])

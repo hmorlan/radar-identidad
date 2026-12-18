@@ -177,6 +177,97 @@ def latam_reserve(candidates: Iterable[Tuple[str, AnalyzedItem]],
     return opciones[0] if opciones else None
 
 
+# «El contexto» (paso 5c, decisión 10 del 7 dic; entra el lunes 21): hasta 3 historias que
+# cubren muchos medios, que no son nota y que tienen un ángulo indirecto pero plausible de
+# confianza. Las candidatas las elige el código por medios distintos (paso 5); el redactor
+# escoge en la misma llamada de notas y el editor final las revisa con el texto completo.
+CONTEXTO_MIN_MEDIOS = int(os.getenv("CONTEXTO_MIN_MEDIOS", "3"))
+CONTEXTO_CANDIDATAS = 6
+CONTEXTO_MAX = 3
+
+
+def contexto_on() -> bool:
+    return os.getenv("CONTEXTO", "1") != "0"
+
+
+def contexto_candidates(category_reports: Dict[str, CategoryReport]) -> List[AnalyzedItem]:
+    news = category_reports.get("news")
+    out = []
+    for a in (news.all_items if news else []) or []:
+        meta = a.item.metadata if isinstance(a.item.metadata, dict) else {}
+        fresh = meta.get("freshness") if isinstance(meta.get("freshness"), dict) else {}
+        if meta.get("copia_de") or fresh.get("exclude_from_summaries") or fresh.get("exclude_from_top"):
+            continue
+        if a.continuation and a.continuation.should_demote:
+            continue
+        if int(meta.get("medios_distintos") or 0) >= CONTEXTO_MIN_MEDIOS:
+            out.append(a)
+    out.sort(key=lambda a: (-int(a.item.metadata.get("medios_distintos") or 0), -(a.importance_score or 0)))
+    return out[:CONTEXTO_CANDIDATAS]
+
+
+def _contexto_context(candidates: List[Tuple[str, AnalyzedItem]], ctx: List[AnalyzedItem]) -> str:
+    """El contexto de las notas con las candidatas de «El contexto» marcadas."""
+    ids_cand = {a.item.id for _, a in candidates}
+    solo = [("news", a) for a in ctx if a.item.id not in ids_cand]
+    records = json.loads(candidates_context(list(candidates) + solo))
+    marcados = {a.item.id: a for a in ctx}
+    for r in records:
+        if r["id"] in marcados:
+            r["candidato_contexto"] = True
+            r["medios_distintos"] = int(marcados[r["id"]].item.metadata.get("medios_distintos") or 0)
+            if r["id"] not in ids_cand:
+                r["solo_contexto"] = True
+    return json.dumps(records, ensure_ascii=False, indent=1)
+
+
+def apply_contexto(edition: "Edition", content: str, ctx: List[AnalyzedItem], derived: Dict[str, str],
+                   target_date: str) -> int:
+    """Valida «contexto» y agrega la sección al resumen ejecutivo como un ajuste, antes
+    del editor final para que la revise contra el texto completo. Devuelve cuántas."""
+    try:
+        raws = _parse(content, ("notas",)).get("contexto") or []
+    except Exception:  # noqa: BLE001
+        return 0
+    validos = {a.item.id: a for a in ctx}
+    notas = {n.item_id for n in edition.notas}
+    lineas, usados = [], set()
+    for raw in raws if isinstance(raws, list) else []:
+        if not isinstance(raw, dict):
+            continue
+        iid = str(raw.get("id") or "")
+        que = " ".join(str(raw.get("que_paso") or "").split())
+        pregunta = " ".join(str(raw.get("pregunta") or "").split())
+        if iid not in validos or iid in notas or iid in usados:
+            continue
+        if not (40 <= len(que) <= 260 and que[-1:] in ".!?") or not (15 <= len(pregunta) <= 200 and pregunta.endswith("?")):
+            logger.warning("El contexto: entrada descartada por formato: %s", iid)
+            continue
+        usados.add(iid)
+        enlace = f"/?date={target_date}&category=news#item-{iid}"
+        lineas.append(f"- [{que[:-1]}]({enlace}){que[-1]} *{pregunta}*")
+        if len(lineas) >= CONTEXTO_MAX:
+            break
+    if not lineas:
+        logger.info("El contexto: sin historias (%d candidatas)", len(ctx))
+        return 0
+    texto = apply_edits(dict(derived or {}), edition.ajustes).get("executive_summary", "")
+    seccion = "#### El contexto\n" + "\n".join(lineas)
+    vigilar = re.search(r"^#{2,4}\s*Qu[eé] vigilar[^\n]*$", texto, re.M)
+    if vigilar and texto.count(vigilar.group(0)) == 1:
+        antes, despues = vigilar.group(0), seccion + "\n\n" + vigilar.group(0)
+    else:
+        cola = texto.rstrip()[-120:]
+        if not cola or texto.count(cola) != 1:
+            logger.warning("El contexto: no hay dónde insertar la sección")
+            return 0
+        antes, despues = cola, cola + "\n\n" + seccion
+    edition.ajustes = list(edition.ajustes or []) + [{
+        "campo": "executive_summary", "antes": antes, "despues": despues, "motivo": "«El contexto» (código)"}]
+    logger.info("El contexto: %d historia(s): %s", len(lineas), ", ".join(sorted(usados)))
+    return len(lineas)
+
+
 def collect_candidates(
     category_reports: Dict[str, CategoryReport],
     limits: Optional[Dict[str, int]] = None,
@@ -1079,12 +1170,23 @@ async def build_edition(
                       f"entrada para un lector profesional (una regulación, un estándar, un incidente con "
                       f"ángulo de identidad pesa más que una alerta de consumo), aunque no lo elijas entre tus "
                       f"notas; no lo repitas en \"notas\". El código decide si entra.")
+    ctx = contexto_candidates(category_reports) if contexto_on() else []
+    if ctx:
+        logger.info("El contexto: candidatas %s", "; ".join(
+            f"{a.item.id} ({a.item.metadata.get('medios_distintos')} medios, {a.importance_score or 0:.0f})" for a in ctx))
+        task_line += (" Además, en la clave \"contexto\" del mismo JSON (sección «El contexto»): de los candidatos con "
+                      "\"candidato_contexto\": true que NO uses como nota, elige hasta 3 que tengan un ángulo indirecto "
+                      "pero plausible sobre en quién o en qué confiamos (identidad, verificación, acceso, fraude, "
+                      "delegación). Para cada uno, un objeto {id, que_paso, pregunta}: que_paso es UNA frase atribuida "
+                      "(«Según …»), de 220 caracteres o menos, solo con lo que dice su contenido; pregunta es UNA "
+                      "pregunta para la identidad, de 160 caracteres o menos, sin afirmar efectos. Si ninguno tiene ese "
+                      "ángulo, devuelve una lista vacía. Los candidatos con \"solo_contexto\": true no pueden ser notas.")
     nonce = new_fence_nonce()
     try:
         with attempt_timeout(_edition_timeout()):
             response = await async_client.call_with_thinking(
                 messages=[{"role": "user", "content": build_fenced_user_message(
-                    candidates_context(candidates), nonce,
+                    _contexto_context(candidates, ctx) if ctx else candidates_context(candidates), nonce,
                     task_line=task_line)}],
                 system=build_hardened_system(notes_prompt, nonce, grounding=grounding),
                 profile=ThinkingLevel.DEEP,
@@ -1094,6 +1196,8 @@ async def build_edition(
         edition = parse_notes(response.content, by_id, max_notes)
         if reservas and edition.notas:
             apply_latam_slot(edition, response.content, [a.item.id for a in reservas], by_id, max_notes)
+        if ctx and edition.notas:
+            apply_contexto(edition, response.content, ctx, derived or {}, target_date)
     except Exception as e:  # noqa: BLE001
         logger.error("Notas de la edición fallaron: %s", e)
         return Edition(degradations=[f"notas: falló la redacción ({type(e).__name__})"])
