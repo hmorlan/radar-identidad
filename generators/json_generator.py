@@ -69,7 +69,18 @@ def _apply_code(line: str) -> str:
 # disponible solo contiene el título.»), que el lector veía en Noticias.
 _FRASE_INTERNA_RE = re.compile(
     r"\s*[^.!?]*\b(?:el texto disponible|solo contiene el t[ií]tulo|el texto recolectado|"
-    r"no se dispone del texto|la entrada solo incluye|el contenido disponible solo contiene|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \d+ candidatas|en lugar de 10\b|t[ií]tulo truncado en la fuente)[^.!?]*[.!?]?", re.IGNORECASE)
+    r"no se dispone del texto|la entrada solo incluye|el contenido disponible solo contiene|"
+    r"(?:el|la) (?:aviso|texto|contenido|extracto) recibid[oa]|el extracto (?:disponible|recibido)|"
+    r"la fuente solo incluye el t[ií]tulo|aparece truncad[oa]|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \d+ candidatas|en lugar de 10\b|t[ií]tulo truncado en la fuente)[^.!?]*[.!?]?", re.IGNORECASE)
+
+
+def _quitar_por_linea(texto: str) -> str:
+    """Igual que _quitar_frases_internas, línea por línea (los resúmenes de categoría
+    tienen viñetas y encabezados sin punto que la expresión se comería)."""
+    if not texto or not _FRASE_INTERNA_RE.search(texto):
+        return texto or ""
+    lineas = [_quitar_frases_internas(l) if _FRASE_INTERNA_RE.search(l) else l for l in texto.split("\n")]
+    return "\n".join(l for l in lineas if l.strip() not in ("-", "*"))
 
 
 def _quitar_frases_internas(texto: str) -> str:
@@ -311,7 +322,7 @@ class JSONGenerator:
         for category, report in category_reports.items():
             all_items, themes = self._published(category, report)
             top_items = self._published(category, {'all_items': report.get('top_items', [])})[0][:10]
-            category_summary = fix(report.get('category_summary', ''))
+            category_summary = _quitar_por_linea(fix(report.get('category_summary', '')))
             categories[category] = {
                 'count': len(all_items),
                 'category_summary': category_summary,
@@ -396,8 +407,8 @@ class JSONGenerator:
         self._unlinked = getattr(self, '_unlinked', 0)
         for category, report in category_reports.items():
             all_items, themes = self._published(category, report)
-            category_summary = self._unlink_missing(report.get('category_summary', ''),
-                                                    str(result.get('date', '') or ''), known)
+            category_summary = _quitar_por_linea(self._unlink_missing(report.get('category_summary', ''),
+                                                    str(result.get('date', '') or ''), known))
 
             category_data = {
                 'category': category,

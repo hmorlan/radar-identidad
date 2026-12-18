@@ -61,7 +61,7 @@ class ResumenTest(unittest.TestCase):
                   "source": "FCA (Reino Unido)", "category": "news"}]
         resumen = "#### Lo principal\nAlgo.\n\n#### Lo que cambia\n- Otra.\n\n#### Qué vigilar\nNada."
         out = ensure_latam_in_summary(resumen, notas, "2026-12-02")
-        self.assertIn("Según ABC: [Sanitas", out)
+        self.assertIn("**España**: según ABC, [Sanitas", out)
         self.assertLess(out.index("#item-f1"), out.index("#### Qué vigilar"))
         self.assertIn("#### Regulación, Latinoamérica y España", out)
         self.assertEqual(ensure_latam_in_summary(out, notas, "2026-12-02"), out)

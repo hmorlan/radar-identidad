@@ -60,6 +60,7 @@ PRIMARY_FOLLOWUP_WINDOW_DAYS = 7
 # How far back to search for prior coverage of a stale anchor fact.
 OLD_ANCHOR_LOOKBACK_DAYS = 45
 OLD_ANCHOR_MAX_LLM_CHECKS = int(os.getenv("OLD_ANCHOR_MAX_LLM_CHECKS", "10"))
+OLD_ANCHOR_SIN_REVISION_MAX = float(os.getenv("OLD_ANCHOR_SIN_REVISION_MAX", "85"))
 OLD_ANCHOR_LLM_ENABLED = os.getenv("OLD_ANCHOR_LLM_ENABLED", "true").lower() not in {"0", "false", "no"}
 
 # Minimum original score to bother checking (skip low-scoring items)
@@ -231,6 +232,16 @@ _ENTITY_STOP = {
     "the", "a", "an", "new", "how", "why", "what", "when", "after", "over", "this", "data",
     "breach", "security", "cyber", "ai", "el", "la", "los", "las", "un", "una", "nuevo",
     "nueva", "según", "tras", "cómo", "por", "qué", "eeuu", "ee", "uu",
+}
+
+
+# 18 dic: Hostile Harbor (92) se emparejó con la zero-day de Exchange del 9 dic solo por
+# «Microsoft». Una plataforma grande en el título no basta para decir que es el mismo hecho.
+_ENTITY_GENERIC = {
+    "microsoft", "google", "apple", "amazon", "aws", "meta", "openai", "anthropic", "windows",
+    "android", "ios", "chrome", "gmail", "azure", "office", "365", "m365", "linux", "github",
+    "cisa", "fbi", "nist", "ue", "eu", "us", "uk", "usa", "mfa", "sso", "oauth", "ia", "api",
+    "ftc", "doj", "sec", "nsa", "mexico", "méxico", "españa", "brasil",
 }
 
 
@@ -924,7 +935,8 @@ class StalenessChecker:
             # Woolworths por palabras genéricas (confirms, breach, data). Además de los 4
             # términos, el título de hoy y el anterior deben compartir una entidad
             # (nombre propio, sigla o CVE).
-            if not (_title_entities(item.item.title) & _title_entities(historical.get("title", ""))):
+            comunes = (_title_entities(item.item.title) & _title_entities(historical.get("title", ""))) - _ENTITY_GENERIC
+            if not comunes:
                 continue
 
             overlap_ratio = len(overlap) / max(1, min(len(today_terms), len(history_terms)))
@@ -942,6 +954,7 @@ class StalenessChecker:
                 "url": historical.get("url", ""),
                 "overlap_terms": sorted(overlap)[:20],
                 "overlap_ratio": round(overlap_ratio, 3),
+                "title_entities": sorted(comunes),
             })
 
         matches.sort(key=lambda match: (match["overlap_ratio"], match["date"]), reverse=True)
@@ -1747,9 +1760,12 @@ Mark stale_anchor=false when today's item has a concrete new action, release, fi
             matched_prior_items=matches,
         )
         if marked:
+            m0 = matches[0] if matches else {}
             logger.info(
                 f"STALE ANCHOR: [{category}] \"{item.item.title}\" — {reason}, "
-                f"score capped at {item.importance_score:.0f}"
+                f"score capped at {item.importance_score:.0f}; coincide con «{str(m0.get('title', ''))[:80]}» "
+                f"({m0.get('date', '')}) por {', '.join(m0.get('title_entities') or [])} · "
+                f"términos: {', '.join((m0.get('overlap_terms') or [])[:8])}"
             )
         return marked
 
@@ -1763,7 +1779,10 @@ Mark stale_anchor=false when today's item has a concrete new action, release, fi
         demoted = 0
         llm_checks = 0
 
-        for item in items:
+        # 18 dic: los cupos del editor se gastaban en el orden de la lista y Hostile
+        # Harbor (92) se topó sin revisión. Ahora van primero las de más puntaje, y una
+        # de 85 o más no se topa si el editor no la revisó.
+        for item in sorted(items, key=lambda it: -(it.importance_score or 0)):
             if item.importance_score < MIN_SCORE_THRESHOLD:
                 continue
             if self._is_excluded_from_top(item):
@@ -1780,15 +1799,24 @@ Mark stale_anchor=false when today's item has a concrete new action, release, fi
             # que un hecho nuevo sobre un tema ya cubierto (p. ej. Amazon y Meta
             # negocian levantar el bloqueo a Muse) entre como seguimiento y no
             # quede topado. Si el editor no responde, se respeta la heurística.
+            revisada = False
             if llm_checks < OLD_ANCHOR_MAX_LLM_CHECKS:
                 llm_checks += 1
                 verdict, reason = await self._adjudicate_old_anchor(item, matches, async_client)
                 if verdict is not None:
                     should_mark = verdict
+                    revisada = True
                 elif state == "ambiguous":
                     should_mark = False
 
             if not should_mark:
+                continue
+            if not revisada and (item.importance_score or 0) >= OLD_ANCHOR_SIN_REVISION_MAX:
+                logger.warning(
+                    f"STALE ANCHOR omitido: [{category}] \"{item.item.title}\" ({item.importance_score:.0f}) "
+                    f"sin revisión del editor; coincidía con «{matches[0].get('title', '')[:80]}» "
+                    f"por {', '.join(matches[0].get('title_entities') or [])}"
+                )
                 continue
 
             if self._mark_old_anchor_item(category, item, matches, reason):
@@ -1813,6 +1841,8 @@ Mark stale_anchor=false when today's item has a concrete new action, release, fi
             matches = self._find_old_anchor_matches(item)
             if self._old_anchor_candidate_state(item, matches, category) != "stale":
                 continue
+            if (item.importance_score or 0) >= OLD_ANCHOR_SIN_REVISION_MAX:
+                continue  # 18 dic: sin editor, una de 85 o más no se topa
 
             if self._mark_old_anchor_item(category, item, matches):
                 demoted += 1

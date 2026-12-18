@@ -96,6 +96,13 @@ def display_source(name: str, url: str = "") -> str:
         cabecera = _oem(url)
         if cabecera:
             return cabecera
+    # 18 dic: «Diario Financiero Online» (nombre del feed) frente a «Diario Financiero»
+    # (cabecera de la página). Si el host está en HOSTS y el feed solo añade «Online»,
+    # manda el nombre de la cabecera.
+    if cleaned.lower().endswith(" online") and host:
+        for h in (host, ".".join(host.split(".")[-2:])):
+            if h in HOSTS and HOSTS[h].lower() == cleaned.lower()[:-7].strip():
+                return HOSTS[h]
     m = _MEDIUM.match(cleaned)
     if m:  # "Stories by X on Medium": blog de autor, se cita por su nombre
         return f"{m.group(1).strip()} (Medium)"

@@ -33,7 +33,8 @@ INGLES = re.compile(r"\b(yesterday|as first reported|also flagged|following yest
                     r"continuing our coverage|according to)\b", re.I)
 INTERNOS = re.compile(r"(la etiqueta (de la fuente|del origen)|conviene verificar la jurisdicci|este ciclo|"
                       r"solo tiene \*{0,2}\w+\*{0,2} candidatos|se descartaron|indicada en el t[ií]tulo|queda detr[aá]s de|"
-                      r"el texto disponible solo contiene|el contenido disponible solo contiene|solo contiene el t[ií]tulo|empresa observada;|no guarda relaci[oó]n con el radar|"
+                      r"el texto disponible solo contiene|el contenido disponible solo contiene|(?:el|la) (?:aviso|texto|contenido|extracto) recibid[oa]|"
+                      r"la fuente solo incluye el t[ií]tulo|aparece truncad[oa]|solo contiene el t[ií]tulo|empresa observada;|no guarda relaci[oó]n con el radar|"
                       r"\bnota sobre [A-ZÁÉÍÓÚ][^:]{2,60} \(empresa|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \d+ candidatas|t[ií]tulo truncado en la fuente)", re.I)
 TITULO_SUFIJO = re.compile(r"(\s[-–|•]\s[A-ZÁÉÍÓÚ][\w .-]{1,30}$|\(\d{1,2}:\d{2}\s*h\)\s*$)")
 ENLACE = re.compile(r"/\?date=([0-9-]{10})&(?:amp;)?category=(\w+)#item-([0-9a-fA-F]+)")
@@ -197,7 +198,7 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
     # un nombre distintivo en los dos títulos, contra las notas y las entradas de las 3
     # ediciones anteriores), para las notas y las viñetas del resumen.
     for donde, texto, item_id in _seguimientos_a_revisar(summary, notas):
-        if re.search(r"seguimiento|ya rese[nñ]ad|rese[nñ]ad[oa] el \d", texto, re.I):
+        if re.search(r"seguimiento|ya rese[nñ]ad|rese[nñ]ad[oa] el \d|rese[nñ][oó]", texto, re.I):
             continue
         item = next((it for cat in CATEGORIAS for it in (docs.get(f"{cat}.json") or {}).get("items") or []
                      if str(it.get("id")) == str(item_id)), None)

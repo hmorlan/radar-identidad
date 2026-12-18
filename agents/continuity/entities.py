@@ -98,6 +98,12 @@ def distintivos(titulo: str) -> Set[str]:
         if sigla_corta or not (marca or len(palabras) >= 2):
             continue
         k = " ".join(p for p in _plano(raw).split() if p not in _COMUNES)
+        if " " not in k:
+            # 18 dic: «OpenID Connect» quedaba en «connect». Si queda una palabra, debe
+            # ser distintiva por sí misma (cifra, guion, mayúscula interna o sigla larga).
+            sola = next((w for w in palabras if _plano(w) == k), "")
+            if not (re.search(r"\d|-|[a-záéíóúñ][A-ZÁÉÍÓÚÑ]", sola) or (sola.isupper() and len(sola) >= 5)):
+                continue
         if len(k) >= 3:
             out.add(k)
     return out

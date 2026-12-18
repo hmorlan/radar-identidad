@@ -320,3 +320,14 @@ class SeguimientosDeEntradasTest(unittest.TestCase):
         from agents.continuity.entities import distintivos
         self.assertEqual(distintivos("Texas y Ofcom multan; FTC investiga"), set())
         self.assertEqual(distintivos("AU10TIX y HashiCorp, EVE Online"), {"au10tix", "hashicorp", "eve online"})
+
+
+class Frescura18DicTest(unittest.TestCase):
+    def test_microsoft_solo_no_es_el_mismo_hecho(self):
+        from agents.staleness_checker import _ENTITY_GENERIC, _title_entities
+        a = _title_entities("Approve one MFA prompt, and attackers could own your Microsoft 365 account in seconds")
+        b = _title_entities("Microsoft advierte de una zero-day explotada en Exchange")
+        self.assertEqual((a & b) - _ENTITY_GENERIC, set())
+        c = _title_entities("HashiCorp confirma que la brecha afectó a clientes")
+        d = _title_entities("HashiCorp suspende HCP Terraform")
+        self.assertEqual((c & d) - _ENTITY_GENERIC, {"hashicorp"})

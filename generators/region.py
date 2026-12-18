@@ -51,11 +51,53 @@ def is_latinoamerica(nota: Dict[str, Any]) -> bool:
 _SECCION = re.compile(r"^#{2,4}\s*[^\n]*latinoam[^\n]*$", re.I | re.M)
 
 
+_PAIS = {"mexico": "México", "méxico": "México", "brasil": "Brasil", "brazil": "Brasil",
+         "argentina": "Argentina", "chile": "Chile", "colombia": "Colombia", "peru": "Perú",
+         "perú": "Perú", "costa rica": "Costa Rica", "guatemala": "Guatemala", "ecuador": "Ecuador",
+         "uruguay": "Uruguay", "paraguay": "Paraguay", "bolivia": "Bolivia", "venezuela": "Venezuela",
+         "panamá": "Panamá", "españa": "España"}
+_PAIS_RE = re.compile(r"\b(" + "|".join(re.escape(k) for k in _PAIS) + r")\b", re.I)
+_SIGLA_PAIS = {"cnbv": "México", "banxico": "México", "condusef": "México", "cmf": "Chile",
+               "reniec": "Perú", "sbs": "Perú", "bcra": "Argentina", "aepd": "España", "incibe": "España"}
+_TLD_PAIS = {"mx": "México", "br": "Brasil", "ar": "Argentina", "cl": "Chile", "co": "Colombia",
+             "pe": "Perú", "cr": "Costa Rica", "uy": "Uruguay", "es": "España"}
+
+
+def _etiqueta(n: Dict[str, Any]) -> str:
+    texto = f"{n.get('title') or ''} {n.get('que_paso') or ''}"
+    m = _PAIS_RE.search(texto)
+    if m:
+        return _PAIS[m.group(1).lower()]
+    for sigla, pais in _SIGLA_PAIS.items():
+        if re.search(rf"\b{sigla}\b", texto, re.I):
+            return pais
+    host = (urlparse(str(n.get("url") or "")).hostname or "").lower()
+    return _TLD_PAIS.get(host.rsplit(".", 1)[-1], "")
+
+
+def _primera_frase(texto: str, tope: int = 280) -> str:
+    partes = re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ«\"(¿¡])", (texto or "").strip())
+    frase = partes[0].strip() if partes else ""
+    return frase if 40 <= len(frase) <= tope and frase[-1:] in ".!?" else ""
+
+
 def _bullet(n: Dict[str, Any], date: str) -> str:
+    """18 dic: la viñeta se redacta con la primera frase de «Qué pasó» (ya verificada) y el
+    país en negritas; antes era «Según X: [título]», que sonaba a plantilla. Si la frase es
+    muy larga o no termina, se usa el título."""
     from generators.source_names import display_source
+    enlace = f"/?date={date}&category={n.get('category') or 'news'}#item-{n.get('item_id')}"
     medio = display_source(str(n.get("source") or ""), str(n.get("url") or "")) or "la fuente"
-    return (f"- Según {medio}: [{str(n.get('title') or '').strip()}]"
-            f"(/?date={date}&category={n.get('category') or 'news'}#item-{n.get('item_id')}).")
+    etiqueta = _etiqueta(n) or medio
+    frase = _primera_frase(str(n.get("que_paso") or ""))
+    if frase:
+        if not re.match(r"(?i)seg[uú]n |seguimiento", frase):
+            primera = frase.split(" ", 1)[0]
+            if primera in ("El", "La", "Los", "Las", "Un", "Una", "En", "Con", "Tras", "Desde"):
+                frase = primera.lower() + frase[len(primera):]
+            frase = f"Según {medio}, {frase}"
+        return f"- **{etiqueta}**: [{frase[:-1]}]({enlace}){frase[-1]}"
+    return f"- **{etiqueta}**: según {medio}, [{str(n.get('title') or '').strip()}]({enlace})."
 
 
 def _insert(summary: str, section: re.Pattern, header: str, bullets: str) -> str:
