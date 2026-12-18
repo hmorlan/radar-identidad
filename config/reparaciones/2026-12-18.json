@@ -18,18 +18,23 @@
     "Resumen e Investigación: qué define el RFC 10092; se quita la viñeta de Workload Identity Practices, sin novedades desde el 11 de diciembre.",
     "Redes: se quita la mención del blog de Spherical Cow, que no es una entrada de Redes; título sin enlace cortado.",
     "Noticias: el blog de Spherical Cow es del 15 de diciembre; título sin el nombre del sitio.",
-    "Nota (SAP NetWeaver): la explotación empezó alrededor de un mes después del parche."
+    "Nota (SAP NetWeaver): la explotación empezó alrededor de un mes después del parche.",
+    "Resumen: Finlandia (SUPO y Signal) pasa de la sección regional a «Lo que cambia»."
   ],
   "reemplazos": [
     {
       "antes": "- Según Diario Financiero Online: [CMF y Banco Central de Chile advierten sobre fijar en ley la doble autenticación para compras en internet](/?date=2026-12-18&category=news#item-1232bab7a811).",
       "despues": "- **Chile**: según **Diario Financiero**, la **CMF** y el **Banco Central** [objetaron por oficio](/?date=2026-12-18&category=news#item-1232bab7a811) una indicación de la reforma **MK4**, aprobada el lunes 14 por la comisión de Hacienda del Senado, que fijaría en la ley la doble autenticación para compras en internet con tarjeta; hoy la exige una norma de la CMF (NCG 538) y piden que siga ahí para poder ajustarla.",
-      "archivos": ["summary.json"]
+      "archivos": [
+        "summary.json"
+      ]
     },
     {
       "antes": "Diario Financiero Online",
       "despues": "Diario Financiero",
-      "archivos": ["news.json"]
+      "archivos": [
+        "news.json"
+      ]
     },
     {
       "antes": "2026-12-16T00:39:46",
@@ -50,17 +55,23 @@
     {
       "antes": "según **BleepingComputer**, la **FTC** busca un acuerdo con **Google** que incluye una multa de 1.000 millones de dólares y la acusa de [haber activado por defecto](/?date=2026-12-18&category=news#item-6cc26e4bc132) **Gemini** para menores de 13 años sin avisar a sus padres ni pedir su consentimiento, incumpliendo **COPPA** (la ley estadounidense de privacidad infantil en línea).",
       "despues": "según la **FTC**, **Google** pagará una multa récord de 1.000 millones de dólares para [cerrar los cargos](/?date=2026-12-18&category=news#item-6cc26e4bc132) de haber incumplido **COPPA** (la ley estadounidense de privacidad infantil en línea) al activar **Gemini** por defecto para niños.",
-      "archivos": ["summary.json"]
+      "archivos": [
+        "summary.json"
+      ]
     },
     {
       "antes": "y obtuvo respaldos de clientes, por lo que la empresa cambió su clave de firma.",
       "despues": "y obtuvo respaldos de bases de datos de clientes; según **Infosecurity Magazine**, la empresa cambió además su clave de firma tras el ataque a sus sistemas de compilación.",
-      "archivos": ["summary.json"]
+      "archivos": [
+        "summary.json"
+      ]
     },
     {
       "antes": "y obtener respaldos de clientes, lo que llevó a la empresa a cambiar su clave de firma.",
       "despues": "y obtener respaldos de clientes; la empresa cambió además su clave de firma tras el ataque a sus sistemas de compilación.",
-      "archivos": ["summary.json"]
+      "archivos": [
+        "summary.json"
+      ]
     },
     {
       "antes": "documentos oficiales y fotografías de usuarios",
@@ -69,7 +80,9 @@
     {
       "antes": " El aviso solo indica la publicación, sin detalles nuevos sobre el contenido.",
       "despues": " Define cómo conservar la identidad y la autorización al cruzar dominios de confianza que usan OAuth 2.0, con un JWT authorization grant obtenido mediante Token Exchange.",
-      "archivos": ["summary.json"]
+      "archivos": [
+        "summary.json"
+      ]
     },
     {
       "antes": " El aviso recibido solo indica la publicación, así que aquí no se detalla su contenido.",
@@ -82,12 +95,16 @@
     {
       "antes": "\n  - El borrador *Workload Identity Practices*, que [recoge prácticas de la industria](/?date=2026-12-18&category=research#item-89d6f320dae1) para dar identidad a *workloads* (servicios y procesos que se ejecutan en contenedores y en la nube), ya se reseñó el 11 de diciembre.",
       "despues": "",
-      "archivos": ["summary.json"]
+      "archivos": [
+        "summary.json"
+      ]
     },
     {
       "antes": ", mientras el borrador del IETF Workload Identity Practices, que [recoge prácticas para dar identidad](/?date=2026-12-18&category=research#item-89d6f320dae1) a cargas de trabajo, ya se reseñó el 11 de diciembre.",
       "despues": ".",
-      "archivos": ["summary.json"]
+      "archivos": [
+        "summary.json"
+      ]
     },
     {
       "antes": "La conversación gira en torno a la **identidad de agentes de IA**, la seguridad de la infraestructura de autenticación y el uso de IA por parte de los atacantes.\n\n- **Agentes de IA e identidad:** **Heather Flanagan**, en **Spherical Cow**, propone siete preguntas que las empresas deberían plantear a sus proveedores de IA sobre la identidad, la autorización y la interoperabilidad de los agentes; ya se reseñó el 16 de diciembre.\n",
@@ -96,12 +113,16 @@
     {
       "antes": " | Spherical Cow Consulting",
       "despues": "",
-      "archivos": ["news.json"]
+      "archivos": [
+        "news.json"
+      ]
     },
     {
       "antes": " El contenido recibido aparece truncado.",
       "despues": "",
-      "archivos": ["news.json"]
+      "archivos": [
+        "news.json"
+      ]
     },
     {
       "antes": " https://krebsonsecurity.com/2026/...",
@@ -110,7 +131,23 @@
     {
       "antes": "casi un mes después de que SAP publicara el parche",
       "despues": "alrededor de un mes después de que SAP publicara el parche",
-      "archivos": ["summary.json"]
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **Finlandia**: según **CyberScoop**, el servicio de seguridad **SUPO** alertó de que la inteligencia rusa [intentó secuestrar cuentas](/?date=2026-12-18&category=news#item-b55055610824) de **Signal** y de otras apps de mensajería.\n",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "#### Lo que cambia\n- **FortiWeb y Keycloak**",
+      "despues": "#### Lo que cambia\n- **Finlandia y Signal**: según **CyberScoop**, el servicio de seguridad **SUPO** alertó de que la inteligencia rusa [intentó secuestrar cuentas](/?date=2026-12-18&category=news#item-b55055610824) de **Signal** y de otras apps de mensajería.\n- **FortiWeb y Keycloak**",
+      "archivos": [
+        "summary.json"
+      ]
     }
   ],
   "notas": {
