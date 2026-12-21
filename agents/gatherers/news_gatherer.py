@@ -12,7 +12,7 @@ from urllib.parse import urljoin, urlparse
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import feedparser
@@ -392,11 +392,13 @@ class NewsGatherer(BaseGatherer):
         if PIPELINE_PROXY_URL:
             session.proxies.update({"http": PIPELINE_PROXY_URL, "https": PIPELINE_PROXY_URL})
         try:
+            stats: Dict[str, Any] = {}
             found = collect_regulators(
                 self.empresas, self.start_time, self.end_time,
                 session=session, seen=seen, today=self.report_date,
-                max_per_spec=self.EMPRESAS_MAX,
+                max_per_spec=self.EMPRESAS_MAX, stats=stats,
             )
+            self._degradacion_google("empresas observadas", stats)
         except Exception as e:  # never let this source break the news phase
             logger.error(f"Watched-company collection failed: {e}")
             self.note_degradation("empresas observadas: falló la recolección")
@@ -432,6 +434,16 @@ class NewsGatherer(BaseGatherer):
             ))
         return items
 
+    def _degradacion_google(self, bloque: str, stats: Dict[str, Any]) -> None:
+        """21 dic: Google News dio 503 en todas las búsquedas y la recolección salió
+        «success». Si falla la mitad o más, queda como degradación (la ven el sitio, la
+        revisión técnica y el lint)."""
+        n, k = int(stats.get("consultas") or 0), int(stats.get("fallidas") or 0)
+        if n and k:
+            logger.warning(f"{bloque}: Google News no respondió en {k} de {n} búsquedas")
+        if n and k * 2 >= n:
+            self.note_degradation(f"{bloque}: Google News no respondió ({k} de {n} búsquedas)")
+
     def _collect_regulators(self) -> List[CollectedItem]:
         """Collect regulator press items as CollectedItems (source_type 'regulator')."""
         seen = SeenCache(Path(self.data_dir) / 'regulators_seen.json')
@@ -443,10 +455,12 @@ class NewsGatherer(BaseGatherer):
             logger.debug(f"Regulator {spec.label}: {found} items")
 
         try:
+            stats: Dict[str, Any] = {}
             found = collect_regulators(
                 self.regulators, self.start_time, self.end_time,
-                session=session, seen=seen, today=self.report_date, on_spec=note,
+                session=session, seen=seen, today=self.report_date, on_spec=note, stats=stats,
             )
+            self._degradacion_google("reguladores", stats)
         except Exception as e:  # never let this source break the news phase
             logger.error(f"Regulator collection failed: {e}")
             self.note_degradation("reguladores: falló la recolección")

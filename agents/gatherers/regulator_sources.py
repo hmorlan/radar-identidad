@@ -24,13 +24,14 @@ from __future__ import annotations
 import json
 import logging
 import math
+import os
 import re
 import time
 import urllib.parse
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Callable, Dict, Iterable, List, Optional
+from typing import Any, Callable, Dict, Iterable, List, Optional
 
 import feedparser
 import requests
@@ -318,7 +319,7 @@ def _on_topic(title: str, spec: "RegulatorSpec") -> bool:
     return bool(TOPIC_RE.search(clean_title(title)))
 
 
-_PAGOS_RE = re.compile(r"\bSPEI\b|transferencias?|\bCoDi\b|\bDiMo\b|c[oó]digo QR|banca (?:abierta|digital|m[oó]vil)|"
+_PAGOS_RE = re.compile(r"\bSPEI\b|\bPix\b|transferencias?|transfer[eê]ncias?|golpes?|\bCoDi\b|\bDiMo\b|c[oó]digo QR|banca (?:abierta|digital|m[oó]vil)|"
                        r"open banking", re.I)
 
 
@@ -350,6 +351,11 @@ def search_url(spec: RegulatorSpec, days: int) -> str:
         keywords = QUERY_KEYWORDS_EN if english else QUERY_KEYWORDS
         query = f"site:{spec.site} {keywords} when:{max(days, 1)}d"
     locale = "&hl=en-US&gl=US&ceid=US:en" if english else "&hl=es-419&gl=MX&ceid=MX:es-419"
+    if spec.country == "BR":  # 21 dic: Brasil en portugués (la edición de México no trae prensa brasileña)
+        locale = "&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+        if not spec.query:
+            query = (f"site:{spec.site} (golpe OR fraude OR segurança OR Pix OR autenticação OR "
+                     f"\"dados pessoais\" OR identidade) when:{max(days, 1)}d")
     return f"{GOOGLE_NEWS_SEARCH}?q={urllib.parse.quote(query)}{locale}"
 
 
@@ -467,6 +473,9 @@ class SeenCache:
             logger.warning(f"No se pudo guardar la caché de reguladores: {e}")
 
 
+_REINTENTABLES = {429, 502, 503, 504}
+
+
 def collect(
     specs: List[RegulatorSpec],
     start: datetime,
@@ -477,6 +486,8 @@ def collect(
     on_spec: Optional[Callable[[RegulatorSpec, int], None]] = None,
     pause: float = 0.3,
     max_per_spec: Optional[int] = None,
+    stats: Optional[Dict[str, Any]] = None,
+    _segunda_pasada: bool = False,
 ) -> List[RegulatorItem]:
     """Collect regulator items published in [start, end] (naive UTC datetimes).
 
@@ -489,6 +500,8 @@ def collect(
     days = math.ceil((end - start).total_seconds() / 86400) + 1
     items: List[RegulatorItem] = []
     seen_urls = set()
+    consultas: List[RegulatorSpec] = []
+    fallidas: List[RegulatorSpec] = []
 
     for spec in specs:
         found = 0
@@ -520,19 +533,22 @@ def collect(
             time.sleep(pause)
             continue
 
+        consultas.append(spec)
         try:
             resp = session.get(search_url(spec, days), timeout=30)
             # 2 dic: Google News devolvió 429 en Volaris y BCR; dos reintentos con pausa.
+            # 21 dic: también 502/503/504 (las 65 búsquedas dieron 503 ese lunes).
             for espera in (5, 15):
-                if getattr(resp, "status_code", 200) != 429:
+                if getattr(resp, "status_code", 200) not in _REINTENTABLES:
                     break
-                logger.info(f"Reguladores: 429 en {spec.label}, reintento en {espera} s")
+                logger.info(f"Reguladores: {resp.status_code} en {spec.label}, reintento en {espera} s")
                 time.sleep(espera)
                 resp = session.get(search_url(spec, days), timeout=30)
             resp.raise_for_status()
             feed = feedparser.parse(resp.content)
         except Exception as e:  # noqa: BLE001
             logger.warning(f"Reguladores: falló la búsqueda de {spec.label}: {e}")
+            fallidas.append(spec)
             if on_spec:
                 on_spec(spec, 0)
             continue
@@ -608,6 +624,25 @@ def collect(
             on_spec(spec, found)
         time.sleep(pause)
 
+    # 21 dic: si falla más de la mitad de las búsquedas (Google News caído o
+    # bloqueando), se espera y se repiten solo las fallidas, una vez.
+    if fallidas and not _segunda_pasada and len(fallidas) * 2 > len(consultas):
+        espera = float(os.getenv("GOOGLE_NEWS_REINTENTO_S", "150"))
+        logger.warning(f"Reguladores: fallaron {len(fallidas)} de {len(consultas)} búsquedas; "
+                       f"segunda pasada en {espera:.0f} s")
+        time.sleep(espera)
+        segunda: Dict[str, Any] = {}
+        mas = collect(fallidas, start, end, session=session, seen=seen, today=today, on_spec=on_spec,
+                      pause=pause, max_per_spec=max_per_spec, stats=segunda, _segunda_pasada=True)
+        for it in mas:
+            if it.url not in seen_urls:
+                seen_urls.add(it.url)
+                items.append(it)
+        fallidas = segunda.get("fallidas_specs", fallidas)
+    if stats is not None:
+        stats["consultas"] = len(consultas)
+        stats["fallidas"] = len(fallidas)
+        stats["fallidas_specs"] = fallidas
     return items
 
 

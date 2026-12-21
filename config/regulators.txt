@@ -41,6 +41,9 @@ CO | ColCERT | colcert.gov.co
 # ===== Argentina =====
 AR | BCRA | bcra.gob.ar | https://www.bcra.gob.ar/noticias/
 AR | AAIP (protección de datos) | argentina.gob.ar/aaip | https://www.argentina.gob.ar/aaip/noticias
+# 21 dic: Brasil cuenta como región desde el 16 dic y no tenía fuentes (Pix 2027, MED).
+BR | Banco Central do Brasil | bcb.gov.br
+BR | ANPD (protección de datos) | gov.br/anpd
 
 # ===== Chile =====
 CL | CMF | cmfchile.cl

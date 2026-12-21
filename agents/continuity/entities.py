@@ -90,6 +90,9 @@ def distintivos(titulo: str) -> Set[str]:
     Online, Sri Lanka). Una palabra sola (Texas, Ofcom, Deloitte) o una sigla corta
     (FTC, EFF) sale en demasiadas historias distintas."""
     out = set()
+    # 21 dic: marcas que empiezan con cifra (1Password) no las ve _NOMBRE.
+    for m in re.findall(r"\b\d+[A-ZÁÉÍÓÚÑ][A-Za-z0-9]{2,}\b", titulo or ""):
+        out.add(_plano(m))
     for m in _NOMBRE.findall(titulo or ""):
         raw = re.sub(r"\.[a-z]{2,4}$", "", m).strip()
         palabras = raw.split()
@@ -178,6 +181,29 @@ def previous_entries(web_dir: str, target_date: str, editions: int = 3,
                 out.append({"fecha": fecha, "item_id": it.get("id"), "categoria": cat,
                             "titulo": it.get("title"), "url": it.get("url"), "huellas": h,
                             "tipo": "entrada", "visible": visible})
+    return out
+
+
+def previous_notes_older(web_dir: str, target_date: str, days: int = 30, skip: int = 3) -> List[Dict[str, Any]]:
+    """21 dic: las notas de los últimos 30 días que quedan fuera de las 3 ediciones
+    anteriores (1Password fue nota el 27 nov y volvió el 21 dic sin marca). Solo cuentan
+    por nombre distintivo en el título, como las entradas visibles."""
+    fechas = _ediciones(web_dir, target_date, 999, days)
+    fechas = fechas[:-skip] if skip else fechas
+    out: List[Dict[str, Any]] = []
+    for fecha in fechas:
+        try:
+            with open(os.path.join(web_dir, "data", fecha, "summary.json"), encoding="utf-8") as f:
+                notas = (json.load(f).get("edition") or {}).get("notas") or []
+        except (OSError, ValueError):
+            continue
+        for n in notas:
+            titulo = str(n.get("title") or "")
+            h = huellas(titulo)
+            h["cves"] |= huellas(str(n.get("que_paso") or ""))["cves"]
+            h["distintivos"] = distintivos(titulo)
+            out.append({"fecha": fecha, "item_id": n.get("item_id"), "categoria": n.get("category"),
+                        "titulo": titulo, "url": n.get("url"), "huellas": h, "tipo": "entrada", "visible": True})
     return out
 
 

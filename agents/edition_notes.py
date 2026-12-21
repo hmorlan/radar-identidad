@@ -186,6 +186,9 @@ CONTEXTO_CANDIDATAS = 6
 CONTEXTO_MAX = 3
 
 
+from .coverage_review import es_resumen  # noqa: E402
+
+
 def contexto_on() -> bool:
     return os.getenv("CONTEXTO", "1") != "0"
 
@@ -198,7 +201,9 @@ def contexto_candidates(category_reports: Dict[str, CategoryReport]) -> List[Ana
         fresh = meta.get("freshness") if isinstance(meta.get("freshness"), dict) else {}
         if meta.get("copia_de") or fresh.get("exclude_from_summaries") or fresh.get("exclude_from_top"):
             continue
-        if a.continuation and a.continuation.should_demote:
+        # 21 dic: ni resúmenes semanales ni lo que ya salió (el soborno con la cartera
+        # europea llegó por el «Week in review» y ya se había reseñado el 9 y el 16).
+        if es_resumen(a) or a.continuation or meta.get("posible_seguimiento"):
             continue
         if int(meta.get("medios_distintos") or 0) >= CONTEXTO_MIN_MEDIOS:
             out.append(a)
@@ -444,12 +449,34 @@ async def enrich_full_text(candidates: List[Tuple[str, AnalyzedItem]], force: bo
 
 
 def source_text(it: Any, limit: int) -> str:
-    """Texto de la fuente: el completo si se bajó, si no el del RSS."""
+    """Texto de la fuente: el completo si se bajó, si no el del RSS; si es corto, más el
+    de los otros medios del mismo hecho (21 dic)."""
     meta = it.metadata if isinstance(getattr(it, "metadata", None), dict) else {}
     full = meta.get("texto_completo")
     if full:
         return _clip(full, max(limit, FULLTEXT_CLIP))
-    return _clip(it.content, limit)
+    return _con_grupo(it, _clip(it.content, limit), limit)
+
+
+GRUPO_MIN = 600
+
+
+def _con_grupo(it: Any, texto: str, limit: int) -> str:
+    """Si la entrada trae poco texto, agrega el de los otros medios que cuentan lo mismo,
+    con su nombre para que se atribuya bien («[También lo cubre: The Register]»)."""
+    meta = it.metadata if isinstance(getattr(it, "metadata", None), dict) else {}
+    grupo = meta.get("grupo_textos") or []
+    if len(texto) >= GRUPO_MIN or not grupo:
+        return texto
+    partes = [texto]
+    resto = max(limit, 3000) - len(texto)
+    for g in sorted(grupo, key=lambda g: -len(g.get("texto") or "")):
+        if resto <= 200:
+            break
+        bloque = f"[También lo cubre: {g.get('fuente')}] {g.get('titulo')}. {g.get('texto')}"
+        partes.append(_clip(bloque, resto))
+        resto -= len(partes[-1])
+    return "\n\n".join(partes)
 
 
 def _clip(text: Optional[str], limit: int) -> str:
@@ -1026,7 +1053,9 @@ def _editor_text(cat: str, a: AnalyzedItem, full: Optional[str]) -> str:
     if full and _fetch_url(cat, a) != (a.item.url or "") and content.strip():
         via = _clip(content, 1500)
         return f"[Publicación] {via}\n\n[Página enlazada] " + _clip(full, max(1000, EDITOR_CLIP - len(via)))
-    return _clip(full or content, EDITOR_CLIP)
+    if not full:
+        return _clip(_con_grupo(a.item, content, EDITOR_CLIP), EDITOR_CLIP)
+    return _clip(full, EDITOR_CLIP)
 
 
 def editor_context(texts: Dict[str, str], entries: List[Tuple[str, AnalyzedItem]],

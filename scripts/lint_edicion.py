@@ -101,7 +101,8 @@ def _seguimientos_a_revisar(summary: Dict[str, Any], notas: List[Dict[str, Any]]
 
 def _pista_seguimiento(day_dir: Path, item: Dict[str, Any]):
     try:
-        from agents.continuity.entities import posible_seguimiento, previous_entries, previous_notes
+        from agents.continuity.entities import (posible_seguimiento, previous_entries, previous_notes,
+                                                previous_notes_older)
     except Exception:  # noqa: BLE001 - el lint corre también sin el paquete
         return None
     clave = str(day_dir)
@@ -109,7 +110,9 @@ def _pista_seguimiento(day_dir: Path, item: Dict[str, Any]):
         web_dir, fecha = str(day_dir.parent.parent), day_dir.name
         notas = previous_notes(web_dir, fecha)
         ya = {str(n.get("item_id")) for n in notas}
-        _POOL[clave] = notas + [e for e in previous_entries(web_dir, fecha) if str(e.get("item_id")) not in ya]
+        pool = notas + [e for e in previous_entries(web_dir, fecha) if str(e.get("item_id")) not in ya]
+        ya = {str(n.get("item_id")) for n in pool}
+        _POOL[clave] = pool + [e for e in previous_notes_older(web_dir, fecha) if str(e.get("item_id")) not in ya]
     titulo = str(item.get("title") or "")
     texto = f"{titulo} {str(item.get('content') or '')[:2500]}"
     pista = posible_seguimiento(texto, str(item.get("url") or ""), _POOL[clave], {}, titulo=titulo)
@@ -194,6 +197,10 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
         if item and item.get("continuation") and not str(n.get("que_paso") or "").lower().startswith("seguimiento"):
             add("seguimiento_sin_marca", f"summary.json:edition.notas[{i}]",
                 str((item.get("continuation") or {}).get("original_date") or ""))
+    # 21 dic: una recolección degradada (Google News caído) tiene que verse aquí también.
+    estado = summary.get("collection_status") if isinstance(summary.get("collection_status"), dict) else {}
+    for d in estado.get("degradations") or []:
+        add("recoleccion_degradada", "summary.json:collection_status", str(d)[:160])
     # 18 dic (paso 5e): el mismo cruce sin IA que la continuidad (misma URL, mismo CVE o
     # un nombre distintivo en los dos títulos, contra las notas y las entradas de las 3
     # ediciones anteriores), para las notas y las viñetas del resumen.
@@ -255,6 +262,12 @@ def lint(day_dir: Path) -> List[Dict[str, str]]:
                              r"septiembre|octubre|noviembre|diciembre)\b", " ", oracion)
             fuente_txt = " ".join(str(target.get(k) or "") for k in ("title", "title_original", "summary", "content"))
             cifras_fuente = {re.sub(r"\D", "", c) for c in re.findall(r"\d[\d.,]*", fuente_txt)}
+            # 21 dic: «$319 billion» es «319.000 millones» (3 falsos positivos el 21 dic).
+            for b in re.finditer(r"(\d+(?:[.,]\d+)?)\s*(?:billion|bn|B)\b", fuente_txt):
+                try:
+                    cifras_fuente.add(str(round(float(b.group(1).replace(",", ".")) * 1000)))
+                except ValueError:
+                    pass
             for c in re.finditer(r"(más de |mas de |casi |cerca de )?(\d[\d.,]*\d|\d+)( ?%)?", oracion):
                 dig = re.sub(r"\D", "", c.group(2))
                 if (len(dig) < 3 and not c.group(3)) or re.fullmatch(r"(19|20)\d\d", dig):

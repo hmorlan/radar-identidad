@@ -71,7 +71,8 @@ _FRASE_INTERNA_RE = re.compile(
     r"\s*[^.!?]*\b(?:el texto disponible|solo contiene el t[ií]tulo|el texto recolectado|"
     r"no se dispone del texto|la entrada solo incluye|el contenido disponible solo contiene|"
     r"(?:el|la) (?:aviso|texto|contenido|extracto) recibid[oa]|el extracto (?:disponible|recibido)|"
-    r"la fuente solo incluye el t[ií]tulo|aparece truncad[oa]|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \d+ candidatas|en lugar de 10\b|t[ií]tulo truncado en la fuente)[^.!?]*[.!?]?", re.IGNORECASE)
+    r"la fuente solo incluye el t[ií]tulo|aparece truncad[oa]|ninguna publicaci[oó]n trata directamente|"
+    r"la informaci[oó]n proviene en su mayor[ií]a de titulares|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \**\d+\** candidatas|en lugar de 10\b|t[ií]tulo truncado en la fuente)[^.!?]*[.!?]?", re.IGNORECASE)
 
 
 def _quitar_por_linea(texto: str) -> str:

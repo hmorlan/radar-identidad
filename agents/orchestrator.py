@@ -2043,11 +2043,15 @@ class MainOrchestrator:
         """2 dic: pista sin IA de seguimiento (mismo hecho con otro nombre o medio)."""
         try:
             from .continuity.entities import (frecuencias, posible_seguimiento, previous_entries,
-                                              previous_notes)
+                                              previous_notes, previous_notes_older)
             notas = previous_notes(self.web_dir, self.target_date or "")
             # 18 dic (paso 5e): también lo que salió en el resumen y los temas.
             ya = {str(n.get("item_id")) for n in notas}
             notas += [e for e in previous_entries(self.web_dir, self.target_date or "")
+                      if str(e.get("item_id")) not in ya]
+            # 21 dic: y las notas de los últimos 30 días, por nombre distintivo.
+            ya = {str(n.get("item_id")) for n in notas}
+            notas += [e for e in previous_notes_older(self.web_dir, self.target_date or "")
                       if str(e.get("item_id")) not in ya]
             if not notas:
                 return

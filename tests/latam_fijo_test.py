@@ -369,3 +369,75 @@ class ElContextoTest(unittest.TestCase):
         self.assertEqual(en.apply_contexto(ed, json.dumps({"notas": [], "contexto": []}), self._ctx(),
                                            {"executive_summary": "x"}, "2026-12-21"), 0)
         self.assertEqual(ed.ajustes, [])
+
+
+class GoogleNews21DicTest(unittest.TestCase):
+    def test_503_reintenta_segunda_pasada_y_cuenta(self):
+        from datetime import datetime
+        from agents.gatherers import regulator_sources as rs
+        llamadas = []
+
+        class Resp:
+            def __init__(self, code):
+                self.status_code, self.content = code, b"<rss><channel></channel></rss>"
+
+            def raise_for_status(self):
+                if self.status_code >= 400:
+                    raise Exception(f"{self.status_code} Service Unavailable")
+
+        class Sesion:
+            headers = {}
+
+            def get(self, url, timeout=30):
+                llamadas.append(url)
+                return Resp(503 if len(llamadas) <= 9 else 200)
+
+        specs = [rs.RegulatorSpec("MX", f"Q{i}", "", None, f"q{i}") for i in range(3)]
+        stats = {}
+        with mock.patch.dict(os.environ, {"GOOGLE_NEWS_REINTENTO_S": "0"}), mock.patch.object(rs.time, "sleep"):
+            rs.collect(specs, datetime(2026, 12, 18), datetime(2026, 12, 21), session=Sesion(), stats=stats)
+        # 3 consultas × 3 intentos = 9 fallidas; la segunda pasada responde 200.
+        self.assertEqual(len(llamadas), 12)
+        self.assertEqual((stats["consultas"], stats["fallidas"]), (3, 0))
+
+
+class Arreglos21DicTest(unittest.TestCase):
+    def test_resumen_semanal_fuera_del_grupo_y_texto_del_grupo(self):
+        from agents.coverage_review import marcar_grupos
+        corto = _a("a1", 90, title="1Password: entrevista falsa", url="https://securityweek.com/x")
+        corto.item.content = "Una frase del RSS."
+        largo = _a("b2", 80, title="1Password root cause", url="https://theregister.com/x")
+        largo.item.content = "The Canadian security biz published its root cause analysis. " * 20
+        semanal = _a("c3", 70, title="Week in review: 1Password, Deloitte", url="https://helpnetsecurity.com/x")
+        marcar_grupos([corto, largo, semanal], [["a1", "b2", "c3"]])
+        self.assertNotIn("medios_distintos", semanal.item.metadata)
+        self.assertEqual(corto.item.metadata["medios_distintos"], 2)
+        texto = en.source_text(corto.item, 1500)
+        self.assertIn("[También lo cubre:", texto)
+        self.assertIn("root cause analysis", texto)
+
+    def test_contexto_sin_resumenes_ni_repetidos(self):
+        a = _a("c1", 60, title="Week in review: soborno con la cartera europea")
+        a.item.metadata = {"medios_distintos": 4}
+        b = _a("c2", 60, title="Historia nueva")
+        b.item.metadata = {"medios_distintos": 4, "posible_seguimiento": {"fecha": "2026-12-16"}}
+        c = _a("c3", 60, title="Otra historia nueva")
+        c.item.metadata = {"medios_distintos": 4}
+        news = SimpleNamespace(all_items=[a, b, c], top_items=[])
+        self.assertEqual([x.item.id for x in en.contexto_candidates({"news": news})], ["c3"])
+
+    def test_notas_de_30_dias(self):
+        import tempfile
+        from pathlib import Path
+        from agents.continuity.entities import posible_seguimiento, previous_notes_older
+        with tempfile.TemporaryDirectory() as t:
+            for f in ("2026-11-27", "2026-12-14", "2026-12-16", "2026-12-18"):
+                d = Path(t) / "data" / f
+                d.mkdir(parents=True)
+                notas = [{"item_id": "ab12", "title": "1Password confirma una brecha", "url": "https://x/1"}] if f == "2026-11-27" else []
+                (d / "summary.json").write_text(json.dumps({"edition": {"notas": notas}}))
+            pool = previous_notes_older(t, "2026-12-21")
+            self.assertEqual([p["fecha"] for p in pool], ["2026-11-27"])
+            pista = posible_seguimiento("Una entrevista falsa llevó a la brecha de 1Password", "https://y", pool, {},
+                                        titulo="Una entrevista falsa llevó a la brecha de 1Password")
+            self.assertEqual(pista["fecha"], "2026-11-27")

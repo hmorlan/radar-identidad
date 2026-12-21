@@ -175,11 +175,22 @@ async def revisar(items: List[Any], client, quick_profile: int, deep_profile: in
     return plegar + [g for g in todos if tuple(sorted(g)) not in vistos]
 
 
+# 21 dic: el «Week in review» de Help Net entró al grupo de Deloitte y «El contexto» lo
+# tomó como una historia de 4 medios. Un resumen semanal no es cobertura de un hecho.
+ES_RESUMEN = re.compile(
+    r"week in review|weekly (?:recap|roundup|round-up|digest)|what we missed|\bICYMI\b|in other news|"
+    r"this week in|resumen semanal|lo m[aá]s destacado de la semana|threatsday|week(?:ly)? wrap|newsletter", re.I)
+
+
+def es_resumen(item: Any) -> bool:
+    return bool(ES_RESUMEN.search(getattr(item.item, "title", "") or ""))
+
+
 def marcar_grupos(items: Sequence[Any], grupos: Sequence[Sequence[str]]) -> List[List[str]]:
     por_id = {it.item.id: it for it in items}
     salida: List[List[str]] = []
     for ids in grupos:
-        miembros = [por_id[i] for i in dict.fromkeys(ids) if i in por_id]
+        miembros = [por_id[i] for i in dict.fromkeys(ids) if i in por_id and not es_resumen(por_id[i])]
         if len(miembros) < 2:
             continue
         fuentes = {_fuente(m) for m in miembros if _fuente(m)}
@@ -190,6 +201,13 @@ def marcar_grupos(items: Sequence[Any], grupos: Sequence[Sequence[str]]) -> List
             m.item.metadata["medios_distintos"] = max(len(fuentes), int(m.item.metadata.get("medios_distintos") or 0))
             if m is not mejor:
                 m.item.metadata["copia_de"] = mejor.item.id
+        # 21 dic: el texto de los otros medios viaja con la entrada que queda, para cuando
+        # ella solo trae la frase del RSS (1Password: SecurityWeek dio 403 y The Register
+        # traía el artículo entero).
+        mejor.item.metadata["grupo_textos"] = [
+            {"fuente": getattr(m.item, "source", "") or _fuente(m), "titulo": m.item.title or "",
+             "texto": " ".join(((m.item.metadata or {}).get("texto_completo") or m.item.content or "").split())[:3000]}
+            for m in miembros if m is not mejor]
         salida.append([mejor.item.id] + [m.item.id for m in miembros if m is not mejor])
     return salida
 
