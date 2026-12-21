@@ -273,6 +273,35 @@ def apply_contexto(edition: "Edition", content: str, ctx: List[AnalyzedItem], de
     return len(lineas)
 
 
+def completar_grupos(category_reports: Dict[str, CategoryReport], items: Iterable[AnalyzedItem]) -> int:
+    """Si una entrada no trae `grupo_textos` (corridas anteriores al 23 dic o grupos que
+    plegó otra fase), se arma con las entradas marcadas `copia_de` hacia ella."""
+    # 21 dic: la nota de 1Password se escribió sobre una copia (SecurityWeek, copia_de
+    # The Hacker News): el grupo se arma por su clave, no solo desde la entrada principal.
+    def clave(a: AnalyzedItem) -> str:
+        meta = a.item.metadata if isinstance(a.item.metadata, dict) else {}
+        return str(meta.get("copia_de") or a.item.id)
+
+    grupos: Dict[str, List[AnalyzedItem]] = {}
+    for rep in category_reports.values():
+        for a in (rep.all_items or []) if rep else []:
+            if not es_resumen(a):
+                grupos.setdefault(clave(a), []).append(a)
+    n = 0
+    for a in items:
+        meta = a.item.metadata if isinstance(a.item.metadata, dict) else {}
+        otros = [c for c in grupos.get(clave(a), []) if c.item.id != a.item.id]
+        if meta.get("grupo_textos") or not otros:
+            continue
+        a.item.metadata = meta
+        meta["grupo_textos"] = [
+            {"fuente": c.item.source or "", "titulo": c.item.title or "",
+             "texto": " ".join(((c.item.metadata or {}).get("texto_completo") or c.item.content or "").split())[:3000]}
+            for c in otros]
+        n += 1
+    return n
+
+
 def collect_candidates(
     category_reports: Dict[str, CategoryReport],
     limits: Optional[Dict[str, int]] = None,
@@ -1177,6 +1206,7 @@ async def build_edition(
     back in ``edition.ajustes``. Never raises; degrades instead.
     """
     candidates = collect_candidates(category_reports)
+    completar_grupos(category_reports, [a for _, a in candidates] + contexto_candidates(category_reports))
     if not candidates:
         return Edition(degradations=["notas: no hubo candidatos"])
     by_id = {a.item.id: (cat, a) for cat, a in candidates}
