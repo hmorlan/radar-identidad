@@ -28,6 +28,8 @@ cyberark.com | CyberArk
 sailpoint.com | SailPoint
 beyondidentity.com | Beyond Identity
 hypr.com | HYPR
+# 21 dic: gestión de secretos y API gateway para agentes (identidades no humanas).
+knoxcall.com | KnoxCall
 1kosmos.com | 1Kosmos
 duo.com | Duo
 yubico.com | Yubico

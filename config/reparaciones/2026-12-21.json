@@ -12,7 +12,7 @@
     "Resumen, temas y Redes: el retiro de los equipos Linux de 1Password lo informa The Register.",
     "Nota (PingAM): CISA la añadió a su catálogo de vulnerabilidades explotadas como CVE-2026-133146; se modera la consecuencia.",
     "Resumen: se quita de «El contexto» el soborno digital con credenciales firmadas, ya reseñado el 9 y el 16 de diciembre.",
-    "Resumen, temas y Redes: el análisis sobre Redis es del blog de Knoxcall.",
+    "Resumen, temas y Redes: se quita el análisis sobre Redis del blog de Knoxcall, una empresa que vende gestión de secretos; el caso ya se reseñó el 18 de diciembre.",
     "Resumen, temas y Noticias (Meta Muse): las apps se quedaban con la sesión tras el inicio legítimo y ya fueron retiradas.",
     "Resumen, temas y Noticias (FinCEN): la cifra corresponde a 2025.",
     "Nota (Unit 42): seis clústeres de actividad criminal, no seis grupos.",
@@ -50,14 +50,6 @@
       "despues": ""
     },
     {
-      "antes": "un análisis difundido en **Hacker News** detalla",
-      "despues": "un análisis del blog de **Knoxcall**, difundido en **Hacker News**, detalla"
-    },
-    {
-      "antes": "un análisis difundido en Hacker News detalla",
-      "despues": "un análisis del blog de Knoxcall, difundido en Hacker News, detalla"
-    },
-    {
       "antes": "\n- [Según Help Net Security, investigadores mostraron que credenciales firmadas de sistemas como la EU Digital Identity Wallet pueden servir de prueba para sobornos automatizados, con cuatro ataques funcionales](/?date=2026-12-21&category=news#item-a5690290ccbc). *¿Qué debería poder demostrar una credencial firmada ante terceros si esa misma prueba puede usarse para pagar por una conducta?*",
       "despues": ""
     },
@@ -84,6 +76,28 @@
     {
       "antes": "guarda las credenciales del tejido y emite",
       "despues": "guarda las credenciales del *fabric* (la red de dispositivos que comparten credenciales) y emite"
+    },
+    {
+      "antes": "- **Redis (seguimiento) y The Com**: sobre el ataque ya reseñado el 18 de diciembre, un análisis difundido en **Hacker News** detalla que **Redis** confirmó el uso de cuentas de **GitHub** secuestradas y que los atacantes [alcanzaron una clave de firma](/?date=2026-12-21&category=social#item-719c88e8280f): uno de los entornos comprometidos guardaba la de su repositorio APT. Redis no ha confirmado si la clave se copió, pero la rotó. Por su parte, **Unit 42** describe",
+      "despues": "- **The Com**: **Unit 42** describe",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": " En la misma línea, en un caso ya reseñado el 18 de diciembre, un análisis difundido en Hacker News detalla que Redis [confirmó el uso de cuentas de GitHub secuestradas](/?date=2026-12-21&category=social#item-719c88e8280f) y que uno de los entornos comprometidos guardaba su clave de firma del repositorio APT; Redis no ha confirmado si la clave se copió, pero la rotó.",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **Toma de cuentas y cadena de suministro**: en seguimiento del caso ya reseñado el 18 de diciembre, un análisis difundido en Hacker News detalla que **Redis** confirmó que cuentas de **GitHub** [fueron secuestradas](/?date=2026-12-21&category=social#item-719c88e8280f) y que uno de los entornos comprometidos guardaba la **clave de firma** de su repositorio APT; Redis no ha confirmado si la clave se copió, pero la rotó. Es el caso con más impacto potencial en la confianza en paquetes firmados.\n",
+      "despues": "",
+      "archivos": [
+        "social.json",
+        "summary.json"
+      ]
     }
   ],
   "notas": {
