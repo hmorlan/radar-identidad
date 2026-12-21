@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-21",
+  "motivo": "Revisión editorial del 21 dic (Fable 5.2), verificada por Claude contra el artefacto fuentes y el texto recolectado (The Register, The Hacker News, BleepingComputer; las páginas de SecurityWeek dieron 403 y WebFetch no estuvo disponible): la nota principal atribuía a SecurityWeek lo que dice el análisis de 1Password, decía que no se sabía si hubo usuarios afectados (hubo datos de clientes robados) y no marcaba el seguimiento del 27 de noviembre; Hacker News como fuente de un dato de The Register; PingAM sin CISA ni CVE y con una consecuencia exagerada; «El contexto» repetía el soborno digital ya reseñado el 9 y el 16 de diciembre; frases de proceso en Redes; precisiones en Meta Muse, Unit 42, FinCEN, Axios, IETF y Matter.",
+  "fuentes": [
+    "Texto recolectado de The Register (59af4e356855), The Hacker News (433650f7c3bb y eee0c05715cd) y BleepingComputer (6ace5ae25163), plegados en «También lo cubren»",
+    "Nota del 27 de noviembre (3b574731c04a) y resúmenes del 9 y el 16 de diciembre (soborno digital)",
+    "Artefacto fuentes de la corrida 50755662882 (Unit 42, Biometric Update, IETF) y texto que recibió el editor final (The Hacker News sobre Meta Muse, Axios)"
+  ],
+  "aviso": "Tras la revisión editorial precisamos la nota principal sobre 1Password, algunas atribuciones y datos de contexto.",
+  "cambios": [
+    "Nota principal y resumen (1Password): es un seguimiento del 27 de noviembre; según la empresa, la brecha empezó en una entrevista de trabajo falsa y el atacante se llevó datos de cuentas de clientes, sin evidencia de acceso a las bóvedas.",
+    "Resumen, temas y Redes: el retiro de los equipos Linux de 1Password lo informa The Register.",
+    "Nota (PingAM): CISA la añadió a su catálogo de vulnerabilidades explotadas como CVE-2026-133146; se modera la consecuencia.",
+    "Resumen: se quita de «El contexto» el soborno digital con credenciales firmadas, ya reseñado el 9 y el 16 de diciembre.",
+    "Resumen, temas y Redes: el análisis sobre Redis es del blog de Knoxcall.",
+    "Resumen, temas y Noticias (Meta Muse): las apps se quedaban con la sesión tras el inicio legítimo y ya fueron retiradas.",
+    "Resumen, temas y Noticias (FinCEN): la cifra corresponde a 2025.",
+    "Nota (Unit 42): seis clústeres de actividad criminal, no seis grupos.",
+    "Nota (Skydive): se nombra a la autora de las pruebas de Axios.",
+    "Resumen e Investigación: términos de los borradores del IETF y de Matter.",
+    "Redes: se quitan frases sobre cómo se armó la lista."
+  ],
+  "reemplazos": [
+    {
+      "antes": "Según **SecurityWeek**, un atacante apuntó contra un desarrollador de **1Password**, le [robó un token de desarrollador](/?date=2026-12-21&category=news#item-cb6272e86d4d) —el token OAuth de la CLI (la herramienta de línea de comandos) de **GitHub**— y lo usó para descargar datos y subir código malicioso. El medio atribuye el origen de la brecha a una entrevista de trabajo falsa.",
+      "despues": "Seguimiento del 27 de noviembre: **1Password** publicó el jueves 17 el análisis de causa raíz de la brecha que divulgó en noviembre. Según la empresa, citada por **The Register** y **The Hacker News**, todo empezó con una entrevista de trabajo falsa: un desarrollador ejecutó en su computadora personal un ejercicio de programación malicioso, y desde ahí el atacante pasó a su equipo **Linux** corporativo, le [robó un token de desarrollador](/?date=2026-12-21&category=news#item-cb6272e86d4d) de **GitHub** —el token OAuth de la CLI, según **SecurityWeek**—, ejecutó su propio código en producción durante 24 minutos y se llevó nombres, correos, metadatos de cuenta y tokens de algunos correos de recuperación e invitación de clientes del entorno de EE. UU. La empresa dice no tener evidencia de que se accediera a las bóvedas cifradas."
+    },
+    {
+      "antes": "en **Hacker News** se difundió que la empresa [dejará de usar dispositivos](/?date=2026-12-21&category=social#item-a43ec0926348) **Linux** corporativos tras la brecha.",
+      "despues": "según **The Register**, la empresa [retirará los equipos](/?date=2026-12-21&category=social#item-a43ec0926348) **Linux** de su flota interna tras la brecha."
+    },
+    {
+      "antes": "Según SecurityWeek, un atacante [robó un token de desarrollador](/?date=2026-12-21&category=news#item-cb6272e86d4d) de 1Password, el token OAuth de la CLI de GitHub, tras una entrevista de trabajo falsa y lo usó para descargar datos y subir código malicioso. En Hacker News se difundió que la empresa [dejará de usar dispositivos Linux corporativos](/?date=2026-12-21&category=social#item-a43ec0926348).",
+      "despues": "Según 1Password, citada por The Register y The Hacker News, tras una entrevista de trabajo falsa un atacante [robó un token de desarrollador](/?date=2026-12-21&category=news#item-cb6272e86d4d) de GitHub (el token OAuth de la CLI, según SecurityWeek), ejecutó su propio código en producción y se llevó datos de cuentas de clientes; la empresa dice no tener evidencia de acceso a las bóvedas. Según The Register, 1Password [retirará los equipos Linux de su flota interna](/?date=2026-12-21&category=social#item-a43ec0926348)."
+    },
+    {
+      "antes": "Según **SecurityWeek**, un atacante robó a un desarrollador de **1Password** el token **OAuth** de la CLI de **GitHub** tras una [entrevista de trabajo falsa](/?date=2026-12-21&category=news#item-cb6272e86d4d) y lo usó para descargar datos y subir código malicioso.",
+      "despues": "en seguimiento de lo reseñado el 27 de noviembre, **1Password** atribuye su brecha a una [entrevista de trabajo falsa](/?date=2026-12-21&category=news#item-cb6272e86d4d): según la empresa, citada por **The Register** y **The Hacker News**, el atacante robó el token de **GitHub** de un desarrollador, ejecutó su propio código en producción y se llevó datos de cuentas de clientes; no hay evidencia de acceso a las bóvedas."
+    },
+    {
+      "antes": "se reporta que **1Password** [dejará de usar dispositivos](/?date=2026-12-21&category=social#item-a43ec0926348) **Linux** corporativos después",
+      "despues": "según **The Register**, **1Password** [retirará los equipos](/?date=2026-12-21&category=social#item-a43ec0926348) **Linux** de su flota interna después"
+    },
+    {
+      "antes": "Solo había **5 candidatas**, así que la lista incluye todas, ordenadas por relevancia y concreción. ",
+      "despues": ""
+    },
+    {
+      "antes": "\n\nNinguna publicación trata directamente sobre **agentes de IA**. La información proviene en su mayoría de titulares y resúmenes breves, por lo que los detalles técnicos y el alcance de cada incidente quedan atribuidos a sus fuentes.",
+      "despues": ""
+    },
+    {
+      "antes": "un análisis difundido en **Hacker News** detalla",
+      "despues": "un análisis del blog de **Knoxcall**, difundido en **Hacker News**, detalla"
+    },
+    {
+      "antes": "un análisis difundido en Hacker News detalla",
+      "despues": "un análisis del blog de Knoxcall, difundido en Hacker News, detalla"
+    },
+    {
+      "antes": "\n- [Según Help Net Security, investigadores mostraron que credenciales firmadas de sistemas como la EU Digital Identity Wallet pueden servir de prueba para sobornos automatizados, con cuatro ataques funcionales](/?date=2026-12-21&category=news#item-a5690290ccbc). *¿Qué debería poder demostrar una credencial firmada ante terceros si esa misma prueba puede usarse para pagar por una conducta?*",
+      "despues": ""
+    },
+    {
+      "antes": "[tomaron cuentas](/?date=2026-12-21&category=news#item-85fae5cf41a0) de **Facebook** pese al 2FA.",
+      "despues": "[tomaron cuentas](/?date=2026-12-21&category=news#item-85fae5cf41a0) de **Facebook** pese al 2FA: según Saleh, cargaban el inicio de sesión real de Facebook y se quedaban con la sesión. Ya fueron retiradas de la tienda."
+    },
+    {
+      "antes": "[tomaron cuentas](/?date=2026-12-21&category=news#item-85fae5cf41a0) de **Facebook** pese a **2FA**.",
+      "despues": "[tomaron cuentas](/?date=2026-12-21&category=news#item-85fae5cf41a0) de **Facebook** pese a **2FA**, porque se quedaban con la sesión tras el inicio legítimo; ya fueron retiradas de la App Store."
+    },
+    {
+      "antes": "en la App Store que tomaron cuentas de Facebook pese al 2FA.",
+      "despues": "en la App Store que tomaron cuentas de Facebook pese al 2FA, porque se quedaban con la sesión tras el inicio legítimo; ya fueron retiradas."
+    },
+    {
+      "antes": "que reportaron entidades financieras;",
+      "despues": "que reportaron entidades financieras en 2025;"
+    },
+    {
+      "antes": "(*JWT authorization grants*, aserciones firmadas",
+      "despues": "(*JWT assertion grants*, aserciones firmadas"
+    },
+    {
+      "antes": "guarda las credenciales del tejido y emite",
+      "despues": "guarda las credenciales del *fabric* (la red de dispositivos que comparten credenciales) y emite"
+    }
+  ],
+  "notas": {
+    "cb6272e86d4d": {
+      "que_paso": "Seguimiento del 27 de noviembre: 1Password publicó el jueves 17 el análisis de causa raíz de la brecha que divulgó en noviembre. Según la empresa, citada por The Register y The Hacker News, el 14 de noviembre un desarrollador ejecutó en su computadora personal un ejercicio de programación malicioso que le envió un falso reclutador en LinkedIn; desde ahí el atacante pasó a su equipo Linux corporativo por una conexión SSH existente, le robó el token de GitHub (el token OAuth de la CLI, según SecurityWeek), descargó repositorios privados de código y logró ejecutar su propio código en producción durante 24 minutos. En ese lapso se llevó nombres, correos, metadatos de cuenta y tokens de algunos correos de recuperación e invitación de clientes del entorno de EE. UU. La empresa dice no tener evidencia de que se accediera a las bóvedas cifradas.",
+      "por_que_importa": "Un token OAuth guardado en el equipo de un desarrollador permite actuar en su nombre sin volver a iniciar sesión. En un gestor de contraseñas, un acceso así puede alcanzar el código en el que confían sus clientes. Según The Register, el proceso de publicación permitía marcar código para desplegarlo sin la revisión obligatoria, y el equipo Linux no tenía todas las herramientas de seguridad exigidas. Conviene revisar el alcance y la vigencia de los tokens de desarrollo con permisos de escritura, y tratar los procesos de selección y las pruebas técnicas como una superficie de ataque contra el personal técnico."
+    },
+    "8269676625f2": {
+      "que_paso": "Según SecurityWeek, una vulnerabilidad crítica de validación incorrecta en las instalaciones autoalojadas de PingAM, de Ping Identity, que conservan la configuración por defecto sin endurecer podría permitir a un atacante obtener acceso elevado. Según The Hacker News, CISA la añadió como CVE-2026-133146 (CVSS 9.5) a su catálogo de vulnerabilidades explotadas (KEV), citando evidencia de explotación activa.",
+      "por_que_importa": "PingAM decide quién accede, y con qué privilegios, a las aplicaciones que protege. Una falla explotada en ese punto puede poner en duda los accesos que concede. Quien lo opere en sus propios servidores debería comprobar si mantiene la configuración por defecto, aplicar el endurecimiento que indique el fabricante y revisar los accesos con privilegios elevados de los últimos días."
+    },
+    "6f8d379c5d7f": {
+      "que_paso": "Axios informa que Skydive, la herramienta de OpenAI que toma el control del equipo del usuario, se presenta ante bancos y empleadores como el propio usuario y no como un agente con una credencial propia, por lo que, según el medio, las medidas que dejan fuera a los bots por defecto no funcionan con ella. En pruebas de Axios, Skydive navegó un portal de banca en línea (desde el sitio de Bank of America llegó a enviar dinero), compró productos en Amazon y accedió a artículos de The New York Times, sitios que intentan frenar a los bots. Las pruebas activaron salvaguardas de OpenAI, como exigir que el usuario iniciara sesión por su cuenta (a la autora, Ina Fried, Skydive también le indicó que debía enviar ella misma una transferencia), y Amazon pidió confirmar que había una persona presente antes de seguir."
+    },
+    "df4045c3f28d": {
+      "que_paso": "Según Unit 42, de Palo Alto Networks, durante 2026 aumentaron las operaciones de extorsión centradas en la identidad de seis clústeres de actividad criminal afiliados al ecosistema conocido como The Com. En los dos casos reales que analiza, los atacantes tomaron identidades empresariales legítimas para moverse entre sistemas locales, nube y aplicaciones SaaS y extraer datos a gran escala, con exigencias de rescate millonarias y, según el informe, sin necesidad de desplegar ransomware. En una intrusión robaron tokens OAuth y secuestraron sesiones autenticadas; en la otra, el movimiento lateral fue del equipo del usuario a la nube."
+    }
+  }
+}
