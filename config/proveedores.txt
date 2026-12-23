@@ -30,6 +30,8 @@ beyondidentity.com | Beyond Identity
 hypr.com | HYPR
 # 21 dic: gestión de secretos y API gateway para agentes (identidades no humanas).
 knoxcall.com | KnoxCall
+# 23 dic: riesgo de terceros; su blog quedó como fuente de un dato de Microsoft.
+rescana.com | Rescana
 1kosmos.com | 1Kosmos
 duo.com | Duo
 yubico.com | Yubico
