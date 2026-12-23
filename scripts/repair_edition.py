@@ -11,6 +11,9 @@ Aplica un parche JSON (``config/reparaciones/AAAA-MM-DD.json``) sobre
 - ``notas``: campos de una nota de la edición, por ``item_id``, que se reemplazan
   completos (``titulo``, ``que_paso``, ``por_que_importa``, ``pregunta_de_fondo``,
   ``senal``, ``verificacion``, ``url``, ``source``, ``published``, ``via``, ``fecha_tipo``).
+- ``notas_nuevas``: notas redactadas a mano y aprobadas por Hiram, que se agregan al
+  final de las notas con su entrada en Noticias (23 dic: Banxico). Llevan ``item_id``,
+  los campos de ``notas``, ``resumen`` y ``puntaje``.
 - ``items``: ``url`` de una entrada de las listas por ``id`` (20 nov: un borrador del
   IETF quedó sin enlace porque el feed lo traía relativo).
 - ``limpiar_fuentes``: ``true`` pasa cada campo ``source`` (notas y listas) por
@@ -31,6 +34,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -166,6 +170,53 @@ def aviso_publico(n_notas: int, resumen: bool) -> str:
     return f"Tras la revisión editorial corregimos {que} (fechas, atribuciones o precisión de los datos)."
 
 
+def _agregar_nota(nueva: Dict[str, Any], files: Dict[str, Any]) -> bool:
+    """Agrega una nota y su entrada en Noticias. False si la edición ya la tiene."""
+    iid = str(nueva.get("item_id") or "")
+    if not re.fullmatch(r"[0-9a-f]{12}", iid):
+        raise RepairError(f"nota nueva con item_id inválido: {iid!r}")
+    faltan = [k for k in ("titulo", "que_paso", "por_que_importa", "senal", "url", "source",
+                          "published", "resumen") if not nueva.get(k)]
+    if faltan:
+        raise RepairError(f"a la nota nueva {iid} le faltan campos: {', '.join(faltan)}")
+    if nueva["senal"] not in SIGNALS:
+        raise RepairError(f"señal inválida: {nueva['senal']}")
+    if not str(nueva["url"]).startswith(("https://", "http://")):
+        raise RepairError(f"url inválida: {nueva['url']}")
+    edition = files["summary.json"].get("edition")
+    news = files.get("news.json")
+    if not isinstance(edition, dict) or not isinstance(news, dict):
+        raise RepairError("la edición no tiene notas o Noticias donde agregar la nota nueva")
+    notas = edition.setdefault("notas", [])
+    if any(isinstance(n, dict) and n.get("item_id") == iid for n in notas):
+        return False
+    items = news.setdefault("items", [])
+    if any(isinstance(it, dict) and it.get("id") == iid for it in items):
+        raise RepairError(f"ya existe una entrada {iid} que no es nota")
+    notas.append({
+        "item_id": iid, "category": "news", "title": nueva["titulo"], "url": nueva["url"],
+        "source": nueva["source"], "published": nueva["published"], "que_paso": nueva["que_paso"],
+        "por_que_importa": nueva["por_que_importa"], "pregunta_de_fondo": nueva.get("pregunta_de_fondo"),
+        "senal": nueva["senal"], "verificacion": nueva.get("verificacion", "verificada"),
+        "via": None, "fecha_tipo": nueva.get("fecha_tipo", "publicacion")})
+    item = {"id": iid, "title": nueva["titulo"], "content": nueva["resumen"], "url": nueva["url"], "author": "",
+            "published": nueva["published"], "source": nueva["source"], "source_type": "manual", "tags": [],
+            "summary": nueva["resumen"], "importance_score": float(nueva.get("puntaje", 75)), "reasoning": "",
+            "themes": [], "continuation": None}
+    item["summary_html"] = item["content_html"] = f"<p>{html.escape(nueva['resumen'])}</p>"
+    pos = next((i for i, it in enumerate(items)
+                if float(it.get("importance_score") or 0) < item["importance_score"]), len(items))
+    items.insert(pos, item)
+    news["total_items"] = len(items)
+    resumen = files["summary.json"]
+    cat = (resumen.get("categories") or {}).get("news")
+    if isinstance(cat, dict) and isinstance(cat.get("count"), int):
+        cat["count"] += 1
+    if isinstance(resumen.get("total_items_analyzed"), int):
+        resumen["total_items_analyzed"] += 1
+    return True
+
+
 def apply_patch(patch: Dict[str, Any], day_dir: Path, dry_run: bool = False) -> Dict[str, Any]:
     files = {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(day_dir.glob("*.json"))}
     if "summary.json" not in files:
@@ -212,6 +263,10 @@ def apply_patch(patch: Dict[str, Any], day_dir: Path, dry_run: bool = False) -> 
             raise RepairError(f"la edición no tiene la nota a retirar {item_id}")
         if (patch.get("notas") or {}).get(item_id):
             raise RepairError(f"la nota {item_id} se retira y también se edita")
+    for nueva in patch.get("notas_nuevas") or []:
+        if _agregar_nota(nueva, files):
+            report["notas"].append(f"{nueva['item_id']} agregada")
+    notas = ((files["summary.json"].get("edition") or {}).get("notas")) or []
     by_id = {n.get("item_id"): n for n in notas if isinstance(n, dict)}
     for item_id, fields in (patch.get("notas") or {}).items():
         note = by_id.get(item_id)
