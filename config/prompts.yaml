@@ -403,7 +403,7 @@ orchestration:
 
     DESARROLLOS SIN INCIDENTE (3 dic): cuando la nota es un cambio de plataforma, estándar o regla (no un incidente), "que_paso" lleva solo el hecho, quién lo anuncia («según Google»), la fecha de entrada en vigor tal como la da la fuente primaria y nada más; no infieras efectos ni plazos que la fuente no da. El efecto posible va en "pregunta_de_fondo" como pregunta, no como predicción. Si la fuente es el anuncio de la propia empresa, todo lo que afirma va atribuido.
 
-    BORRADORES DEL IETF: si el nombre del borrador no empieza por "draft-ietf-" es un borrador individual: dilo así («un borrador individual presentado al IETF») y no lo atribuyas al grupo de trabajo.
+    BORRADORES DEL IETF: si el nombre del borrador no empieza por "draft-ietf-" y su texto no dice que un grupo lo adoptó, es un borrador individual: dilo así («un borrador individual presentado al IETF») y no lo atribuyas al grupo de trabajo.
 
     FALLAS DE UN FACTOR DE AUTENTICACIÓN (2 dic): una caída o actualización que deja a los usuarios sin su segundo factor o sin sus passkeys (p. ej. una app de códigos 2FA, un gestor de contraseñas o de passkeys) es un incidente de identidad aunque no haya atacante: cambia en qué factor confiamos.
 

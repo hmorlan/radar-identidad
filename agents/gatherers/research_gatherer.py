@@ -152,11 +152,39 @@ class ResearchGatherer(BaseGatherer):
                 params={"format": "json"}, timeout=15,
                 headers={"User-Agent": os.environ.get('NEWS_USER_AGENT') or LESSWRONG_USER_AGENT})
             if resp.status_code == 200:
-                abstract = " ".join((resp.json().get("abstract") or "").split())[:1500]
+                doc = resp.json()
+                abstract = " ".join((doc.get("abstract") or "").split())[:1500]
+                self.__dict__.setdefault("_ietf_docs", {})[name] = doc
         except Exception as e:  # nunca tumba la recolección
             logger.info(f"IETF: sin resumen para {name} ({type(e).__name__})")
         cache[name] = abstract
         return abstract
+
+    # Estados del flujo del grupo de trabajo (datatracker, type=draft-stream-ietf) en los
+    # que el borrador aún NO es del grupo: candidato y llamada de adopción emitida.
+    _IETF_SIN_ADOPTAR = {"134", "35"}
+    _IETF_ADOPTADO = {"36", "37", "38", "39", "41", "42", "43", "44", "145", "146"}
+
+    def _ietf_grupo(self, name: str) -> str:
+        """Sigla del grupo que adoptó un borrador con nombre individual, o ''.
+
+        23 dic: draft-carleton-workload-authz-grant ya era de WIMSE y salió como borrador
+        individual, porque solo se miraba el prefijo draft-ietf-."""
+        doc = self.__dict__.get("_ietf_docs", {}).get(name) or {}
+        estados = {str(s).rstrip("/").rsplit("/", 1)[-1] for s in doc.get("states") or []}
+        if estados & self._IETF_SIN_ADOPTAR or not estados & self._IETF_ADOPTADO:
+            return ""
+        grupo = str(doc.get("group") or "")
+        if not re.fullmatch(r"/api/v1/group/group/\d+/", grupo):
+            return ""
+        try:
+            resp = requests.get(f"https://datatracker.ietf.org{grupo}", params={"format": "json"}, timeout=15,
+                                headers={"User-Agent": os.environ.get('NEWS_USER_AGENT') or LESSWRONG_USER_AGENT})
+            if resp.status_code == 200:
+                return str(resp.json().get("acronym") or "").upper()
+        except Exception as e:  # nunca tumba la recolección
+            logger.info(f"IETF: sin grupo para {name} ({type(e).__name__})")
+        return ""
 
     def _arxiv_holiday_gap(self) -> str:
         """Feriado de arXiv que deja vacía esta edición, o ''.
@@ -685,9 +713,15 @@ class ResearchGatherer(BaseGatherer):
                     source_label = feed_title
                     m_draft = self._IETF_DRAFT_RE.search(url or "")
                     if m_draft and not m_draft.group(1).lower().startswith("draft-ietf-"):
-                        source_label = "IETF (borrador individual)"
-                        content_text = ("Borrador individual: no adoptado por un grupo de trabajo del IETF. "
-                                        + content_text)
+                        grupo = self._ietf_grupo(m_draft.group(1))
+                        if grupo:
+                            source_label = f"IETF ({grupo})"
+                            content_text = (f"Borrador adoptado por el grupo de trabajo {grupo} del IETF "
+                                            "(conserva su nombre de borrador individual). " + content_text)
+                        else:
+                            source_label = "IETF (borrador individual)"
+                            content_text = ("Borrador individual: no adoptado por un grupo de trabajo del IETF. "
+                                            + content_text)
 
                     post = CollectedItem(
                         id=self.generate_id(url, title),

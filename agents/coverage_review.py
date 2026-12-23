@@ -315,3 +315,25 @@ async def revisar_zona_gris(items: List[Any], client, deep_profile: int, excluir
     veredictos = await _llamar(client, ZONA_GRIS, json.dumps(datos, ensure_ascii=False), deep_profile,
                                "zona_gris.rescore", "Revisa las notas de la lista según tus instrucciones.")
     return aplicar_zona_gris(candidatas, veredictos or {})
+
+
+def resumen_solo_titular(category_reports: Dict[str, Any]) -> int:
+    """23 dic: de una entrada de regulador que solo trae el título, el modelo escribió que
+    el Banco Central de Chile «publicó un proyecto de ley» (era una presentación sobre
+    uno en trámite). Sin texto, el resumen lo arma el código y no afirma nada más."""
+    n = 0
+    for rep in (category_reports or {}).values():
+        vistos = set()
+        for a in list(getattr(rep, "all_items", None) or []) + list(getattr(rep, "top_items", None) or []):
+            it = a.item
+            if id(a) in vistos or getattr(it, "source_type", "") != "regulator":
+                continue
+            vistos.add(id(a))
+            if len(" ".join((it.content or "").split())) > len(it.title or "") + 80:
+                continue
+            meta = it.metadata if isinstance(it.metadata, dict) else {}
+            quien = meta.get("regulator") or it.source or "el regulador"
+            titulo = (getattr(a, "titulo", "") or it.title or "").strip().rstrip(".")
+            a.summary = f"Publicación de {quien}: «{titulo}»."
+            n += 1
+    return n

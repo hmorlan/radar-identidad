@@ -391,6 +391,11 @@ Reply with just "YES" or "NO"."""
 
                     # Extract data (simplified)
                     title = soup.title.string if soup.title else 'No Title'
+                    # 23 dic: esta ruta (la que corre) no leía la fecha y un artículo de
+                    # junio entró con la hora de recolección y 95 puntos. Va antes de
+                    # _extract_content, que quita los <script> con el JSON-LD.
+                    from agents.edition_notes import published_date
+                    fecha = published_date(soup)
                     content = self._extract_content(soup)
                     source = urlparse(url).netloc
 
@@ -398,6 +403,7 @@ Reply with just "YES" or "NO"."""
                         'url': response.url,
                         'title': title,
                         'content': content,
+                        'published': f"{fecha}T12:00:00" if fecha else None,
                         'source': source
                     }
                 except:
@@ -410,7 +416,11 @@ Reply with just "YES" or "NO"."""
             if not article_data:
                 continue
 
-            # Validate date if available
+            # Sin fecha declarada no se sabe si es noticia: la publicación que lo
+            # enlaza sigue en Redes.
+            if not article_data.get('published'):
+                logger.info(f"Artículo enlazado sin fecha declarada, se omite: {url}")
+                continue
             if article_data.get('published'):
                 try:
                     pub_date = datetime.fromisoformat(article_data['published'])

@@ -932,6 +932,16 @@ class MainOrchestrator:
                 },
             )
 
+            # 23 dic: entradas de regulador con solo el título, antes de que la
+            # continuidad anteponga su aviso al resumen.
+            try:
+                from .coverage_review import resumen_solo_titular
+                n = resumen_solo_titular(category_reports)
+                if n:
+                    logger.info(f"Reguladores de solo titular: {n} resumen(es) armados en código")
+            except Exception as e:  # noqa: BLE001
+                logger.warning(f"Reguladores de solo titular: falló ({e})")
+
             # Phase 2.5: Continuity Detection
             phases.start_phase("Phase 2.5: Continuity Detection")
             try:
@@ -2042,7 +2052,8 @@ class MainOrchestrator:
     def _mark_possible_followups(self, category_reports) -> None:
         """2 dic: pista sin IA de seguimiento (mismo hecho con otro nombre o medio)."""
         try:
-            from .continuity.entities import (frecuencias, posible_seguimiento, previous_entries,
+            from .continuity.coordinator import seguimiento_text
+            from .continuity.entities import (frecuencias, nota_mas_reciente, posible_seguimiento, previous_entries,
                                               previous_notes, previous_notes_older)
             notas = previous_notes(self.web_dir, self.target_date or "")
             # 18 dic (paso 5e): también lo que salió en el resumen y los temas.
@@ -2063,7 +2074,19 @@ class MainOrchestrator:
             df = frecuencias(t for _, t in pares)
             marcados = 0
             for a, texto in pares:
-                if getattr(a, "continuation", None) is not None:
+                cont = getattr(a, "continuation", None)
+                if cont is not None:
+                    n = nota_mas_reciente(a.item.title or "", cont.original_title, cont.original_date, notas)
+                    if n:
+                        antes = cont.reference_text
+                        cont.original_date, cont.original_item_id = n["fecha"], n["item_id"]
+                        cont.original_title = n["titulo"]
+                        cont.original_category = n.get("categoria") or cont.original_category
+                        cont.reference_text = seguimiento_text(
+                            cont.original_date, cont.original_category, cont.original_item_id) or antes
+                        if antes and a.summary.startswith(antes):
+                            a.summary = cont.reference_text + a.summary[len(antes):]
+                        logger.info(f"Seguimiento: {a.item.id} apunta a la nota del {n['fecha']}")
                     continue
                 pista = posible_seguimiento(texto, a.item.url, notas, df, titulo=a.item.title or "")
                 if pista:

@@ -237,6 +237,7 @@ def apply_contexto(edition: "Edition", content: str, ctx: List[AnalyzedItem], de
     validos = {a.item.id: a for a in ctx}
     notas = {n.item_id for n in edition.notas}
     lineas, usados = [], set()
+    texto = apply_edits(dict(derived or {}), edition.ajustes).get("executive_summary", "")
     for raw in raws if isinstance(raws, list) else []:
         if not isinstance(raw, dict):
             continue
@@ -248,6 +249,10 @@ def apply_contexto(edition: "Edition", content: str, ctx: List[AnalyzedItem], de
         if not (40 <= len(que) <= 260 and que[-1:] in ".!?") or not (15 <= len(pregunta) <= 200 and pregunta.endswith("?")):
             logger.warning("El contexto: entrada descartada por formato: %s", iid)
             continue
+        # 23 dic: skills.sh estaba en «Lo que cambia» y se repitió en «El contexto».
+        if f"#item-{iid}" in texto:
+            logger.info("El contexto: %s ya está en el resumen; se omite", iid)
+            continue
         usados.add(iid)
         enlace = f"/?date={target_date}&category=news#item-{iid}"
         lineas.append(f"- [{que[:-1]}]({enlace}){que[-1]} *{pregunta}*")
@@ -256,7 +261,6 @@ def apply_contexto(edition: "Edition", content: str, ctx: List[AnalyzedItem], de
     if not lineas:
         logger.info("El contexto: sin historias (%d candidatas)", len(ctx))
         return 0
-    texto = apply_edits(dict(derived or {}), edition.ajustes).get("executive_summary", "")
     seccion = "#### El contexto\n" + "\n".join(lineas)
     vigilar = re.search(r"^#{2,4}\s*Qu[eé] vigilar[^\n]*$", texto, re.M)
     if vigilar and texto.count(vigilar.group(0)) == 1:

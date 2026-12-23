@@ -12,7 +12,18 @@ from urllib.parse import urlparse
 
 LATAM_TLD = {"mx", "es", "co", "ar", "cl", "pe", "cr", "gt", "do", "ec", "ve", "uy", "py", "bo",
              "pa", "hn", "sv", "ni", "cu", "pr", "br"}
-LATAM_MEDIOS = {"ciberseguridad latam", "el economista", "diario gestión", "la nación", "dpl news",
+
+
+def _tld(host: str) -> str:
+    """Dominio de país. 23 dic: 404media.co contaba como Colombia; «.co» se usa como
+    dominio genérico y solo vale con .com.co, .gov.co y similares (o por el medio)."""
+    tld = host.rsplit(".", 1)[-1] if "." in host else ""
+    if tld == "co" and not re.search(r"\.(com|gov|org|edu|net|mil)\.co$", host):
+        return ""
+    return tld
+
+
+LATAM_MEDIOS = {"ciberseguridad latam", "la república", "semana", "el economista", "diario gestión", "la nación", "dpl news",
                 "el financiero", "expansión", "milenio", "el tiempo", "portafolio", "eldiario.es",
                 "el país", "r3d", "derechos digitales", "teletica", "diario financiero", "iupana",
                 "bloomberg línea"}
@@ -23,7 +34,7 @@ LATAM_PAISES = re.compile(r"\b(méxico|mexic|latinoam|españa|colombia|argentina
 
 def is_latam(nota: Dict[str, Any]) -> bool:
     host = (urlparse(str(nota.get("url") or "")).hostname or "").lower()
-    tld = host.rsplit(".", 1)[-1] if "." in host else ""
+    tld = _tld(host)
     text = " ".join(str(nota.get(k) or "") for k in ("title", "que_paso"))
     return (tld in LATAM_TLD or str(nota.get("source") or "").lower() in LATAM_MEDIOS
             or bool(LATAM_PAISES.search(text)))
@@ -38,7 +49,7 @@ _ES_MEDIOS = {"el país", "eldiario.es"}
 def is_latinoamerica(nota: Dict[str, Any]) -> bool:
     """Como ``is_latam`` pero sin España (dominio .es, medios y marcas españolas)."""
     host = (urlparse(str(nota.get("url") or "")).hostname or "").lower()
-    tld = host.rsplit(".", 1)[-1] if "." in host else ""
+    tld = _tld(host)
     source = str(nota.get("source") or "").lower()
     if tld == "es" or source in _ES_MEDIOS:
         return False
@@ -72,7 +83,7 @@ def _etiqueta(n: Dict[str, Any]) -> str:
         if re.search(rf"\b{sigla}\b", texto, re.I):
             return pais
     host = (urlparse(str(n.get("url") or "")).hostname or "").lower()
-    return _TLD_PAIS.get(host.rsplit(".", 1)[-1], "")
+    return _TLD_PAIS.get(_tld(host), "")
 
 
 def _primera_frase(texto: str, tope: int = 280) -> str:
@@ -91,7 +102,9 @@ def _bullet(n: Dict[str, Any], date: str) -> str:
     etiqueta = _etiqueta(n) or medio
     frase = _primera_frase(str(n.get("que_paso") or ""))
     if frase:
-        if not re.match(r"(?i)seg[uú]n |seguimiento", frase):
+        # 23 dic: «Según Expansión, Expansión repasa…».
+        ya_nombra = frase.lower().startswith(medio.lower())
+        if not ya_nombra and not re.match(r"(?i)seg[uú]n |seguimiento", frase):
             primera = frase.split(" ", 1)[0]
             if primera in ("El", "La", "Los", "Las", "Un", "Una", "En", "Con", "Tras", "Desde"):
                 frase = primera.lower() + frase[len(primera):]

@@ -346,7 +346,10 @@ def search_url(spec: RegulatorSpec, days: int) -> str:
     if spec.query:
         # Sin palabras clave: con ellas Google ordena por relevancia y devuelve notas
         # de hace meses. Solo el nombre y la ventana; el tema lo filtra TOPIC_RE.
-        query = f"({spec.query}) when:{max(days, 1)}d"
+        # 23 dic: Google News devuelve 0 (o muy pocos) con paréntesis anidados,
+        # «(Pix (A OR B))»: solo se envuelve la consulta si no trae los suyos.
+        base = spec.query if "(" in spec.query else f"({spec.query})"
+        query = f"{base} when:{max(days, 1)}d"
     else:
         keywords = QUERY_KEYWORDS_EN if english else QUERY_KEYWORDS
         query = f"site:{spec.site} {keywords} when:{max(days, 1)}d"

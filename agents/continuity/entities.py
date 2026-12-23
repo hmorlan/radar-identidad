@@ -252,3 +252,29 @@ def posible_seguimiento(texto: str, url: str, notas: Iterable[Dict[str, Any]],
                 mejor = (puntos, {"fecha": n["fecha"], "item_id": n["item_id"], "titulo": n["titulo"],
                                   "motivo": "en común: " + ", ".join(sorted(nombres) + sorted(cifras))})
     return mejor[1] if mejor else None
+
+
+_GENERICAS = set("""critical critica vulnerabilidad vulnerability falla fallo flaw ataque attacks hackers
+nueva nuevo evasion toma control cuentas account accounts alerta aviso informe report
+""".split())
+
+
+def _palabras(texto: str) -> Set[str]:
+    return {p for k in huellas(texto)["nombres"] for p in k.split()
+            if len(p) >= 4 and p not in _COMUNES and p not in _GENERICAS}
+
+
+def nota_mas_reciente(titulo: str, titulo_original: str, fecha_original: str,
+                      notas: Iterable[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """Para un seguimiento YA confirmado: la nota posterior a la original sobre lo mismo.
+
+    23 dic: Keycloak se marcó «del 18 de diciembre» (una entrada de Redes) cuando había
+    sido nota el 21. Exige un nombre propio en los tres títulos."""
+    comunes = _palabras(titulo) & _palabras(titulo_original)
+    mejor = None
+    for n in notas:
+        if n.get("tipo") == "entrada" or str(n.get("fecha") or "") <= str(fecha_original or ""):
+            continue
+        if comunes & _palabras(str(n.get("titulo") or "")) and (not mejor or n["fecha"] > mejor["fecha"]):
+            mejor = n
+    return mejor
