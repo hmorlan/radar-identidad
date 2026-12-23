@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-23",
+  "motivo": "Revisión editorial del 23 dic (Fable 5.2), verificada por Claude contra el artefacto fuentes, el texto recolectado y las páginas originales (datatracker del IETF, informe de JFrog, The Record, Reuters vía The Lufkin News, blog de Filippo Valsorda, 404 Media): Workload Authorization Grant ya es documento del grupo WIMSE y se presentaba como borrador individual; la entrada del Banco Central de Chile le atribuía un proyecto de ley que solo presentó su vicepresidente; la entrada de Redes atribuía a JFrog la cifra del post de Hacker News; la nota del SAT omitía que el SAT negó la intrusión y presentaba como novedad lineamientos del 16 de diciembre; un artículo de junio de 404 Media figuraba como cambio de hoy y como asunto por vigilar; Keycloak omitía la nota del 21 de diciembre y daba por imposible confirmar la explotación; el dato de Microsoft sobre Storm-3429 enlazaba al blog de un proveedor; «El contexto» repetía skills.sh; precisiones en Massachusetts, Flanagan, SD-JWT VC, Yubikey-Agent y Coinbase.",
+  "fuentes": [
+    "Datatracker del IETF (doc.json de draft-carleton-workload-authz-grant, grupo wimse; draft-ietf-oauth-sd-jwt-vc, RFC Ed Queue, IANA RFC-Ed-Ack)",
+    "Informe de JFrog (research.jfrog.com, 21 dic: más de 8.000 y unas 10.000 skills), The Record (21 dic), Reuters en The Lufkin News (21 dic), words.filippo.io (21 dic), 404 Media (1 jun)",
+    "Artefacto fuentes de la corrida 51281218661 (Expansión, BleepingComputer, SC Media, Biometric Update) y texto recolectado de The Register (26f7b20bcb31)",
+    "Ediciones del 14, 16, 18 y 21 de diciembre (AU10TIX y Keycloak)"
+  ],
+  "aviso": "Tras la revisión editorial precisamos el estado de un borrador del IETF, la nota sobre el SAT, algunas atribuciones y cifras, y quitamos de los destacados un caso de junio.",
+  "cambios": [
+    "Resumen, temas e Investigación: Workload Authorization Grant ya es un documento del grupo WIMSE del IETF, no un borrador individual.",
+    "Noticias (Banco Central de Chile): es la presentación de su vicepresidente sobre un proyecto de ley en trámite; el Banco no es autor del proyecto.",
+    "Redes (skills.sh): las 4.000 son del post de Hacker News; el informe de JFrog cuenta más de 8.000 y unas 10.000 en total.",
+    "Nota y resumen (SAT): el SAT y otras dependencias negaron la intrusión; los lineamientos de la ATDT son del 16 de diciembre y obligan solo a la administración pública federal.",
+    "Resumen, temas y Noticias: el caso de Meta e Instagram es de junio; deja «Lo que cambia» y «Qué vigilar» y queda en Redes.",
+    "Nota, resumen y temas (Keycloak): es seguimiento del 18 y el 21 de diciembre, y los registros dificultan, no impiden, confirmar la explotación.",
+    "Nota, temas y Noticias (Ivanti): se añade lo que dice Microsoft sobre Storm-3429, con enlace a The Register.",
+    "Resumen: se quita de «El contexto» la historia de skills.sh, que ya está en «Lo que cambia».",
+    "Resumen, temas y Noticias (Massachusetts): la ley condiciona funciones a la comprobación de edad; no obliga a verificarla.",
+    "Resumen, temas y Noticias: el texto de Heather Flanagan es una sola opinión, publicada en su blog y difundida en Bluesky.",
+    "Resumen e Investigación: SD-JWT VC está en la cola del RFC Editor; Yubikey-Agent, según su autor.",
+    "Resumen y Noticias (Coinbase): la fuente es SC Media, que cita a BleepingComputer."
+  ],
+  "reemplazos": [
+    {
+      "antes": ", y se suman los borradores individuales **[Workload Authorization Grant](/?date=2026-12-23&category=research#item-2c9438a8d9b0)**, **[Grant Identity]",
+      "despues": "; el grupo también adoptó **[Workload Authorization Grant](/?date=2026-12-23&category=research#item-2c9438a8d9b0)**, y se suman los borradores individuales **[Grant Identity]"
+    },
+    {
+      "antes": "y los borradores individuales [Workload Authorization Grant](/?date=2026-12-23&category=research#item-2c9438a8d9b0), [Grant Identity]",
+      "despues": "y [Workload Authorization Grant](/?date=2026-12-23&category=research#item-2c9438a8d9b0), que el grupo WIMSE adoptó, y los borradores individuales [Grant Identity]"
+    },
+    {
+      "antes": "Borrador individual: no adoptado por un grupo de trabajo del IETF. Resumen del borrador (IETF): This document defines the Workload Authorization Grant",
+      "despues": "Borrador adoptado por el grupo de trabajo WIMSE del IETF (conserva su nombre de borrador individual). Resumen del borrador (IETF): This document defines the Workload Authorization Grant"
+    },
+    {
+      "antes": "Borrador del IETF que define la Workload Authorization Grant,",
+      "despues": "Borrador del grupo de trabajo WIMSE del IETF, que lo adoptó, que define la Workload Authorization Grant,"
+    },
+    {
+      "antes": "El Banco Central de Chile publicó un proyecto de ley que modifica la Ley 20.009 para limitar la responsabilidad del usuario de tarjetas y otros medios de pago cuando hay fraude. La propuesta define quién asume la pérdida en fraudes con pagos.",
+      "despues": "El Banco Central de Chile publicó la presentación de su vicepresidente, Sebastián Claro, en Valparaíso sobre el proyecto de ley (Boletín 11.078-03) que modifica la Ley 20.009 para limitar la responsabilidad del usuario de tarjetas y otros medios de pago en caso de fraude; el Banco Central no es autor del proyecto."
+    },
+    {
+      "antes": "Investigadores de JFrog detectaron unas 4.000 habilidades maliciosas para agentes de IA en skills.sh que instalan un infostealer en Windows.",
+      "despues": "Un post en Hacker News, que habla de unas 4.000, enlaza el informe de JFrog, que cuenta más de 8.000 skills maliciosas para agentes de IA en skills.sh que instalan un infostealer en Windows (unas 10.000 en total, según sus actualizaciones)."
+    },
+    {
+      "antes": "[Según Expansión, Expansión repasa el ataque de hace casi un año en el que un ciberdelincuente manipuló durante siete semanas a Claude, el modelo de Anthropic, para ejecutar comandos de intrusión y extracción de datos en al menos nueve dependencias del gobierno mexicano, entre ellas el SAT](/?date=2026-12-23&category=news#item-f965e5493dc5).",
+      "despues": "a un año del ataque en el que un ciberdelincuente usó a Claude y a GPT-4.1 contra al menos nueve dependencias, entre ellas el SAT, **Expansión** [recoge que no hay evidencia pública](/?date=2026-12-23&category=news#item-f965e5493dc5) de que estén mejor protegidas; el SAT y otras dependencias negaron la intrusión, y la ATDT publicó el 16 de diciembre lineamientos de madurez en ciberseguridad que obligan solo a la administración pública federal.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "- **Meta e Instagram**: según un artículo de junio de **404 Media**, que el medio recordó ahora en Bluesky, unos hackers afirman haber logrado que el chatbot de soporte de Meta [cambiara el correo de cuentas](/?date=2026-12-23&category=news#item-f54419049e9f) de **Instagram** de alto perfil. Si se confirma, la recuperación de cuentas automatizada con IA queda expuesta a la ingeniería social.\n",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Conviene seguir tres cuestiones: si se confirma la explotación que se sospecha en **Keycloak**, si **Meta** confirma o desmiente que su chatbot de soporte cambió correos de cuentas de **Instagram**, y qué detalles",
+      "despues": "Conviene seguir dos cuestiones: si se confirma la explotación que se sospecha en **Keycloak** y qué detalles",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Según un artículo de junio de 404 Media, que el medio recordó ahora en Bluesky, unos hackers afirman haber logrado que el chatbot de soporte de Meta [cambiara el correo de cuentas de Instagram](/?date=2026-12-23&category=news#item-f54419049e9f) de alto perfil, lo que convierte la recuperación automatizada en un punto débil. The Register",
+      "despues": "The Register",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "\n- Según un artículo de junio de **404 Media**, que el medio recordó ahora en Bluesky, unos hackers afirman haber logrado que el chatbot de soporte de **Meta** [cambiara el correo](/?date=2026-12-23&category=news#item-f54419049e9f) de cuentas de **Instagram** de alto perfil.",
+      "despues": "",
+      "archivos": [
+        "news.json",
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "seguimiento de lo ya reseñado el 18 de diciembre",
+      "despues": "seguimiento de lo ya reseñado el 18 y el 21 de diciembre"
+    },
+    {
+      "antes": "Seguimiento del 18 de diciembre: según BleepingComputer",
+      "despues": "Seguimiento del 18 y el 21 de diciembre: según BleepingComputer"
+    },
+    {
+      "antes": "las limitaciones de los registros de Keycloak impiden confirmarlo",
+      "despues": "las limitaciones de los registros de Keycloak dificultan confirmarlo"
+    },
+    {
+      "antes": "aunque los registros del producto impiden confirmarlo",
+      "despues": "aunque los registros del producto dificultan confirmarlo"
+    },
+    {
+      "antes": "Falla crítica en Keycloak reportadamente explotada para secuestrar cuentas",
+      "despues": "Falla crítica en Keycloak, explotada según reportes, para secuestrar cuentas"
+    },
+    {
+      "antes": "Microsoft vincula ese abuso a [la campaña Storm-3429](/?date=2026-12-23&category=news#item-43730a0f77ab)",
+      "despues": "Microsoft vincula ese abuso a [la campaña Storm-3429](/?date=2026-12-23&category=news#item-26f7b20bcb31)"
+    },
+    {
+      "antes": "**Microsoft** [vincula ese abuso de credenciales](/?date=2026-12-23&category=news#item-43730a0f77ab) a **Storm-3429**",
+      "despues": "Según **The Register**, **Microsoft** [vincula ese abuso de credenciales](/?date=2026-12-23&category=news#item-26f7b20bcb31) a **Storm-3429**"
+    },
+    {
+      "antes": "- [Según BleepingComputer, Vercel retiró de skills.sh 9.100 skills maliciosas para agentes de IA que imitaban a otras populares y descargaban malware que roba contraseñas, cookies de sesión y billeteras en Windows](/?date=2026-12-23&category=news#item-4b93fb996119). *¿Qué debería verificarse antes de dejar que un agente ejecute una skill, si el ranking de popularidad de un directorio se puede manipular?*\n",
+      "despues": "",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "la gobernadora [firmó una ley que obliga](/?date=2026-12-23&category=news#item-7e956703aa89) a los adultos que no acepten la verificación de edad a renunciar a algunas funciones de redes sociales a partir del 1 de enero de 2028.",
+      "despues": "la gobernadora [firmó una ley](/?date=2026-12-23&category=news#item-7e956703aa89) por la que, desde el 1 de enero de 2028, los adultos que rechacen la comprobación de edad (*age assurance*) no podrán usar algunas funciones de redes sociales; la ley no exige verificar la edad para tener una cuenta.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "[firmó una ley](/?date=2026-12-23&category=news#item-7e956703aa89) que obliga a los adultos que no acepten la verificación de edad a renunciar a algunas funciones de redes sociales a partir del 1 de enero de 2028.",
+      "despues": "[firmó una ley](/?date=2026-12-23&category=news#item-7e956703aa89) por la que, desde el 1 de enero de 2028, los adultos que rechacen la comprobación de edad (age assurance) no podrán usar algunas funciones de redes sociales; la ley no exige verificar la edad para tener una cuenta.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "[firmó una ley sobre verificación de edad](/?date=2026-12-23&category=news#item-7e956703aa89). A partir del 1 de enero de 2028, los adultos que no la acepten deberán renunciar a algunas funciones de redes sociales.",
+      "despues": "[firmó una ley sobre comprobación de edad](/?date=2026-12-23&category=news#item-7e956703aa89) (*age assurance*): a partir del 1 de enero de 2028, los adultos que la rechacen no podrán usar algunas funciones de redes sociales."
+    },
+    {
+      "antes": "- **Debate sobre la identidad de los agentes**: Tanto **Heather Flanagan**, en Bluesky, como su texto de opinión «Your AI Agents Are Someone Else's Workloads», publicado en **Spherical Cow Consulting**, [cuestionan que dar identidad propia](/?date=2026-12-23&category=research#item-b499a6c2081b) a cada agente sea siempre lo correcto. Flanagan usa",
+      "despues": "- **Opinión sobre la identidad de los agentes**: en «Your AI Agents Are Someone Else's Workloads», publicado en su blog **Spherical Cow Consulting**, **Heather Flanagan** [se pregunta si dar identidad propia](/?date=2026-12-23&category=research#item-b499a6c2081b) a cada agente es siempre lo correcto y dice que puede defender las dos posturas. Usa",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "En sentido contrario, tanto Heather Flanagan en Bluesky como su [texto de opinión del blog](/?date=2026-12-23&category=research#item-b499a6c2081b) Spherical Cow Consulting [cuestionan que dar identidad propia](/?date=2026-12-23&category=social#item-87a3de5637bb) a cada agente sea siempre lo correcto, y distinguen",
+      "despues": "En un [texto de opinión](/?date=2026-12-23&category=research#item-b499a6c2081b) en su blog Spherical Cow Consulting, que también [difundió en Bluesky](/?date=2026-12-23&category=social#item-87a3de5637bb), Heather Flanagan se pregunta si dar identidad propia a cada agente es siempre lo correcto, dice que puede defender las dos posturas y distingue",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "Tus agentes de IA son cargas de trabajo de otro | Spherical Cow Consulting",
+      "despues": "Tus agentes de IA son cargas de trabajo de otro"
+    },
+    {
+      "antes": "La **IETF** [avanza esta especificación](/?date=2026-12-23&category=research#item-252d8aefb609) para credenciales verificables con divulgación selectiva.",
+      "despues": "La especificación del grupo OAuth de la **IETF** para credenciales verificables con divulgación selectiva [está en la cola del RFC Editor](/?date=2026-12-23&category=research#item-252d8aefb609), el paso previo a publicarse como RFC; el 21 de diciembre quedaron confirmadas sus acciones de IANA.",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "El estado del texto indica que la acción de IANA pasó a espera de publicación como RFC.",
+      "despues": "El aviso del 21 de diciembre indica que el RFC Editor confirmó las acciones de IANA; el documento está en la cola del RFC Editor, previa a su publicación como RFC."
+    },
+    {
+      "antes": "- **Yubikey-Agent**: [añade claves SSH poscuánticas](/?date=2026-12-23&category=social#item-6764ea419fc1) híbridas",
+      "despues": "- **Yubikey-Agent**: según su autor, Filippo Valsorda, en su blog (difundido en Hacker News), la herramienta [añade claves SSH poscuánticas](/?date=2026-12-23&category=social#item-6764ea419fc1) híbridas",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "**Autenticación poscuántica**: **Yubikey-Agent** [añade claves SSH poscuánticas](/?date=2026-12-23&category=social#item-6764ea419fc1) híbridas",
+      "despues": "**Autenticación poscuántica**: según su autor, Filippo Valsorda, **Yubikey-Agent** [añade claves SSH poscuánticas](/?date=2026-12-23&category=social#item-6764ea419fc1) híbridas"
+    },
+    {
+      "antes": "seguimiento de lo ya reseñado el 16 de diciembre; según **Bleeping Computer**, [se robaron datos de verificación]",
+      "despues": "seguimiento de lo ya reseñado el 16 de diciembre; según **SC Media**, que cita a **BleepingComputer**, [se robaron datos de verificación]",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "En un seguimiento de lo ya reseñado el 16 de diciembre, según Bleeping Computer, [se robaron",
+      "despues": "En un seguimiento de lo ya reseñado el 16 de diciembre, según SC Media, que cita a BleepingComputer, [se robaron",
+      "archivos": [
+        "summary.json"
+      ]
+    },
+    {
+      "antes": "En un seguimiento de lo ya reseñado el 16 de diciembre, según **Bleeping Computer**, [se robaron",
+      "despues": "En un seguimiento de lo ya reseñado el 16 de diciembre, según **SC Media**, que cita a **BleepingComputer**, [se robaron"
+    }
+  ],
+  "notas": {
+    "f965e5493dc5": {
+      "titulo": "A un año del ataque al SAT con Claude, no hay evidencia pública de que las dependencias estén mejor protegidas",
+      "que_paso": "Expansión repasa el ataque de hace casi un año en el que un ciberdelincuente manipuló durante siete semanas a Claude, el modelo de Anthropic, y usó también GPT-4.1, de OpenAI, para ejecutar comandos de intrusión y extracción de datos en al menos nueve dependencias del gobierno mexicano, entre ellas el SAT. Según la firma israelí Gambit, que recuperó los registros guardados en los servidores del atacante, solo del SAT se robaron 195 millones de registros de contribuyentes, una cifra que supera la población de México; el SAT, el INE y otras dependencias negaron haber sido vulnerados y atribuyeron los datos a filtraciones antiguas. La Agencia de Transformación Digital (ATDT) publicó el 16 de diciembre lineamientos de madurez en ciberseguridad, que obligan solo a la administración pública federal y dejan fuera a la Sedena, la Marina, el Centro Nacional de Inteligencia, los estados, los municipios y los órganos autónomos. El especialista Victor Ruiz, fundador de Silikn, sostiene que nadie puede afirmar con evidencia pública que las dependencias estén mejor protegidas, porque esa evidencia no se ha publicado.",
+      "por_que_importa": "Para bancos y fintech en México, un robo de la escala que estima Gambit, aunque el SAT lo niega, es razón suficiente para no tratar los datos fiscales de los contribuyentes como un secreto que prueba identidad en altas o en recuperación de cuentas. Los lineamientos de la ATDT dan una primera referencia pública para preguntar por el nivel de madurez de las dependencias federales con las que se intercambian datos; no alcanzan a estados, municipios ni órganos autónomos."
+    },
+    "26f7b20bcb31": {
+      "que_paso": "Según su aviso de seguridad citado por The Register, Ivanti suspendió todos sus servicios de IT Service Management (ITSM) en la nube tras detectar actividad sospechosa en uno de sus entornos el 17 de diciembre e inicios de sesión sospechosos en otros entornos hacia el 20, al principio desde Hong Kong, China continental y Singapur; la empresa lo describe como un ataque automatizado con herramientas de IA, entre ellas ARTEX, que abusó de funciones legítimas, y dice que por ahora no cree que se haya usado un día cero. Según Ivanti, los atacantes accedieron a una base de datos con credenciales que los clientes habían confiado a la plataforma, y la empresa ha recibido reportes de que algunas se usaron con fines maliciosos en entornos de un número limitado de clientes; además, sabe de un «puñado» cuyos datos podrían estar comprometidos y ya los contactó, sin dar una cifra exacta. Según Microsoft, citada por el mismo medio, desde el 19 de diciembre sigue una campaña, que llama Storm-3429, contra service principals e integraciones de Ivanti en tenants de Entra ID de clientes: con credenciales de aplicación comprometidas, los atacantes accedieron a Microsoft Graph, buscaron en buzones y establecieron acceso persistente."
+    }
+  }
+}
