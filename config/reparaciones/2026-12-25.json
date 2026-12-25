@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-25",
+  "motivo": "Revisión editorial del 25 dic (Fable 5.2), verificada por Claude contra el artefacto fuentes, el texto recolectado y las páginas originales (CSO Online, The Hacker News, ID Tech, Agencia Noticias Argentinas, ElDoce, El Día, American Banker, Kotaku): la entrada de InfoLobby decía que los atacantes tomaron cuentas clave y la fuente dice que no lo lograron; una entrada nombraba a la cooperativa de crédito que reivindica una banda de ransomware sin confirmación de la institución; la nota de MongoDB omitía la segunda falla crítica de toma de cuentas (ramas 7.0 y 8.0) y que no se había reportado explotación; la nota de Argentina se apoyaba en un resumen automático de la OCDE; la Ley 27.834 iba sin atribución ni vigencia; precisiones en Ivanti, Token Status List, el estudio poscuántico, viñetas del resumen, Redes y entradas de solo titular.",
+  "fuentes": [
+    "Artefacto fuentes de la corrida 51751310568 (CSO Online, The Hacker News, SC Media, OECD.AI, arXiv)",
+    "Texto recolectado de The Register (1f35b6475c0f) y American Banker (89a169d56e8e)",
+    "Páginas originales: thehackernews.com (WA Sync), idtechwire.com (Ley 27.834), noticiasargentinas.com, eldoce.tv y eldia.com (SIM swapping), americanbanker.com, kotaku.com (Vimm's Lair)"
+  ],
+  "aviso": "Tras la revisión editorial corregimos el caso de InfoLobby, quitamos el nombre de una institución no confirmada y completamos las notas de MongoDB y Argentina.",
+  "cambios": [
+    "Noticias (InfoLobby): los atacantes se quedaron con la línea, pero no lograron entrar a su correo ni a otras cuentas.",
+    "Noticias: se quita el nombre de la cooperativa de crédito que reivindica una banda de ransomware, porque la institución no lo ha confirmado.",
+    "Nota de MongoDB: se añade la segunda falla crítica de toma de cuentas, que afecta a las ramas 7.0 y 8.0, y que al 24 de diciembre no se había reportado explotación.",
+    "Nota de Argentina (SIM swapping): la fuente es la Agencia Noticias Argentinas; el uso de IA es una hipótesis de la investigación.",
+    "Resumen, temas y Noticias (Ley 27.834): según ID Tech; en vigor desde el 22 de diciembre, con 120 días para reglamentarla.",
+    "Nota de Ivanti: las recomendaciones de revisión son de The Hacker News.",
+    "Resumen y temas: Token Status List pasó a espera de publicación en el RFC Editor.",
+    "Resumen: viñetas de AU10TIX y Argentina reescritas.",
+    "Nota del estudio poscuántico: el contexto sobre la OpenID Foundation es de los autores.",
+    "Redes y Noticias: se quitan valoraciones y comentarios internos.",
+    "Estilo: decimales, «costo», viñetas anidadas y nombres de fuente."
+  ],
+  "reemplazos": [
+    {
+      "antes": "convenció a un agente de la operadora para tomar control del número y, con ello, de cuentas clave.",
+      "despues": "convenció a un agente de la operadora para tomar control del número. Con él intentaron entrar a su correo y no lo lograron, según el afectado."
+    },
+    {
+      "antes": "de First Community Credit Union, en Dakota del Norte. La cifra es una afirmación del grupo criminal y no está confirmada por la institución en la nota.",
+      "despues": "de una cooperativa de crédito de Dakota del Norte. El robo y la cifra son afirmaciones del grupo criminal."
+    },
+    {
+      "antes": "exam reports from First Community Credit Union.",
+      "despues": "exam reports from the credit union."
+    },
+    {
+      "antes": "- **SC Media**: [Seguimiento del 23 de diciembre: según Biometric Update, citado por SC Media, la brecha del proveedor de verificación de identidad AU10TIX alcanzó a clientes de Coinbase, Saxo Bank y Payoneer, y Booking.com y FXCM reportaron incidentes similares con terceros](/?date=2026-12-25&category=news#item-b98c36a99307).",
+      "despues": "- **AU10TIX**: seguimiento del 23 de diciembre; según **Biometric Update**, citado por **SC Media**, la brecha del proveedor de verificación de identidad [alcanzó también a clientes de Saxo Bank y Payoneer](/?date=2026-12-25&category=news#item-b98c36a99307), además de Coinbase."
+    },
+    {
+      "antes": "- **Argentina**: [Según el monitor de incidentes de IA de la OCDE, que resume notas de medios argentinos, las autoridades acusan a un grupo criminal de usar IA para eludir los controles biométricos de una operadora móvil](/?date=2026-12-25&category=news#item-03ad086fed92).",
+      "despues": "- **Argentina (SIM swapping)**: según la **Agencia Noticias Argentinas**, fiscalías de Córdoba y Quilmes [investigan estafas a empresas por más de 600 millones de pesos](/?date=2026-12-25&category=news#item-03ad086fed92) en las que se habría usado IA para superar los controles biométricos de una operadora móvil y quedarse con líneas ajenas."
+    },
+    {
+      "antes": "Argentina obliga a las casas de apuestas en línea a usar reconocimiento facial para verificar la edad de sus clientes y a repetir la comprobación mientras se juega, según la Ley 27.834. Las etiquetas mencionan a RENAPER como base de consulta.",
+      "despues": "Según ID Tech, la Ley 27.834 obliga a las casas de apuestas en línea a verificar la identidad y la edad de sus clientes con reconocimiento facial contra el Registro Nacional de las Personas (RENAPER) y a repetir la comprobación durante la sesión. La ley entró en vigor el 22 de diciembre y el Gobierno tiene 120 días para reglamentarla."
+    },
+    {
+      "antes": "- **Argentina**: la **Ley 27.834** obliga a las casas de apuestas en línea a [verificar",
+      "despues": "- **Argentina (apuestas)**: según **ID Tech**, la **Ley 27.834**, en vigor desde el 22 de diciembre, obliga a las casas de apuestas en línea a [verificar"
+    },
+    {
+      "antes": "y a repetir el control durante la sesión.\n- **Brasil**",
+      "despues": "y a repetir el control durante la sesión; el Gobierno tiene 120 días para reglamentarla.\n- **Brasil**"
+    },
+    {
+      "antes": "Argentina, mediante la Ley 27.834, [obliga a las casas de apuestas](/?date=2026-12-25&category=news#item-8e58ab49f8de)",
+      "despues": "Según ID Tech, la Ley 27.834 de Argentina, en vigor desde el 22 de diciembre, [obliga a las casas de apuestas](/?date=2026-12-25&category=news#item-8e58ab49f8de)"
+    },
+    {
+      "antes": "- **Argentina**, mediante la **Ley 27.834**, [obliga a las casas de apuestas](/?date=2026-12-25&category=news#item-8e58ab49f8de)",
+      "despues": "- Según **ID Tech**, la **Ley 27.834** de **Argentina**, en vigor desde el 22 de diciembre, [obliga a las casas de apuestas](/?date=2026-12-25&category=news#item-8e58ab49f8de)"
+    },
+    {
+      "antes": "ya reseñado el 16 de diciembre, sigue en la cola de publicación del RFC Editor;",
+      "despues": "ya reseñado el 16 de diciembre, pasó de la revisión final a la espera de publicación en el RFC Editor;"
+    },
+    {
+      "antes": "ya reseñado el 16 de diciembre y en la cola del RFC Editor,",
+      "despues": "ya reseñado el 16 de diciembre y ahora a la espera de publicación en el RFC Editor,"
+    },
+    {
+      "antes": "El lote es muy reducido: solo hay **dos publicaciones** relevantes y ninguna trata directamente de autenticación avanzada.\n\n",
+      "despues": "Dos publicaciones en este periodo.\n\n"
+    },
+    {
+      "antes": "Es el ítem con el ángulo de **identidad digital** más claro, porque señala cómo",
+      "despues": "Toca la **identidad digital**: muestra cómo"
+    },
+    {
+      "antes": " Su valor para el radar es moderado, por tratarse de un incidente puntual sin análisis técnico detallado.",
+      "despues": ""
+    },
+    {
+      "antes": " Según el título, los atacantes obtienen el código de verificación para tomar el control de la cuenta.",
+      "despues": ""
+    },
+    {
+      "antes": "Según el titular, Dicker Data reportó una brecha de seguridad que afecta tenancies de nube de Microsoft. La fuente no incluye el cuerpo de la nota, por lo que no hay más detalles sobre el método ni el alcance.",
+      "despues": "Según SC Media, Dicker Data reportó una brecha de seguridad que afecta tenancies de nube de Microsoft."
+    },
+    {
+      "antes": " El título no detalla las nuevas fechas ni las causas.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota no detalla en el título qué cambia en la autenticación.",
+      "despues": ""
+    },
+    {
+      "antes": " Es una cobertura práctica del mismo cambio regulatorio.",
+      "despues": ""
+    },
+    {
+      "antes": "La nota la vincula con estafas investigadas por más de 600 millones, sin precisar la moneda en el titular.",
+      "despues": "La nota la vincula con estafas investigadas por más de 600 millones de pesos."
+    },
+    {
+      "antes": " La nota añade que IT Pro dio más cobertura al caso.",
+      "despues": ""
+    },
+    {
+      "antes": "**2,8 ms**",
+      "despues": "**2.8 ms**"
+    },
+    {
+      "antes": "el coste de adoptar",
+      "despues": "el costo de adoptar"
+    },
+    {
+      "antes": "\n- Un protocolo [propone que el contexto]",
+      "despues": "\n  - Un protocolo [propone que el contexto]"
+    },
+    {
+      "antes": "\n- Otro trabajo sostiene que la memoria",
+      "despues": "\n  - Otro trabajo sostiene que la memoria"
+    },
+    {
+      "antes": "\n- Un estudio muestra que agentes que negocian",
+      "despues": "\n  - Un estudio muestra que agentes que negocian"
+    },
+    {
+      "antes": "\n- Un análisis de agentes de sistema en smartphones",
+      "despues": "\n  - Un análisis de agentes de sistema en smartphones"
+    },
+    {
+      "antes": "https://www.primeralinea.com.mx/",
+      "despues": "Primera Línea"
+    },
+    {
+      "antes": "IETF (Secure Patterns for Internet CrEdentials)",
+      "despues": "IETF (SPICE)"
+    }
+  ],
+  "notas": {
+    "a959e4aba3af": {
+      "que_paso": "MongoDB divulgó la CVE-2026-155101 en Ops Manager, con 9.8 en CVSS 3.1: un atacante sin cuenta puede registrar un nombre de usuario que difiere del de un usuario legítimo en un solo carácter Unicode, recibir un token de restablecimiento y cambiar la contraseña de la víctima, incluida la del Global Owner, la cuenta con más privilegios de la consola; según una prueba de concepto pública, es un ataque de case folding (la equivalencia entre mayúsculas y minúsculas al comparar nombres) que requiere una «i» o una «s» en el nombre. Según la empresa, afecta a instalaciones con autorregistro activado, la opción predeterminada, desde 9.0.0 hasta antes de 9.0.3 y desde 8.0.0 hasta antes de 8.0.29. Otra de las 10 vulnerabilidades que MongoDB anunció esa semana, la CVE-2026-159120 (9.4), también permite tomar cuentas: expone un token de restablecimiento válido de usuarios sin contraseña local, como los que quedan tras migrar de LDAP o SAML, y afecta a las ramas 7.0 y 8.0 anteriores a 7.0.23 y 8.0.25. Según el analista citado por CSO Online, al 24 de diciembre no se había reportado explotación."
+    },
+    "03ad086fed92": {
+      "que_paso": "Según el Ministerio Público Fiscal de Córdoba, citado por la Agencia Noticias Argentinas, dos fiscalías especializadas, de Córdoba y de Quilmes (provincia de Buenos Aires), allanaron domicilios en causas por estafas a empresas que se estiman en más de 600 millones de pesos; en Córdoba quedó detenido un hombre imputado por asociación ilícita y estafa. Según la investigación, los autores habrían usado IA para superar los controles biométricos de una operadora móvil y tomar el control de líneas ajenas mediante SIM swapping (secuestro del número de teléfono), y con ellas habrían entrado a las aplicaciones bancarias y billeteras virtuales de las empresas para transferir el dinero a cuentas de mulas y convertirlo en criptomonedas. El uso de IA es una hipótesis de la investigación, que continúa.",
+      "url": "https://noticiasargentinas.com/sociedad/estafas-a-empresas-de-telefonia-por-mas-de--600-millones--allanamientos-y-detenidos-en-cordoba-y-buenos-aires_a6b2bcd40edb09bb1838ed5e8",
+      "source": "Agencia Noticias Argentinas",
+      "published": "2026-12-23",
+      "via": {
+        "source": "OECD AI Policy Observatory",
+        "url": "https://oecd.ai/en/incidents/2026-12-23-7e3f",
+        "published": "2026-12-23"
+      }
+    },
+    "c107e61f379f": {
+      "por_que_importa": "Rotar la credencial filtrada no basta para contener el incidente. Microsoft ya había pedido a los clientes buscar credenciales agregadas sin autorización a aplicaciones, y The Hacker News recomienda a los afectados revisar las agregadas a aplicaciones y entidades de servicio desde el 17 de diciembre, día en que Ivanti registró la primera actividad, comprobar en los registros de inicio de sesión si se usó alguna que no agregaron y conservar ya los registros de Entra ID, porque en el nivel gratuito solo se guardan 7 días. Rotar credenciales tampoco protege los secretos que ya se leyeron en los correos, y un token de aplicación con permiso para gestionar otras aplicaciones equivale a poder crear credenciales nuevas para identidades que ya eran de confianza en el tenant."
+    },
+    "2704797f14e8": {
+      "que_paso": "Según los autores, la OpenID Foundation y su grupo de trabajo de Connect empezaron en 2026 a trabajar en la migración poscuántica. Un artículo publicado en arXiv mide su costo en firmas JWS de tokens, handshakes TLS 1.3 y un flujo completo de Authorization Code con autenticación de cliente private_key_jwt, en siete configuraciones que van de clásicas a totalmente poscuánticas. Según los autores, la configuración totalmente poscuántica con ML-DSA-44 suma entre 1.5 y 9.3 ms a un inicio de sesión completo frente a ES256, pero el riesgo dominante es el tamaño: las cadenas de certificados ML-DSA-65 y ML-DSA-87 superan la ventana de congestión inicial típica de TCP (lo que se envía antes de esperar confirmación) y añaden un viaje de ida y vuelta por conexión, y los ID Tokens ML-DSA-65 superan los 4096 bytes de cookie que los navegadores deben admitir."
+    }
+  }
+}
