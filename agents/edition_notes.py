@@ -517,6 +517,11 @@ def _clip(text: Optional[str], limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
+# 25 dic: el verificador añade al final lo que faltaba (la segunda CVE de MongoDB, los
+# 12 GB de ARTEX) y el tope de 900 lo borraba, con la nota marcada como corregida.
+QUE_PASO_VERIFICADO = 1300
+
+
 def _clip_sentence(text: Optional[str], limit: int) -> str:
     """Como _clip, pero para texto publicado: corta en la última oración completa.
 
@@ -597,7 +602,7 @@ def apply_seguimiento_prefix(edition: "Edition", by_id: Dict[str, Tuple[str, Ana
             continue
         cuando = _mes(seg.get("fecha_original"))
         if cuando:
-            note.que_paso = _clip_sentence(f"Seguimiento del {cuando}: {note.que_paso}", 900)
+            note.que_paso = _clip_sentence(f"Seguimiento del {cuando}: {note.que_paso}", QUE_PASO_VERIFICADO)
 
 
 def candidates_context(candidates: Iterable[Tuple[str, AnalyzedItem]]) -> str:
@@ -767,7 +772,8 @@ def apply_fact_check(edition: Edition, content: str) -> Edition:
                 new = review.get(field_name)
                 if isinstance(new, str) and new.strip():
                     target = "title" if field_name == "titulo" else field_name
-                    setattr(note, target, _clip_sentence(new, 900))
+                    setattr(note, target, _clip_sentence(
+                        new, QUE_PASO_VERIFICADO if target == "que_paso" else 900))
             senal = str(review.get("senal") or "").strip().lower()
             if senal in SIGNALS:
                 note.senal = senal

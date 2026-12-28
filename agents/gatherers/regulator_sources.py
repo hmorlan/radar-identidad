@@ -27,11 +27,12 @@ import math
 import os
 import re
 import time
+import unicodedata
 import urllib.parse
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterable, List, Optional
+from typing import Any, Callable, Dict, Iterable, List, Optional, Set
 
 import feedparser
 import requests
@@ -236,6 +237,20 @@ def canonical_url(url: str) -> str:
     path = _AMP_PATH_RE.sub("", p.path or "").rstrip("/")
     query = "&".join(q for q in (p.query or "").split("&") if q and not _AMP_QUERY_RE.search("&" + q))
     return urllib.parse.urlunparse((p.scheme, p.netloc, path, "", query, ""))
+
+
+def _palabras_titulo(title: str, spec: RegulatorSpec) -> Set[str]:
+    def norm(t: str) -> str:
+        return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    tema = set(re.findall(r"\w+", norm(f"{spec.name} {spec.query}")))
+    return {p for p in re.findall(r"\w+", norm(title)) if (len(p) >= 4 or p.isdigit() and len(p) > 1) and p not in tema}
+
+
+def misma_historia(title: str, aceptados: List[Set[str]], spec: RegulatorSpec) -> bool:
+    """28 dic: 3 de los 4 lugares de «Pix en prensa» fueron la misma filtración de Neon y
+    94 resultados quedaron fuera. Compara palabras distintivas, sin las de la consulta."""
+    p = _palabras_titulo(title, spec)
+    return any(len(p & q) >= 3 and len(p & q) * 2 >= min(len(p), len(q)) for q in aceptados)
 
 
 def identity_filter_vendor(url: str) -> bool:
@@ -558,6 +573,8 @@ def collect(
 
         # 16 dic: «Banxico en prensa» y «CNBV en prensa» dieron 0 sin decir por qué.
         motivos: Dict[str, int] = {}
+        aceptados: List[Set[str]] = []
+        copias = 0
 
         def _omite(motivo: str) -> None:
             motivos[motivo] = motivos.get(motivo, 0) + 1
@@ -580,6 +597,12 @@ def collect(
                 continue
             if not _on_topic(title, spec):
                 _omite("título sin tema")
+                continue
+            # Las copias de una historia ya aceptada cuentan como otros medios, no
+            # contra el tope (y con su propio límite).
+            es_copia = bool(spec.query) and misma_historia(clean_title(title), aceptados, spec)
+            if es_copia and max_per_spec is not None and copias >= max_per_spec:
+                _omite("misma historia")
                 continue
             url = decode_google_news_url(entry.get("link", ""), session)
             time.sleep(pause)
@@ -618,10 +641,15 @@ def collect(
             outlet = (src.get("title") if isinstance(src, dict) else "") or ""
             items.append(RegulatorItem(spec, clean_title(title), url, published, entry.get("link", ""),
                                        outlet.strip()[:120]))
-            found += 1
+            if es_copia:
+                copias += 1
+            else:
+                aceptados.append(_palabras_titulo(clean_title(title), spec))
+                found += 1
 
         if spec.query:
             logger.info(f"Empresas: {spec.label}: {len(feed.entries)} resultado(s), {found} entran"
+                        + (f" y {copias} copia(s)" if copias else "")
                         + (f"; omitidas: " + ", ".join(f"{k} {v}" for k, v in sorted(motivos.items())) if motivos else ""))
         if on_spec:
             on_spec(spec, found)

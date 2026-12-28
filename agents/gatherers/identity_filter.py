@@ -180,7 +180,7 @@ def _load_proveedores():
             if line.startswith("[") and line.endswith("]"):
                 seccion = line[1:-1].strip().lower()
                 continue
-            if seccion != "identidad" or "|" not in line:
+            if seccion not in ("identidad", "excluidos") or "|" not in line:
                 continue
             dom, names = (x.strip() for x in line.split("|", 1))
             dominios.add(dom.lower().removeprefix("www."))

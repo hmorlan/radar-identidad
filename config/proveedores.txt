@@ -86,3 +86,9 @@ castle.io | Castle
 paloaltonetworks.com/blog/identity-security | Palo Alto Networks Identity Security
 # Cloudflare (protección contra bots): solo vía prensa, ya decidido en CLAUDE.md.
 cloudflare.com | Cloudflare
+
+# Sitios que no son fuente (no son proveedores): contenido automático o sin autor
+# identificable. Llegaron por Google News el 28 dic.
+[excluidos]
+shattered.io | shattered.io
+beritajejaring.co.id | BeritaJejaring

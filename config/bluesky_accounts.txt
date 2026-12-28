@@ -24,8 +24,7 @@ accessnow.org
 noyb.eu
 # Derechos Digitales (Latinoamérica), ~3/semana
 derechosdigitales.org
-# R3D, Red en Defensa de los Derechos Digitales (México), ~1-2/semana
-r3d.mx
+# R3D (México): retirada el 28 dic; el perfil r3d.mx ya no existe en Bluesky (400 a diario).
 
 # ===== Análisis de autor (opinión, se cita por nombre) =====
 # Heather Flanagan, Spherical Cow Consulting (estándares de identidad), ~2/semana

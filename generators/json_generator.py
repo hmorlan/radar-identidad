@@ -72,7 +72,12 @@ _FRASE_INTERNA_RE = re.compile(
     r"no se dispone del texto|la entrada solo incluye|el contenido disponible solo contiene|"
     r"(?:el|la) (?:aviso|texto|contenido|extracto) recibid[oa]|el extracto (?:disponible|recibido)|"
     r"la fuente solo incluye el t[ií]tulo|aparece truncad[oa]|ninguna publicaci[oó]n trata directamente|"
-    r"la informaci[oó]n proviene en su mayor[ií]a de titulares|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \**\d+\** candidatas|en lugar de 10\b|t[ií]tulo truncado en la fuente)[^.!?]*[.!?]?", re.IGNORECASE)
+    r"la informaci[oó]n proviene en su mayor[ií]a de titulares|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \**\d+\** candidatas|en lugar de 10\b|t[ií]tulo truncado en la fuente|"
+    # 28 dic: comentarios del modelo sobre su insumo, publicados en tarjetas y resúmenes.
+    r"el contenido disponible (?:es|son|solo)|solo tienen? el titular|la fuente no incluye el cuerpo|el texto est[aá] truncado|"
+    r"el lote (?:contiene|es|tiene|solo)|solo lleg(?:aron|[oó]) \**\w+\** candidat|la lista no (?:alcanza|llega)|"
+    r"hay pocos materiales en esta tanda|solo por falta de alternativas|las etiquetas (?:mencionan|indican)|"
+    r"su valor para el radar)[^.!?]*[.!?]?", re.IGNORECASE)
 
 
 def _quitar_por_linea(texto: str) -> str:
@@ -80,14 +85,32 @@ def _quitar_por_linea(texto: str) -> str:
     tienen viñetas y encabezados sin punto que la expresión se comería)."""
     if not texto or not _FRASE_INTERNA_RE.search(texto):
         return texto or ""
-    lineas = [_quitar_frases_internas(l) if _FRASE_INTERNA_RE.search(l) else l for l in texto.split("\n")]
-    return "\n".join(l for l in lineas if l.strip() not in ("-", "*"))
+    lineas = []
+    for l in texto.split("\n"):
+        if _FRASE_INTERNA_RE.search(l):
+            l = _quitar_frases_internas(l)
+            if l.strip() in ("", "-", "*"):
+                continue
+        lineas.append(l)
+    return "\n".join(lineas).strip("\n")
 
 
 def _quitar_frases_internas(texto: str) -> str:
     if not texto or not _FRASE_INTERNA_RE.search(texto):
         return texto or ""
-    return _FRASE_INTERNA_RE.sub("", texto).strip()
+    # Oración por oración: los enlaces internos llevan «?» y la expresión los partía.
+    # Una oración que enlaza una entrada no se borra.
+    partes = []
+    for p in re.split(r"(?<=[.!?])\s+", texto.strip()):
+        if "#item-" not in p and _FRASE_INTERNA_RE.search(p):
+            # Si el comentario va tras un «;», se conserva el hecho que lo precede.
+            clausulas = [c.strip() for c in p.split(";")]
+            limpias = [c for c in clausulas if not _FRASE_INTERNA_RE.search(c)]
+            if not limpias or len(clausulas) == 1:
+                continue
+            p = "; ".join(limpias).rstrip(" .") + "."
+        partes.append(p)
+    return " ".join(partes).strip()
 
 
 def _safe_url(url):
@@ -391,6 +414,9 @@ class JSONGenerator:
         radar, lo de puntaje mínimo y los posts sin texto (generators/social_filter.py)."""
         items = report.get('all_items', []) or []
         themes = merge_themes(report.get('themes', []) or [])
+        # 28 dic: «Ambas notas solo tienen el titular disponible…» en la descripción de un tema.
+        themes = [{**t, 'description': _quitar_por_linea(t['description'])}
+                  if isinstance(t, dict) and isinstance(t.get('description'), str) else t for t in themes]
         if category != 'social':
             return items, themes
         kept = social_filter.publishable(items)

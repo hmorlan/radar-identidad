@@ -35,7 +35,9 @@ INTERNOS = re.compile(r"(la etiqueta (de la fuente|del origen)|conviene verifica
                       r"solo tiene \*{0,2}\w+\*{0,2} candidatos|se descartaron|indicada en el t[ií]tulo|queda detr[aá]s de|"
                       r"el texto disponible solo contiene|el contenido disponible solo contiene|(?:el|la) (?:aviso|texto|contenido|extracto) recibid[oa]|"
                       r"la fuente solo incluye el t[ií]tulo|aparece truncad[oa]|solo contiene el t[ií]tulo|empresa observada;|no guarda relaci[oó]n con el radar|"
-                      r"\bnota sobre [A-ZÁÉÍÓÚ][^:]{2,60} \(empresa|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \d+ candidatas|t[ií]tulo truncado en la fuente)", re.I)
+                      r"\bnota sobre [A-ZÁÉÍÓÚ][^:]{2,60} \(empresa|por eso queda al final|m[aá]s divulgativa que informativa|solo hab[ií]a \d+ candidatas|t[ií]tulo truncado en la fuente|"
+                      r"el contenido disponible (?:es|solo)|solo tienen? el titular|el lote (?:contiene|es muy)|solo llegaron \w+ candidat|"
+                      r"la lista no (?:alcanza|llega)|solo por falta de alternativas|las etiquetas (?:mencionan|indican)|su valor para el radar)", re.I)
 TITULO_SUFIJO = re.compile(r"(\s[-–|•]\s[A-ZÁÉÍÓÚ][\w .-]{1,30}$|\(\d{1,2}:\d{2}\s*h\)\s*$)")
 ENLACE = re.compile(r"/\?date=([0-9-]{10})&(?:amp;)?category=(\w+)#item-([0-9a-fA-F]+)")
 FUENTE_CRUDA = re.compile(r"(^page \d+\s*[-–|]|\s-\s*articles$|^www\.|^[a-z0-9-]+(\.[a-z0-9-]+)+$|\.(mx|com|org|net)$|[.:;,]$|\brss\b|\bfeed\b|^stories by .+ on medium$)", re.I)
