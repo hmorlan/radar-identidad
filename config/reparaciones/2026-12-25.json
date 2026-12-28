@@ -4,7 +4,8 @@
   "fuentes": [
     "Artefacto fuentes de la corrida 51751310568 (CSO Online, The Hacker News, SC Media, OECD.AI, arXiv)",
     "Texto recolectado de The Register (1f35b6475c0f) y American Banker (89a169d56e8e)",
-    "Páginas originales: thehackernews.com (WA Sync), idtechwire.com (Ley 27.834), noticiasargentinas.com, eldoce.tv y eldia.com (SIM swapping), americanbanker.com, kotaku.com (Vimm's Lair)"
+    "Páginas originales: thehackernews.com (WA Sync), idtechwire.com (Ley 27.834), noticiasargentinas.com, eldoce.tv y eldia.com (SIM swapping), americanbanker.com, kotaku.com (Vimm's Lair)",
+    "Banco de México: Guías v1.1 (28 ago 2026), págs. 14, 25, 32, 33 y 35, y Circular 9/2026"
   ],
   "aviso": "Tras la revisión editorial corregimos el caso de InfoLobby, quitamos el nombre de una institución no confirmada y completamos las notas de MongoDB y Argentina.",
   "cambios": [
@@ -18,7 +19,8 @@
     "Resumen: viñetas de AU10TIX y Argentina reescritas.",
     "Nota del estudio poscuántico: el contexto sobre la OpenID Foundation es de los autores.",
     "Redes y Noticias: se quitan valoraciones y comentarios internos.",
-    "Estilo: decimales, «costo», viñetas anidadas y nombres de fuente."
+    "Estilo: decimales, «costo», viñetas anidadas y nombres de fuente.",
+    "Nota nueva (Banxico): qué prueba y qué no el nombre del beneficiario en las transferencias desde el celular."
   ],
   "reemplazos": [
     {
@@ -140,6 +142,10 @@
     {
       "antes": "IETF (Secure Patterns for Internet CrEdentials)",
       "despues": "IETF (SPICE)"
+    },
+    {
+      "antes": "**113 millones** de líneas móviles vinculadas.\n- **Argentina (SIM swapping)**",
+      "despues": "**113 millones** de líneas móviles vinculadas.\n- **México (transferencias)**: el 14 de diciembre venció el plazo de **Banxico** para adaptar las transferencias desde el celular a sus Guías; con número de celular, [el nombre del beneficiario sale de una consulta](/?date=2026-12-25&category=news#item-ba0c0922026a) al banco central, pero si lo escribe quien envía, avisar que no está validado es opcional.\n- **Argentina (SIM swapping)**"
     }
   ],
   "notas": {
@@ -163,5 +169,20 @@
     "2704797f14e8": {
       "que_paso": "Según los autores, la OpenID Foundation y su grupo de trabajo de Connect empezaron en 2026 a trabajar en la migración poscuántica. Un artículo publicado en arXiv mide su costo en firmas JWS de tokens, handshakes TLS 1.3 y un flujo completo de Authorization Code con autenticación de cliente private_key_jwt, en siete configuraciones que van de clásicas a totalmente poscuánticas. Según los autores, la configuración totalmente poscuántica con ML-DSA-44 suma entre 1.5 y 9.3 ms a un inicio de sesión completo frente a ES256, pero el riesgo dominante es el tamaño: las cadenas de certificados ML-DSA-65 y ML-DSA-87 superan la ventana de congestión inicial típica de TCP (lo que se envía antes de esperar confirmación) y añaden un viaje de ida y vuelta por conexión, y los ID Tokens ML-DSA-65 superan los 4096 bytes de cookie que los navegadores deben admitir."
     }
-  }
+  },
+  "notas_nuevas": [
+    {
+      "item_id": "ba0c0922026a",
+      "titulo": "Con el celular, el banco consulta el nombre del destinatario; si lo escribes tú, puede que nadie lo valide",
+      "que_paso": "El 14 de diciembre venció el plazo que Banxico dio a los participantes del SPEI para adaptar las transferencias desde el celular a sus Guías. Antes de confirmar, la app tiene que enseñar monto, nombre y cuenta de quien recibe, institución receptora y cuenta de origen. Si se usa el número de celular (DiMo), el nombre sale enmascarado de una consulta a Banxico, y sin datos del beneficiario la operación se detiene.",
+      "por_que_importa": "El nombre en pantalla no siempre prueba lo mismo. Cuando lo escribe quien envía, avisar que la entidad no lo validó es opcional. Dos pantallas parecidas pueden dar garantías distintas, y el usuario quizá no lo sepa.",
+      "pregunta_de_fondo": "Si la app muestra un nombre que nadie comprobó, ¿quién responde cuando el dinero llega a otra persona?",
+      "senal": "media",
+      "url": "https://www.banxico.org.mx/marco-normativo/normativa-emitida-por-el-banco-de-mexico/circular-14-2017/%7BFBF220A3-C5B8-268A-C57B-A00CD109BA63%7D.pdf",
+      "source": "Banco de México",
+      "published": "2026-08-28",
+      "resumen": "Las Guías de Banxico para transferencias desde el celular, cuyo plazo de cumplimiento venció el 14 de diciembre, piden mostrar el nombre del beneficiario antes de confirmar. Con número de celular sale de una consulta a Banxico; si lo escribe quien envía, avisar que no está validado es opcional.",
+      "puntaje": 75
+    }
+  ]
 }
