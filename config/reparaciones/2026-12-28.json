@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-28",
+  "motivo": "Revisión editorial del 28 dic (Fable 5.2), verificada por Claude contra el artefacto fuentes y el texto recolectado por el pipeline (comunicado de KFC Japón, CNN, The Hacker News): la nota de la cartera europea repetía sin marca el caso d-you ya publicado el 25 dic; el resumen decía que Claude custodia las credenciales cuando, según la empresa, Anthropic las guarda cifradas y los campos de contraseña quedan ocultos para el agente; la viñeta de Nexi tenía el medio como rótulo; comentarios internos en los resúmenes de Investigación y Redes, en un tema y en una entrada; una viñeta apoyada en una entrada de solo titular sin país ni cuerpo policial identificados; borradores individuales del IETF sin la marca; KFC Japón ya estaba en la edición del 25 dic; matiz de los datos de contacto en Nexi y fecha de la nota de Perú.",
+  "fuentes": [
+    "Artefacto fuentes de la corrida 52252239339 (Startup Fortune, TechTimes, The Hacker News, Diario Gestión)",
+    "Texto recolectado por el pipeline: comunicado de KFC Japón (japan.kfc.co.jp/news_release/8208), CNN, The Hacker News (BLINDINGCAN)",
+    "Edición del 25 dic: nota a507361a44d8 (d-you) y entrada 1a783fca77b8 (KFC Japón)"
+  ],
+  "aviso": "Tras la revisión editorial marcamos como seguimiento la nota de la cartera europea, precisamos cómo guarda Claude las contraseñas y ordenamos varias viñetas del resumen.",
+  "cambios": [
+    "Nota y resumen (cartera europea): seguimiento del 25 de diciembre; d-you tiene el nivel sustancial, el intermedio de tres, y las reglas europeas exigen el alto.",
+    "Resumen y temas (Claude): según la empresa, Anthropic guarda las contraseñas cifradas y Claude no ve los campos de contraseña.",
+    "Resumen (Nexi): viñeta reescrita con la empresa como sujeto y la cifra de unas 42.000 transacciones.",
+    "Nota de Nexi: los datos de contacto se expusieron en aún menos casos que los CVV.",
+    "Resumen y temas: se quita la alerta policial sobre SIM swapping, porque solo se conoce el titular y no qué policía ni de qué país.",
+    "Resumen (KFC Japón): se indica que la brecha ya estaba en la edición del 25 de diciembre.",
+    "Resumen: los borradores del IETF sobre introspección y claves poscuánticas son individuales.",
+    "Investigación, Redes, temas y Noticias: se quitan comentarios internos, se anidan las viñetas y se corrige un nombre de fuente.",
+    "Nota de Perú: fecha de publicación de Diario Gestión, 24 de diciembre."
+  ],
+  "notas": {
+    "b2e346d624d8": {
+      "que_paso": "Seguimiento del 25 de diciembre: Los gobiernos de la UE tenían hasta el 24 de diciembre para ofrecer al menos una cartera europea de identidad digital certificada, pero un día después la lista de carteras certificadas de la Comisión seguía sin ninguna entidad, según Cryptonews, citado por Startup Fortune; según el sitio francés MACCUS, esa lista se publicó por primera vez el 7 de diciembre y se había mantenido vacía. Italia, Dinamarca, Austria y Portugal tienen apps nacionales de identidad en uso, que no equivalen a una cartera certificada; Cryptonews cuenta cuatro candidatas oficiales (España, Luxemburgo, Finlandia y Croacia), y Alemania prevé lanzar su cartera d-you el 2 de enero de 2027, aunque según MACCUS su agencia federal de ciberseguridad solo la habilitó al nivel sustancial (el intermedio de tres), cuando las reglas europeas exigen el alto. La propia página de la Comisión, actualizada el 21 de diciembre, ya habla de que los Estados desplegarán sus carteras «a lo largo de 2027», aunque la ley no ha cambiado."
+    },
+    "b5e11ea7e1d9": {
+      "que_paso": "El grupo de pagos italiano Nexi informó de un acceso no autorizado a sus sistemas, detectado el 10 de diciembre, en el que atacantes no identificados obtuvieron datos de transacciones con tarjeta y, en un número pequeño de casos, códigos CVV y, en menos casos aún, datos de contacto. Según la empresa, el incidente afectó a unas 42.000 transacciones, el 0,0001 % de las cerca de 42.000 millones que procesa al año, y ya avisó a los clientes afectados, a las redes de pago y a la autoridad italiana de protección de datos. Nexi sostiene que, gracias a la autenticación reforzada (notificaciones en la app y biometría), conocer esos datos no basta para completar transacciones sujetas a esos protocolos."
+    },
+    "15431a29b7c1": {
+      "published": "2026-12-24T19:05:00"
+    },
+    "bc323f650ac9": {
+      "source": "TechTimes"
+    }
+  },
+  "reemplazos": [
+    {
+      "antes": "Alemania prevé lanzar su cartera **d-you** el **2 de enero**, aunque según el sitio francés MACCUS su agencia federal de ciberseguridad solo la habilitó al nivel de confianza intermedio, cuando las reglas europeas exigen el más alto.",
+      "despues": "Seguimiento del 25 de diciembre: Alemania prevé lanzar su cartera **d-you** el **2 de enero**, aunque según el sitio francés MACCUS su agencia federal de ciberseguridad solo la habilitó al nivel sustancial (el intermedio de tres), cuando las reglas europeas exigen el alto."
+    },
+    {
+      "antes": ", de modo que el agente pasa a custodiar credenciales del usuario.",
+      "despues": ". Según la empresa, Anthropic guarda las contraseñas cifradas y Claude no ve los campos de contraseña."
+    },
+    {
+      "antes": "mientras agentes como **Claude** ya custodian credenciales de usuarios.",
+      "despues": "mientras agentes como **Claude** ya inician sesión con contraseñas guardadas de sus usuarios."
+    },
+    {
+      "antes": "- **The Hacker News**: [Según The Hacker News, el grupo de pagos italiano Nexi informó de un acceso no autorizado a sus sistemas, detectado el 10 de diciembre, en el que atacantes no identificados obtuvieron datos de transacciones con tarjeta y, en un número pequeño de casos, códigos CVV y datos de contacto](/?date=2026-12-28&category=news#item-b5e11ea7e1d9).",
+      "despues": "- **Nexi**: según la empresa, citada por **The Hacker News**, un [acceso no autorizado a sus sistemas](/?date=2026-12-28&category=news#item-b5e11ea7e1d9), detectado el 10 de diciembre, expuso datos de tarjeta de unas **42.000** transacciones y, en un número pequeño de casos, el CVV."
+    },
+    {
+      "antes": "\n- **BeritaJejaring.co.id**: el medio recoge [una alerta policial](/?date=2026-12-28&category=news#item-afc3257612cb) sobre *SIM swapping* (secuestro del número de teléfono) y robo de cuentas bancarias. El caso vuelve a poner en duda el número telefónico como factor de autenticación.",
+      "despues": ""
+    },
+    {
+      "antes": " BeritaJejaring.co.id recoge además [una alerta policial sobre SIM swapping](/?date=2026-12-28&category=news#item-afc3257612cb) y robo de cuentas bancarias. Ambos casos vuelven a poner en duda el número telefónico como señal de confianza y como factor de autenticación.",
+      "despues": " La norma busca que el número que aparece en pantalla vuelva a servir como señal de confianza."
+    },
+    {
+      "antes": "- **KFC Japón**: según la propia empresa,",
+      "despues": "- **KFC Japón** (ya en la edición del 25 de diciembre): según la propia empresa,"
+    },
+    {
+      "antes": "- **IETF, introspección y revocación en OAuth 2.0**: un borrador [",
+      "despues": "- **IETF, introspección y revocación en OAuth 2.0**: un borrador individual ["
+    },
+    {
+      "antes": "- **IETF, poscuántico**: un borrador experimental [",
+      "despues": "- **IETF, poscuántico**: un borrador individual y experimental ["
+    },
+    {
+      "antes": "El lote contiene solo **7** entradas, así que la lista tiene **6** y no 10. Quedó fuera la columna de opinión de Juan Pablo Castro sobre Sun Tzu y la ciberseguridad, porque no tiene un ángulo concreto de identidad, autenticación o delegación. ",
+      "despues": ""
+    },
+    {
+      "antes": "\n- Un borrador **IETF** [propone la cabecera HTTP]",
+      "despues": "\n  - Un borrador individual presentado al **IETF** [propone la cabecera HTTP]"
+    },
+    {
+      "antes": "\n- Otro borrador [propone el claim JWT]",
+      "despues": "\n  - Otro borrador [propone el claim JWT]"
+    },
+    {
+      "antes": "\n- Un borrador [define un tercer tipo de llamador]",
+      "despues": "\n  - Un borrador individual [define un tercer tipo de llamador]"
+    },
+    {
+      "antes": "Hay pocos materiales en esta tanda. Solo llegaron **cinco candidatos**, así que la lista no alcanza diez. ",
+      "despues": ""
+    },
+    {
+      "antes": " Es una nota de versión de valor marginal, incluida solo por falta de alternativas.",
+      "despues": ""
+    },
+    {
+      "antes": " Ambas notas solo tienen el titular disponible, así que su alcance y cifras no pueden verificarse.",
+      "despues": ""
+    },
+    {
+      "antes": "Startup Fortune informa que venció el plazo para la Cartera de Identidad Digital de la UE sin que aparezca ninguna cartera certificada en la lista. El contenido disponible es solo el titular, por lo que no se conocen las causas ni los próximos pasos.",
+      "despues": "Según Cryptonews, citado por Startup Fortune, un día después de que venciera el 24 de diciembre el plazo para ofrecer una cartera europea de identidad digital certificada, la lista de carteras certificadas de la Comisión seguía vacía. Las empresas reguladas deberán aceptar estas carteras desde el 24 de diciembre de 2027 cuando un cliente lo pida."
+    }
+  ]
+}
