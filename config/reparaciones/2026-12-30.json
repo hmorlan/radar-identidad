@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-30",
+  "motivo": "Revisión editorial del 30 dic (Fable 5.2), verificada por Claude contra el artefacto fuentes (Sinart Digital, SecurityWeek, Biometric Update, BleepingComputer, ID Tech, datatracker) y el texto recolectado por el pipeline (The Record, CyberScoop y las publicaciones de Zack Whittaker y Brian Krebs que citan a Google): la tarjeta de Costa Rica negaba una fecha que la fuente sí da y la viñeta del resumen era el título enlazado; el resumen decía que se copiaron los modelos de Gemini cuando Google habla de copias de código; d-you atribuía el riesgo a la vinculación cuando la BSI lo atribuye a la activación; Lava aparecía con dos nombres y la caída de Galaxy se atribuía a Red Hat; comentarios internos en Redes y en tarjetas; traducción errónea en una tarjeta de Krebs; seguimientos sin marca (gafas de Meta, cartera europea); viñetas rotas en Investigación y fecha de la nota de Costa Rica.",
+  "fuentes": [
+    "Artefacto fuentes de la corrida 52707352392 (Sinart Digital, BleepingComputer, SecurityWeek, Biometric Update, ID Tech, datatracker del IETF)",
+    "Texto recolectado por el pipeline: The Record y CyberScoop sobre Google; publicaciones de Zack Whittaker y Brian Krebs que citan el blog y el informe a la SEC de Google",
+    "Ediciones del 25 dic (gafas de Meta) y 28 dic (cartera europea)"
+  ],
+  "aviso": "Tras la revisión editorial precisamos la fecha de la cédula digital de Costa Rica, qué copió el intruso en Google y el origen del riesgo de d-you, y quitamos comentarios internos.",
+  "cambios": [
+    "Resumen y tarjeta (Costa Rica): desde el 1 de enero de 2027 empresas e instituciones deben aceptar la cédula digital; la física sigue valiendo.",
+    "Nota de Costa Rica: Sinart Digital la publicó el 28 de diciembre.",
+    "Resumen, temas y tarjeta (Google): el intruso obtuvo copias de código de dos modelos Gemini 4; Google no dijo si incluye los pesos.",
+    "Resumen, temas y Noticias (d-you): según la BSI, el riesgo nace del proceso de activación de la cartera.",
+    "Nota de d-you: la BSI avaló la cartera en el nivel sustancial; la certificación completa sigue pendiente.",
+    "Resumen y temas (Ansible Galaxy): un solo nombre para la firma Lava, y la plataforma está fuera de línea desde el 26 de diciembre.",
+    "Redes: los sandboxes de Vibe no son un entorno de pruebas, y la entrada de Krebs enlaza el blog de Google sobre la exfiltración.",
+    "Noticias: las gafas de Meta ya estaban en la edición del 25 de diciembre y la cartera europea en la del 28.",
+    "Redes, Investigación y tarjetas: se quitan comentarios internos y se ordenan los encabezados."
+  ],
+  "notas": {
+    "b4c9b07938f5": {
+      "published": "2026-12-28T00:00:00"
+    }
+  },
+  "reemplazos": [
+    {
+      "antes": "Sinart Digital informa que empresas e instituciones deberán aceptar la cédula digital, según el titular. La nota no indica la fecha de entrada en vigor ni la norma aplicable.",
+      "despues": "Según Sinart Digital, desde el 1 de enero de 2027 empresas privadas, autoridades e instituciones públicas de Costa Rica deberán aceptar la Identidad Digital Costarricense (IDC) que emite el TSE; la cédula física conserva su validez."
+    },
+    {
+      "antes": "- **Costa Rica**: según Sinart Digital, [Costa Rica: empresas e instituciones deberán aceptar la cédula digital del TSE desde el 1 de enero de 2027](/?date=2026-12-30&category=news#item-b4c9b07938f5).",
+      "despues": "- **Costa Rica**: según **Sinart Digital**, el TSE [fijó el 1 de enero de 2027](/?date=2026-12-30&category=news#item-b4c9b07938f5) como fecha desde la cual empresas privadas, autoridades e instituciones públicas deben aceptar la cédula digital (IDC); la cédula física mantiene su validez."
+    },
+    {
+      "antes": "los días **24 y 25 de diciembre** para copiar **dos modelos Gemini 4**, ya disponibles públicamente, desde un entorno de pruebas;",
+      "despues": "los días **24 y 25 de diciembre** para obtener copias de código de versiones de **dos modelos Gemini 4** ya disponibles públicamente, desde un entorno de pruebas; según **CyberScoop**, Google no dijo si lo copiado incluye los pesos de los modelos;"
+    },
+    {
+      "antes": "los días 24 y 25 de diciembre para copiar dos modelos Gemini 4 desde un entorno de pruebas.",
+      "despues": "los días 24 y 25 de diciembre para obtener copias de código de dos modelos Gemini 4 desde un entorno de pruebas."
+    },
+    {
+      "antes": "para copiar los modelos Gemini 4 Hydrogen y Gemini 4 Carbon desde un entorno de pruebas.",
+      "despues": "para obtener copias de código de los modelos Gemini 4 Hydrogen y Gemini 4 Carbon desde un entorno de pruebas."
+    },
+    {
+      "antes": "Krebs indica que Google publicó una entrada de blog con más detalles, cuyo enlace apunta a una prueba de exfiltración no autorizada en un entorno de pruebas. El contenido del blog no está incluido en la publicación.",
+      "despues": "Krebs enlaza la entrada del blog de Google con más detalles sobre la exfiltración no autorizada desde un entorno de pruebas."
+    },
+    {
+      "antes": "El riesgo se debe a una falla en la vinculación entre la identidad y su titular.",
+      "despues": "Según la **BSI**, el riesgo nace del proceso de activación de la cartera."
+    },
+    {
+      "antes": "con alguna respuesta a la falla de vinculación señalada en pruebas.",
+      "despues": "con alguna respuesta a los riesgos de activación y de vinculación señalados en pruebas."
+    },
+    {
+      "antes": ", debido a una falla en la vinculación entre la identidad y su titular.",
+      "despues": "; según la BSI, el riesgo nace del proceso de activación."
+    },
+    {
+      "antes": "El fallo afecta a la vinculación entre la identidad y su titular.",
+      "despues": "Según la BSI, el riesgo nace del proceso de activación de la cartera."
+    },
+    {
+      "antes": "uno de los principales motivos por los que certificó d-you solo en el nivel sustancial",
+      "despues": "uno de los principales motivos por los que avaló d-you solo en el nivel sustancial"
+    },
+    {
+      "antes": "Red Hat [investiga una brecha](/?date=2026-12-30&category=news#item-fcbd1c9ab3b8) y retiró la plataforma después de que,",
+      "despues": "Red Hat [investiga una brecha](/?date=2026-12-30&category=news#item-fcbd1c9ab3b8) en la plataforma, fuera de línea desde el 26 de diciembre, después de que,"
+    },
+    {
+      "antes": ", y **Lava Labs**, citado por **Brian Krebs**, sostiene que el atacante obtuvo claves de acceso de **AWS** y credenciales administrativas.",
+      "despues": ". **Lava** sostiene además que el atacante obtuvo credenciales de administrador y que en los registros quedaron la contraseña de la base de datos de producción y un par de llaves de **AWS**."
+    },
+    {
+      "antes": "[investiga una brecha en Ansible Galaxy](/?date=2026-12-30&category=news#item-fcbd1c9ab3b8) y retiró la plataforma:",
+      "despues": "[investiga una brecha en Ansible Galaxy](/?date=2026-12-30&category=news#item-fcbd1c9ab3b8), fuera de línea desde el 26 de diciembre:"
+    },
+    {
+      "antes": ", y Lava Labs, citado por Brian Krebs, sostiene que el atacante obtuvo claves de acceso de AWS y credenciales administrativas.",
+      "despues": ". Lava sostiene además que el atacante obtuvo credenciales de administrador y que en los registros quedaron la contraseña de la base de datos de producción y un par de llaves de AWS."
+    },
+    {
+      "antes": "en **Ansible Galaxy** y retiró la plataforma. Según la firma **Lava**",
+      "despues": "en **Ansible Galaxy**, fuera de línea desde el 26 de diciembre. Según la firma **Lava**"
+    },
+    {
+      "antes": "Solo había **9 candidatos**, así que se incluyen todos. El orden premia los hechos nuevos con fuente identificable y relega los duplicados y los enlaces sin contenido. ",
+      "despues": ""
+    },
+    {
+      "antes": "\nEs el caso más directo de abuso de una credencial de empleado.",
+      "despues": ""
+    },
+    {
+      "antes": " El hilo de **Hacker News** que enlaza ese análisis no aporta datos nuevos.",
+      "despues": ""
+    },
+    {
+      "antes": "en su entorno **Vibe Sandbox** y pide",
+      "despues": "en *sandboxes* de **Vibe** (entornos aislados donde se ejecuta código) y pide"
+    },
+    {
+      "antes": "Mistral AI informa de una brecha en su entorno de pruebas Vibe Sandbox y pide a los usuarios que roten sus credenciales. El alcance del incidente aparece en el artículo enlazado.",
+      "despues": "Mistral AI informa de accesos no autorizados a un número limitado de sandboxes de Vibe y pide a los usuarios que roten sus credenciales."
+    },
+    {
+      "antes": " No aporta detalles nuevos más allá del incidente.",
+      "despues": ""
+    },
+    {
+      "antes": " La publicación no incluye el contenido, así que no se puede confirmar si implica verificación de identidad.",
+      "despues": ""
+    },
+    {
+      "antes": "La nota vincula el caso con los procesos de conocimiento del cliente (KYC) y menciona SingPass en sus etiquetas.",
+      "despues": "Según la empresa, quienes se verificaron con Singpass no se vieron afectados."
+    },
+    {
+      "antes": "WION informa, según el titular, que",
+      "despues": "WION informa que"
+    },
+    {
+      "antes": " Es información de un medio de criptomonedas sobre una decisión de la empresa.",
+      "despues": ""
+    },
+    {
+      "antes": " El titular describe la convocatoria, sin detalles de plazos.",
+      "despues": ""
+    },
+    {
+      "antes": " El titular no describe la causa del incidente.",
+      "despues": ""
+    },
+    {
+      "antes": "y hay 43 imputados, según el titular.",
+      "despues": "y hay 43 imputados."
+    },
+    {
+      "antes": " Se trata de una versión en prueba, según el titular.",
+      "despues": " Se trata de una versión beta."
+    },
+    {
+      "antes": "Según el título y las etiquetas (el cuerpo de la nota no está disponible), el artículo aborda",
+      "despues": "El artículo de Expansión aborda"
+    },
+    {
+      "antes": "Según el título (el cuerpo de la nota no está disponible), el artículo describe",
+      "despues": "El artículo de Expansión describe"
+    },
+    {
+      "antes": " El titular no precisa qué evaluaba la prueba ni los detalles de los reclamos.",
+      "despues": ""
+    },
+    {
+      "antes": "Según el título, la certificación de la cartera de identidad digital de la UE (EUDI) se ha retrasado y ningún Estado miembro cumplió el plazo de certificación.",
+      "despues": "Según KarloBag.eu, la certificación de la cartera de identidad digital de la UE (EUDI) se ha retrasado y ningún Estado miembro cumplió el plazo de certificación. El tema ya salió en la edición del 28 de diciembre."
+    },
+    {
+      "antes": "El tribunal de distrito de Ámsterdam ordenó a Meta dejar de vender",
+      "despues": "Ya en la edición del 25 de diciembre: el tribunal de distrito de Ámsterdam ordenó a Meta dejar de vender"
+    },
+    {
+      "antes": "\n- **Delegación y evidencia verificable**:\n",
+      "despues": "\n\n**Delegación y evidencia verificable**\n"
+    },
+    {
+      "antes": "\n- **Ataques a mecanismos de confianza**:\n",
+      "despues": "\n\n**Ataques a mecanismos de confianza**\n"
+    },
+    {
+      "antes": "en Chihuahua - Entre Líneas",
+      "despues": "en Chihuahua"
+    }
+  ]
+}
