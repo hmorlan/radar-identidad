@@ -267,6 +267,14 @@
     {
       "antes": " La nota también relata",
       "despues": " El Economista también relata"
+    },
+    {
+      "antes": " – Noticias de Hidalgo",
+      "despues": ""
+    },
+    {
+      "antes": " - Root-Nation.com",
+      "despues": ""
     }
   ]
 }
