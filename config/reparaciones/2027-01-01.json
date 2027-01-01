@@ -1,0 +1,272 @@
+{
+  "date": "2027-01-01",
+  "motivo": "Revisión editorial del 1 ene (Fable 5.2), verificada por Claude contra el artefacto fuentes (Biometric Update, Diario Financiero, ID Tech) y el texto recolectado por el pipeline (The Record, publicación de Brian Krebs con la declaración de la NSA, DPL News, El Economista/Reuters, hilo de 1Password en Hacker News) y la edición del 30 dic: el resumen atribuía a la declaración de la NSA una prioridad que no da y repetía la nota en una viñeta con nombre de fuente crudo; Snap no propuso el acuerdo y la fecha del 1 de febrero de 2028 es la del sistema para detectar a usuarios de 13 a 17 años; «El contexto» repetía el robo de código de Google ya publicado el 30 dic; la viñeta de Chile era el título; Francia y Taiwán estaban en la sección regional; la petición de un usuario de 1Password figuraba como informe; la cita de Reuters se atribuía a El Economista; comentarios internos en tarjetas; enlace http y «post-cuántica».",
+  "fuentes": [
+    "Artefacto fuentes de la corrida 53109944146 (Biometric Update, Diario Financiero, ID Tech, El Economista)",
+    "Texto recolectado por el pipeline: The Record, publicación de Brian Krebs que reproduce la declaración de la NSA, DPL News, PYMNTS, El Economista/Reuters y el hilo de 1Password en Hacker News",
+    "Edición del 30 dic (Google y Gemini en «Lo que cambia»)"
+  ],
+  "aviso": "Tras la revisión editorial precisamos el acuerdo de Snap y la declaración de la NSA, quitamos una historia repetida y ordenamos el resumen.",
+  "cambios": [
+    "Resumen (NSA): la declaración no da prioridad a la curva elíptica; se nombra la cuarta categoría (curvas de campo primo distintas de P-384 y P-521, como P-256 y Ed25519) y se quita una viñeta repetida.",
+    "Resumen, temas y Noticias (Snap): Snap aceptó un acuerdo propuesto con 38 fiscales generales; el 1 de febrero de 2028 es el plazo para identificar a usuarios de 13 a 17 años.",
+    "El contexto: se quita el robo de código de Google, que ya salió en la edición del 30 de diciembre.",
+    "Resumen (Chile): la viñeta explica qué se sustrajo de ClaveÚnica y qué dice el Gobierno Digital.",
+    "Resumen: Taiwán pasa a «Lo que cambia» y Francia ya no se repite en la sección regional.",
+    "Temas y Redes (1Password): es la petición de un usuario en el foro, no un informe.",
+    "Temas (bancos de China): las fuentes las cita Reuters, en una nota publicada por El Economista.",
+    "Nota de Chile: enlace seguro (https) a Diario Financiero.",
+    "Tarjetas de Noticias, Investigación y Redes: se quitan comentarios internos y se unifica «poscuántica»."
+  ],
+  "notas": {
+    "00725e71a1f2": {
+      "url": "https://www.df.cl/df-lab/tech-empresas/incidente-de-ciberseguridad-sustraen-archivos-de-codigo-de-claveunica-y"
+    },
+    "5f465b721ea1": {
+      "source": "Brian Krebs en Mastodon"
+    }
+  },
+  "items": {
+    "00725e71a1f2": {
+      "url": "https://www.df.cl/df-lab/tech-empresas/incidente-de-ciberseguridad-sustraen-archivos-de-codigo-de-claveunica-y"
+    }
+  },
+  "reemplazos": [
+    {
+      "antes": "criptografía poscuántica, entre ellas **DSA**, grupos antiguos de **Diffie-Hellman** y la criptografía de *pairings* (operaciones sobre curvas elípticas que usan algunos esquemas de firma y credenciales), con la curva elíptica como prioridad;",
+      "despues": "criptografía poscuántica: **DSA**, grupos obsoletos de **Diffie-Hellman**, la criptografía de *pairings* (operaciones sobre curvas elípticas que usan algunos esquemas de firma y credenciales) y la de [curvas elípticas de campo primo distintas de **P-384** o **P-521**, como **P-256** y **Ed25519**](/?date=2027-01-01&category=social#item-5f465b721ea1);"
+    },
+    {
+      "antes": "\n- **Mastodon (infosec.exchange)**: según Mastodon (infosec.exchange), [Agencias de EE. UU. piden migrar P-256, Ed25519, DSA y otros algoritmos a criptografía poscuántica](/?date=2027-01-01&category=social#item-5f465b721ea1).",
+      "despues": ""
+    },
+    {
+      "antes": "- **Chile**: según Diario Financiero, [Roban código de ClaveÚnica y otras plataformas del Estado chileno desde un entorno de pruebas](/?date=2027-01-01&category=news#item-00725e71a1f2).",
+      "despues": "- **Chile, ClaveÚnica**: según **Diario Financiero**, la Secretaría de Gobierno Digital [contuvo un acceso no autorizado](/?date=2027-01-01&category=news#item-00725e71a1f2) a un entorno de pruebas del que se sustrajeron archivos de código de **ClaveÚnica**, **FirmaGob**, **DocDigital** y **PISEE**; dice que no hubo filtración de datos personales y que las plataformas siguen operativas."
+    },
+    {
+      "antes": "la empresa [propuso un acuerdo para verificar la edad](/?date=2027-01-01&category=news#item-85b0e6584f83) de todos sus usuarios, nuevos y existentes, en **39** jurisdicciones antes del **1 de febrero de 2028**; podrá",
+      "despues": "la empresa [aceptó, en un acuerdo propuesto con **38** fiscales generales](/?date=2027-01-01&category=news#item-85b0e6584f83) (Nevada tiene uno aparte con los mismos términos), evaluar la edad de todos sus usuarios, nuevos y existentes, en **39** jurisdicciones; a más tardar el **1 de febrero de 2028** deberá poder identificar a los usuarios de **13 a 17 años**. Podrá"
+    },
+    {
+      "antes": "Snap [propuso un acuerdo para verificar la edad](/?date=2027-01-01&category=news#item-85b0e6584f83) de todos sus usuarios, nuevos y existentes, en 39 jurisdicciones de Estados Unidos antes del 1 de febrero de 2028; podrá",
+      "despues": "Snap [aceptó, en un acuerdo propuesto con 38 fiscales generales](/?date=2027-01-01&category=news#item-85b0e6584f83), evaluar la edad de todos sus usuarios, nuevos y existentes, en 39 jurisdicciones de Estados Unidos; a más tardar el 1 de febrero de 2028 deberá poder identificar a los usuarios de 13 a 17 años. Podrá"
+    },
+    {
+      "antes": "- **Snap** [propuso un acuerdo para verificar la edad](/?date=2027-01-01&category=news#item-85b0e6584f83) de todos sus usuarios en **39** jurisdicciones de EE. UU. antes del **1 de febrero de 2028**; podrá",
+      "despues": "- **Snap** [aceptó, en un acuerdo propuesto con **38** fiscales generales](/?date=2027-01-01&category=news#item-85b0e6584f83), evaluar la edad de todos sus usuarios en **39** jurisdicciones de EE. UU.; a más tardar el **1 de febrero de 2028** deberá poder identificar a los usuarios de **13 a 17 años**. Podrá"
+    },
+    {
+      "antes": "Snap propuso un acuerdo que le obliga a aplicar verificación de edad a todos los usuarios nuevos y existentes en 39 jurisdicciones estadounidenses, a más tardar el 1 de febrero de 2028.",
+      "despues": "En un acuerdo propuesto con fiscales generales de EE. UU., Snap aceptó evaluar la edad de todos los usuarios nuevos y existentes en 39 jurisdicciones; a más tardar el 1 de febrero de 2028 deberá poder identificar a los de 13 a 17 años."
+    },
+    {
+      "antes": "Snap propuso un acuerdo con decenas de fiscales",
+      "despues": "Snap alcanzó un acuerdo propuesto con decenas de fiscales"
+    },
+    {
+      "antes": "- [Según DPL News, Google confirmó que un atacante aprovechó una vulnerabilidad relacionada con credenciales de un empleado para copiar el código de dos modelos Gemini desde un entorno de pruebas en la nube](/?date=2027-01-01&category=news#item-87c22772a266). *¿Qué controles de identidad protegen las credenciales de empleados con acceso a entornos de prueba donde vive código sensible?*\n",
+      "despues": ""
+    },
+    {
+      "antes": "\n- **Francia y Taiwán**: Francia [suspendió temporalmente el portal](/?date=2027-01-01&category=news#item-f26090eea090) **France Titres** tras confirmar un robo de datos. Según **ID Tech**, Taiwán [repondrá sin costo las cédulas](/?date=2027-01-01&category=news#item-7b7e551a3a95) de las personas expuestas en la brecha de **MyData**.",
+      "despues": ""
+    },
+    {
+      "antes": "con las credenciales legítimas de un cliente del servicio.\n- **Zoho**",
+      "despues": "con las credenciales legítimas de un cliente del servicio.\n- **Taiwán, MyData**: según **ID Tech**, el gobierno [repondrá sin costo las cédulas](/?date=2027-01-01&category=news#item-7b7e551a3a95) de las personas expuestas en la brecha de **MyData**, que además pueden pedir un cambio de número de identidad.\n- **Zoho**"
+    },
+    {
+      "antes": "En Hacker News, un informe de la comunidad de 1Password sostiene que la autorización de la CLI [da acceso a toda la cuenta](/?date=2027-01-01&category=social#item-81283cc50bb3), no solo al elemento solicitado.",
+      "despues": "En el foro de la comunidad de 1Password, en un hilo difundido en Hacker News, un usuario pide limitar la autorización de la CLI, que según la documentación que cita [da acceso a toda la cuenta](/?date=2027-01-01&category=social#item-81283cc50bb3) y no solo al elemento solicitado."
+    },
+    {
+      "antes": "Un informe de la comunidad de 1Password describe que la autorización de la CLI concede acceso a toda la cuenta, y no solo al entorno, vault o elemento solicitado. Según el reporte, esto podría exponer todos los secretos almacenados con una sola aprobación.",
+      "despues": "Un usuario pide en el foro de la comunidad de 1Password que la autorización de la CLI se limite al entorno, bóveda o elemento solicitado; según la documentación que cita, hoy da acceso a toda la cuenta, lo que a su juicio puede exponer todos los secretos con una sola aprobación."
+    },
+    {
+      "antes": "Según fuentes citadas por El Economista, los grandes",
+      "despues": "Según fuentes citadas por Reuters, en una nota que publicó El Economista, los grandes"
+    },
+    {
+      "antes": "criptografía post-cuántica (PQC)",
+      "despues": "criptografía poscuántica (PQC)"
+    },
+    {
+      "antes": "Criptografía post-cuántica",
+      "despues": "Criptografía poscuántica"
+    },
+    {
+      "antes": ", aunque el contenido recibido sea mínimo",
+      "despues": ""
+    },
+    {
+      "antes": "La fuente indica que el documento Token Status List ya está publicado como RFC en el IETF, con enlace a la RFC 10100. Según su título, se trata de un método",
+      "despues": "el documento Token Status List del IETF ya está publicado como RFC 10100. Define un método"
+    },
+    {
+      "antes": " La fuente es breve y no detalla qué algoritmos se ven afectados. Es una declaración de agencia sobre migración poscuántica.",
+      "despues": ""
+    },
+    {
+      "antes": "tras una actualización de una advisory estadounidense",
+      "despues": "tras la actualización de un aviso estadounidense"
+    },
+    {
+      "antes": " La nota apunta a un proveedor de verificación de identidad como origen de la exposición.",
+      "despues": ""
+    },
+    {
+      "antes": " La fuente no identifica a los investigadores en el resumen.",
+      "despues": ""
+    },
+    {
+      "antes": "Reportedly logró",
+      "despues": "Según la investigación, logró"
+    },
+    {
+      "antes": " La nota presenta el caso como una campaña elaborada.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota describe el alcance inicial de un despliegue estatal.",
+      "despues": ""
+    },
+    {
+      "antes": " La fuente es muy breve y solo menciona la verificación de edad.",
+      "despues": ""
+    },
+    {
+      "antes": " Solo está disponible el titular, sin detalle sobre alcance ni número de usuarios.",
+      "despues": ""
+    },
+    {
+      "antes": " Solo está disponible el titular.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota es de alcance general y no describe un incidente específico.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota advierte que, si se obtuvieron",
+      "despues": " El Financiero advierte que, si se obtuvieron"
+    },
+    {
+      "antes": " La nota informa sobre el cierre de ese periodo.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota describe un proceso judicial en curso sin resolución.",
+      "despues": ""
+    },
+    {
+      "antes": "Según la empresa Vercel, publicó una respuesta a la guía de la NSA sobre criptografía poscuántica. La nota es una postura de proveedor y no describe cambios técnicos concretos en el título.",
+      "despues": "Vercel publicó una respuesta a la guía de la NSA sobre criptografía poscuántica."
+    },
+    {
+      "antes": " La nota no detalla el tipo de datos expuestos.",
+      "despues": ""
+    },
+    {
+      "antes": " El titular no detalla cuáles son las nuevas reglas.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota no indica si hubo exposición de datos o credenciales de clientes.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota plantea que la falta de preparación",
+      "despues": " Según HPE, la falta de preparación"
+    },
+    {
+      "antes": " La fuente sugiere que el esfuerzo",
+      "despues": " Según ese reporte, el esfuerzo"
+    },
+    {
+      "antes": " El título de la fuente indica 44 GB, y el texto, más de 43 GB.",
+      "despues": ""
+    },
+    {
+      "antes": " El contenido de la nota no está disponible; sus etiquetas remiten al INAI, el organismo mexicano de protección de datos personales.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota proviene de una fuente regional y el título no detalla el método de captación.",
+      "despues": ""
+    },
+    {
+      "antes": "La nota explica cómo los estafadores",
+      "despues": "Explica cómo los estafadores"
+    },
+    {
+      "antes": " Es una guía de riesgo para usuarios.",
+      "despues": ""
+    },
+    {
+      "antes": "La nota explica cómo tramitar la CURP",
+      "despues": "Explica cómo tramitar la CURP"
+    },
+    {
+      "antes": " Es una guía sobre la identificación digital de gobierno.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota no indica explotación activa en la parte visible del texto.",
+      "despues": ""
+    },
+    {
+      "antes": " El titular no describe el mecanismo del fraude.",
+      "despues": ""
+    },
+    {
+      "antes": " que, según el título, asciende",
+      "despues": " que asciende"
+    },
+    {
+      "antes": " El titular no describe los mecanismos.",
+      "despues": ""
+    },
+    {
+      "antes": "Según el titular de Portafolio, los fraudes",
+      "despues": "Según Portafolio, los fraudes"
+    },
+    {
+      "antes": " El cuerpo de la nota no está disponible en la fuente, por lo que no se conocen la vulnerabilidad ni su alcance.",
+      "despues": ""
+    },
+    {
+      "antes": " El titular no aclara la causa del revés.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota es de alcance local.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota es breve y no detalla los cambios técnicos.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota describe la licitación, no un despliegue en operación.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota es de alcance estatal y no describe los mecanismos usados.",
+      "despues": ""
+    },
+    {
+      "antes": " La nota es una adquisición, sin incidente asociado.",
+      "despues": ""
+    },
+    {
+      "antes": "El contenido del artículo de Dark Reading está vacío en la fuente, así que este resumen se basa solo en el título. Sugiere que",
+      "despues": "Según Dark Reading,"
+    },
+    {
+      "antes": " La nota también relata",
+      "despues": " El Economista también relata"
+    }
+  ]
+}
